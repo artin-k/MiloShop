@@ -1,0 +1,57 @@
+@* Placement and messages for MiloShop's version of the supplied Doodle Crew Footer. *@
+@{
+    const string word = "MILOSHOP";
+    var starts = new[] { 34, 197, 263, 380, 530, 657, 803, 953 };
+    var widths = new[] { 158, 61, 112, 145, 122, 141, 145, 120 };
+    var crew = new[]
+    {
+        (Kind: "yeti", Name: "برفی", Says: "یه صفحهٔ تازه برای یه فکر بزرگ!", ArtWidth: 138, Height: 152, X: 6, Bottom: 11, Width: 12),
+        (Kind: "bird", Name: "جیکو", Says: "اولین خط رو بکش، بقیه‌اش خودش میاد.", ArtWidth: 70, Height: 70, X: 21, Bottom: 56, Width: 8),
+        (Kind: "mushroom", Name: "قارچی", Says: "ایده‌ها هم از کوچولو بودن شروع می‌کنن.", ArtWidth: 60, Height: 66, X: 40, Bottom: 11, Width: 8),
+        (Kind: "kid", Name: "جونو", Says: "از این بالا، میزت چه رنگی به نظر میاد؟", ArtWidth: 66, Height: 136, X: 55, Bottom: 43, Width: 8),
+        (Kind: "ghost", Name: "بو", Says: "بو! این گوشه رو برای خط‌خطی نگه داشتم.", ArtWidth: 58, Height: 76, X: 79, Bottom: 54, Width: 8),
+        (Kind: "cat", Name: "پَچ", Says: "این مداد هم جای پنجه داره؟", ArtWidth: 88, Height: 120, X: 95, Bottom: 11, Width: 9)
+    };
+    var doodles = new[]
+    {
+        (Kind: "star", X: 6, Y: 24), (Kind: "pencil", X: 32, Y: 14),
+        (Kind: "heart", X: 44, Y: 26), (Kind: "plane", X: 67, Y: 12),
+        (Kind: "spiral", X: 89, Y: 22), (Kind: "star", X: 96, Y: 9)
+    };
+}
+<div class="doodle-stage" data-doodle-stage>
+    <svg class="doodle-stamp" viewBox="0 0 1100 345" aria-hidden="true" focusable="false">
+        <path class="doodle-ground" pathLength="1" d="M5 310c109-8 173 2 269 1s142-6 222-3 154 4 241 0 218 5 358 2" />
+        <path class="doodle-scratches" d="M16 323l15-1m113 1 23 2m101 1 13-1m166 1 44-1m170 1 18-1m135-2 20 2m119-1 29 1m87-2 9 1" />
+        <g class="doodle-letters" filter="url(#milo-stamp-ink)">
+            @for (var i = 0; i < word.Length; i++)
+            {
+                <g class="doodle-letter" style="--doodle-delay:@(i * 55)ms">
+                    <text x="@starts[i]" y="301" textLength="@widths[i]" lengthAdjust="spacingAndGlyphs">@word[i]</text>
+                </g>
+            }
+        </g>
+    </svg>
+    @for (var i = 0; i < crew.Length; i++)
+    {
+        var member = crew[i];
+        <button type="button" class="doodle-character doodle-character--@member.Kind" aria-label="@member.Name" disabled
+                style="--crew-x:@(member.X)%;--crew-bottom:@(member.Bottom)%;--crew-size:@(member.Width)%;--doodle-delay:@(490 + i * 85)ms"
+                data-crew-says="@member.Says">
+            <svg class="crew-icon" width="@member.ArtWidth" height="@member.Height" aria-hidden="true" focusable="false">
+                <use href="#milo-crew-@member.Kind" />
+            </svg>
+        </button>
+    }
+    <div class="doodle-sky" aria-hidden="true">
+        @for (var i = 0; i < doodles.Length; i++)
+        {
+            var doodle = doodles[i];
+            <svg class="doodle-confetti" width="32" height="32" focusable="false"
+                 style="--doodle-x:@(doodle.X)%;--doodle-y:@(doodle.Y)%;--doodle-delay:@(i * 190)ms">
+                <use href="#milo-doodle-@doodle.Kind" />
+            </svg>
+        }
+    </div>
+    <div class="doodle-speech" data-crew-speech role="status"></div>
+</div>

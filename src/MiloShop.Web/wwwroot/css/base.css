@@ -184,57 +184,6 @@ svg {
 .nav-open body {
   overflow: hidden;
 }
-.foot {
-  padding: 64px var(--pad) 28px;
-  border-top: 1px solid var(--line-soft);
-  background: var(--ink-2);
-}
-.foot-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px;
-}
-.foot-brand {
-  grid-column: 1/-1;
-  display: grid;
-  align-items: center;
-  border-bottom: 1px solid var(--line-soft);
-  padding-bottom: 32px;
-}
-.foot-brand p {
-  margin: 0;
-  max-width: 48ch;
-  font-size: clamp(18px, 2vw, 28px);
-  line-height: 1.8;
-}
-.foot h4 {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 16px;
-}
-.foot ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 10px;
-  font-size: 14px;
-}
-.foot li a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.foot-base {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 40px;
-  border-top: 1px solid var(--line-soft);
-  padding-top: 20px;
-  color: var(--muted);
-  font-size: 12px;
-}
 @media (max-width: 820px) {
   .nav-links {
     position: fixed;

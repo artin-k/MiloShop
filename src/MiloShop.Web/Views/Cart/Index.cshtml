@@ -3,7 +3,12 @@
 <header class="storefront-heading"><p class="eyebrow">YOUR SELECTION</p><h1>انتخاب‌های شما.</h1></header>
 @if (!Model.Items.Any())
 {
-    <section class="empty"><h2>سبد خریدت هنوز خالی است.</h2><p>یک انتخاب تازه منتظر شماست.</p><a class="button" href="/Shop">کشف فروشگاه ←</a></section>
+    <section class="empty">
+        <partial name="_CrewIllustration" model="@("cat")" />
+        <h2>سبد خریدت هنوز خالی است.</h2>
+        <p>یک انتخاب تازه منتظر شماست.</p>
+        <a class="button" asp-route="ShopIndex">کشف فروشگاه ←</a>
+    </section>
 }
 else
 {

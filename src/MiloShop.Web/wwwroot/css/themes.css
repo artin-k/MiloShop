@@ -43,12 +43,6 @@
     border-radius: 50% 30% 40% 26%;
     background: var(--marker-gold);
 }
-.commerce-page .foot {
-    border-block-start: 4px solid transparent;
-    border-image: linear-gradient(90deg, var(--pencil-coral) 25%, var(--pencil-gold) 25% 50%,
-        var(--pencil-teal) 50% 75%, var(--pencil-violet) 75%) 1;
-}
-.commerce-page .foot h4 { color: var(--pencil-violet); }
 .commerce-page .product-tile__image {
     background: color-mix(in srgb, var(--pencil-accent) 11%, var(--surface));
 }
@@ -85,9 +79,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea 
 [data-theme="light"] .scene-page .nav { background:var(--nav-surface); border-bottom:1px solid var(--line-soft); }
 [data-theme="light"] .sec { background:rgba(244,241,234,.97); }
 [data-theme="light"] .sec::before,[data-theme="light"] #pathways::before,[data-theme="light"] #eternity::before { background:none; }
-[data-theme="light"] .foot { background:var(--ink-2); }
-[data-theme="light"] .foot::before { background:none; }
-[data-theme="light"] .foot-brand p,[data-theme="light"] .foot li a { color:var(--bone-dim); }
 [data-theme="light"] .card-lab,[data-theme="light"] .card-lab .jp { color:#f1f1e6; }
 [data-theme="light"] .chip b,[data-theme="light"] .chip p { color:var(--bone-dim); text-shadow:none; }
 [data-theme="light"] .cur-dot { border-color:rgba(181,43,33,.55); }

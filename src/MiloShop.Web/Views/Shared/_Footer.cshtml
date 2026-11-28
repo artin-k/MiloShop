@@ -1,21 +1,79 @@
 @model IReadOnlyDictionary<string, string?>
-<footer class="foot" data-cam="5">
-    <div class="foot-grid">
-        <div class="foot-brand"><span class="footer-word">MILOSHOP</span><p>برای فکرهایی که هنوز روی کاغذ نیامده‌اند. نوشت‌افزار و ابزار خلاقیت برای شروع‌های تازه.</p></div>
-        <div><h4>کشف کن</h4><ul><li><a href="/Shop">فروشگاه</a></li><li><a href="/Shop?sort=new">تازه‌ترین محصولات</a></li><li><a href="@(Model["Home.FeaturesVisibility"] == "hidden" ? "/#bookshelf" : "/#pathways")">مجموعه‌ها</a></li></ul></div>
-        <div><h4>حساب شما</h4><ul><li><a href="/Profile">پروفایل</a></li><li><a href="/Cart">سبد خرید</a></li><li><a href="/Auth/SignUp">ساخت حساب</a></li></ul></div>
-        <div><h4>میلو</h4><ul>@if (Model["Home.DeskVisibility"] != "hidden") { <li><a href="/#gate">راهنمای چیدمان میز</a></li> }<li><a href="/#bookshelf">مجموعه‌های میلو</a></li>
-            @if (!string.IsNullOrWhiteSpace(Model["MainPhone"])) { <li><a href="tel:@Model["MainPhone"]">@Model["MainPhone"]</a></li> }
-            @if (!string.IsNullOrWhiteSpace(Model["SupportEmail"])) { <li><a href="mailto:@Model["SupportEmail"]">@Model["SupportEmail"]</a></li> }
-            @if (!string.IsNullOrWhiteSpace(Model["OfficeAddress"])) { <li>@Model["OfficeAddress"]</li> }
-            @foreach (var (key, label) in new[] { ("InstagramUrl", "اینستاگرام"), ("WhatsappUrl", "واتساپ"), ("TwitterUrl", "ایکس") })
-            {
-                if (Uri.TryCreate(Model[key], UriKind.Absolute, out var url) && url.Scheme is "https" or "http")
-                {
-                    <li><a href="@url.AbsoluteUri">@label</a></li>
-                }
-            }
-            @if (User.IsInRole("Admin")) { <li><a href="/Admin">مدیریت فروشگاه</a></li> }</ul></div>
+<footer class="foot doodle-footer" data-cam="5" data-doodle-footer>
+    <div class="doodle-footer__inner">
+        <div class="doodle-footer__top">
+            <div class="doodle-footer__brand">
+                <a href="/" aria-label="میلوشاپ، صفحه اصلی">
+                    <partial name="_CrewIllustration" model="@("yeti")" />
+                    <strong>میلو / MILOSHOP</strong>
+                </a>
+                <p>نوشت‌افزار و ابزار خلاقیت برای فکرهایی که هنوز روی کاغذ نیامده‌اند.</p>
+            </div>
+            <nav class="doodle-footer__links" aria-label="ناوبری پایین صفحه">
+                <div>
+                    <h2>کشف کن</h2>
+                    <ul>
+                        <li><a asp-route="ShopIndex">فروشگاه</a></li>
+                        <li><a asp-route="ShopIndex" asp-route-sort="new">تازه‌ترین محصولات</a></li>
+                        <li><a href="@(Model["Home.FeaturesVisibility"] == "hidden" ? "/#bookshelf" : "/#pathways")">مجموعه‌ها</a></li>
+                        @if (Model["Home.DeskVisibility"] != "hidden")
+                        {
+                            <li><a href="/#gate">راهنمای چیدمان میز</a></li>
+                        }
+                    </ul>
+                </div>
+                <div>
+                    <h2>حساب شما</h2>
+                    <ul>
+                        <li><a href="/Profile">پروفایل</a></li>
+                        <li><a asp-controller="Cart" asp-action="Index">سبد خرید</a></li>
+                        <li><a asp-controller="Auth" asp-action="SignUp">ساخت حساب</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li><a asp-route="AdminDashboard">مدیریت فروشگاه</a></li>
+                        }
+                    </ul>
+                </div>
+                <div>
+                    <h2>ارتباط با میلو</h2>
+                    <ul>
+                        <li><a href="/#bookshelf">مجموعه‌های میلو</a></li>
+                        @if (!string.IsNullOrWhiteSpace(Model["MainPhone"]))
+                        {
+                            <li><a href="tel:@Model["MainPhone"]"><bdi>@Model["MainPhone"]</bdi></a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model["SupportEmail"]))
+                        {
+                            <li><a href="mailto:@Model["SupportEmail"]"><bdi>@Model["SupportEmail"]</bdi></a></li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model["OfficeAddress"]))
+                        {
+                            <li>@Model["OfficeAddress"]</li>
+                        }
+                        @foreach (var (key, label) in new[] { ("InstagramUrl", "اینستاگرام"), ("WhatsappUrl", "واتساپ"), ("TwitterUrl", "ایکس") })
+                        {
+                            if (Uri.TryCreate(Model[key], UriKind.Absolute, out var url) && url.Scheme is "https" or "http")
+                            {
+                                <li><a href="@url.AbsoluteUri">@label</a></li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <partial name="_DoodleScene" />
+        <div class="doodle-footer__actions">
+            <p>یک صفحه تازه، یک فکر تازه.</p>
+            <a class="button button--primary" asp-route="ShopIndex">کشف نوشت‌افزار <span aria-hidden="true">←</span></a>
+            <a class="button" href="/#bookshelf">دیدن مجموعه‌ها</a>
+        </div>
+        <div class="doodle-footer__bar">
+            <small dir="ltr">© @DateTime.UtcNow.Year MILOSHOP</small>
+            <div class="doodle-footer__controls">
+                <button class="doodle-footer__motion" type="button" data-doodle-motion hidden>توقف پویانمایی</button>
+                <a href="#top">بازگشت به بالا <span aria-hidden="true">↑</span></a>
+            </div>
+        </div>
     </div>
-    <div class="foot-base"><span>© @DateTime.UtcNow.Year MILOSHOP</span><span>یک صفحه تازه، یک فکر تازه.</span></div>
 </footer>

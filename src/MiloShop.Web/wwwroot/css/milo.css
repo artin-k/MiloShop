@@ -3,7 +3,7 @@
 body { font-family: Onest, MiloPersian, sans-serif; font-weight:300; font-size:17px; }
 h1,h2,h3,.display { font-weight:400; font-family:Onest,MiloPersian,sans-serif; }
 .display { letter-spacing:-.012em; }
-.sec,.foot,.shop-shell { direction:rtl; }
+.sec,.shop-shell { direction:rtl; }
 .hero { direction:ltr; }
 .hero-top,.hero-foot { direction:rtl; }
 .nav { direction:ltr; }
@@ -22,7 +22,7 @@ html { overflow-x:clip; }
 .hero h1 { line-height:1.5; }
 .hero-sub { font-size:15px; line-height:2; max-width:370px; }
 .shop-cta { margin-top:24px; padding:12px 22px; background:rgba(5,7,10,.65); font-size:13px; letter-spacing:0; }
-.eyebrow,.sec-head .k,.chip b,.arrowlink,.card-meta,.cta,.foot h4,.foot-base { letter-spacing:0; }
+.eyebrow,.sec-head .k,.chip b,.arrowlink,.card-meta,.cta { letter-spacing:0; }
 .gate-grid h2 { line-height:1.55; }
 .gate-copy p { line-height:2; }
 body[data-layout-closing="b"] .fin h2 { writing-mode:horizontal-tb; line-height:1.4; }
@@ -31,10 +31,6 @@ body[data-layout-closing="b"] .fin h2 { writing-mode:horizontal-tb; line-height:
 .category-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:42px; }
 .category-links a { padding:10px 18px; border:1px solid var(--line); border-radius:40px; background:rgba(5,7,10,.75); }
 .category-links a:hover { border-color:var(--vermilion); }
-.footer-word { font-size:clamp(20px,3vw,44px); letter-spacing:-.05em; direction:ltr; }
-body[data-layout-footer="b"] .foot-brand { grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:40px; }
-body[data-layout-footer="b"] .foot-brand > * { min-width:0; max-width:100%; }
-.foot-base { direction:ltr; }
 .product-grid,.milo-products { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
 .product-tile { min-width:0; background:rgba(10,14,18,.91); border:1px solid var(--line); }
 .product-tile__image { aspect-ratio:1; display:block; overflow:hidden; background:#e7e9e2; }
@@ -129,7 +125,6 @@ th { color:var(--muted); font-weight:400; white-space:nowrap; }
     .nav-links .nav-link { font-size:18px; height:auto; }
     .hero .hero-top { max-width:none; }
     .hero .hero-top,.hero .hero-foot { margin-inline:0; }
-    body[data-layout-footer="b"] .foot-brand { grid-template-columns:1fr; }
     .shop-shell { width:calc(100% - 32px); padding-top:112px; }
     .product-detail,.two-columns,.form-grid { grid-template-columns:1fr; gap:24px; }
     .form-panel { padding:24px; }
