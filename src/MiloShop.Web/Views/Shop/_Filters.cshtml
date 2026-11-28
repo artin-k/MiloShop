@@ -1,36 +1,91 @@
+@using System.Globalization
 @model MiloShop.Web.ViewModels.Shop.ShopViewModel
-<form class="catalog-filters" method="get" action="/Shop" role="search">
-    <div class="catalog-filters__search">
-        <label for="searchBox">جست‌وجوی محصول</label>
-        <input id="searchBox" name="q" value="@Model.Query" placeholder="دنبال چی می‌گردی؟" type="search" />
+@{
+    var filters = new (string Key, string? Value)[]
+    {
+        ("q", Model.Query is null ? null : $"جست‌وجو: {Model.Query}"),
+        ("brand", Model.SelectedBrand is null ? null : $"برند: {Model.SelectedBrand}"),
+        ("material", Model.SelectedMaterial is null ? null : $"جنس: {Model.SelectedMaterial}"),
+        ("minPrice", Model.MinPrice is null ? null : $"از {Model.MinPrice:0.##} تومان"),
+        ("maxPrice", Model.MaxPrice is null ? null : $"تا {Model.MaxPrice:0.##} تومان")
+    };
+    var hasAdvancedFilters = filters.Skip(1).Any(f => f.Value is not null);
+}
+<form class="shop-search" method="get" asp-route="ShopIndex" asp-antiforgery="false" role="search" aria-label="جست‌وجو و فیلتر محصولات">
+    @if (Model.CategoryId.HasValue)
+    {
+        <input type="hidden" name="categoryId" value="@Model.CategoryId" />
+    }
+    <div class="shop-search__bar">
+        <div class="shop-search__query">
+            <label for="searchBox">جست‌وجوی محصول</label>
+            <input id="searchBox" name="q" value="@Model.Query" placeholder="مثلاً دفتر یا مدادرنگی" type="search" />
+        </div>
+        <div>
+            <label for="sort">ترتیب نمایش</label>
+            <select id="sort" name="sort">
+                <option value="new" selected="@(Model.Sort == "new")">جدیدترین</option>
+                <option value="cheap" selected="@(Model.Sort == "cheap")">ارزان‌ترین</option>
+                <option value="expensive" selected="@(Model.Sort == "expensive")">گران‌ترین</option>
+            </select>
+        </div>
+        <button class="button button--primary" type="submit">نمایش محصولات</button>
     </div>
-    <div>
-        <label for="category">دسته‌بندی</label>
-        <select id="category" name="categoryId">
-            <option value="">همه مجموعه‌ها</option>
-            @foreach (var category in Model.Categories)
+    <details class="shop-search__more" open="@(hasAdvancedFilters || Model.PriceError is not null)">
+        <summary>فیلترهای بیشتر</summary>
+        <div class="shop-search__fields">
+            @if (Model.Brands.Count > 0 || Model.SelectedBrand is not null)
             {
-                <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+                <div>
+                    <label for="brand">برند</label>
+                    <select id="brand" name="brand">
+                        <option value="">همه برندها</option>
+                        @if (Model.SelectedBrand is not null && !Model.Brands.Contains(Model.SelectedBrand))
+                        {
+                            <option value="@Model.SelectedBrand" selected>@Model.SelectedBrand</option>
+                        }
+                        @foreach (var brand in Model.Brands)
+                        {
+                            <option value="@brand" selected="@(Model.SelectedBrand == brand)">@brand</option>
+                        }
+                    </select>
+                </div>
             }
-        </select>
-    </div>
-    <div>
-        <label for="sort">ترتیب نمایش</label>
-        <select id="sort" name="sort">
-            <option value="new" selected="@(Model.Sort == "new" || string.IsNullOrEmpty(Model.Sort))">جدیدترین</option>
-            <option value="cheap" selected="@(Model.Sort == "cheap")">ارزان‌ترین</option>
-            <option value="expensive" selected="@(Model.Sort == "expensive")">گران‌ترین</option>
-        </select>
-    </div>
-    @if (Model.Brands.Any())
-    {
-        <div><label for="brand">برند</label><select id="brand" name="brand"><option value="">همه برندها</option>@foreach (var brand in Model.Brands) { <option value="@brand" selected="@(Model.SelectedBrand == brand)">@brand</option> }</select></div>
-    }
-    @if (Model.Materials.Any())
-    {
-        <div><label for="material">جنس / ویژگی ثبت‌شده</label><select id="material" name="material"><option value="">همه موارد</option>@foreach (var material in Model.Materials) { <option value="@material" selected="@(Model.SelectedMaterial == material)">@material</option> }</select></div>
-    }
-    <div><label for="minPrice">از قیمت (تومان)</label><input id="minPrice" type="number" min="0" name="minPrice" value="@Model.MinPrice" /></div>
-    <div><label for="maxPrice">تا قیمت (تومان)</label><input id="maxPrice" type="number" min="0" name="maxPrice" value="@Model.MaxPrice" /></div>
-    <button class="milo-button milo-button--primary" type="submit">اعمال</button>
+            @if (Model.Materials.Count > 0 || Model.SelectedMaterial is not null)
+            {
+                <div>
+                    <label for="material">جنس / ویژگی</label>
+                    <select id="material" name="material">
+                        <option value="">همه موارد</option>
+                        @if (Model.SelectedMaterial is not null && !Model.Materials.Contains(Model.SelectedMaterial))
+                        {
+                            <option value="@Model.SelectedMaterial" selected>@Model.SelectedMaterial</option>
+                        }
+                        @foreach (var material in Model.Materials)
+                        {
+                            <option value="@material" selected="@(Model.SelectedMaterial == material)">@material</option>
+                        }
+                    </select>
+                </div>
+            }
+            <div><label for="minPrice">از قیمت (تومان)</label><input id="minPrice" name="minPrice" type="number" min="0" step=".01" value="@Model.MinPrice?.ToString(CultureInfo.InvariantCulture)" aria-invalid="@(Model.PriceError is null ? null : "true")" aria-describedby="@(Model.PriceError is null ? null : "price-error")" /></div>
+            <div><label for="maxPrice">تا قیمت (تومان)</label><input id="maxPrice" name="maxPrice" type="number" min="0" step=".01" value="@Model.MaxPrice?.ToString(CultureInfo.InvariantCulture)" aria-invalid="@(Model.PriceError is null ? null : "true")" aria-describedby="@(Model.PriceError is null ? null : "price-error")" /></div>
+        </div>
+        @if (Model.PriceError is not null)
+        {
+            <p class="error" id="price-error" role="alert">@Model.PriceError</p>
+        }
+        <button class="button" type="submit">اعمال فیلترها</button>
+    </details>
 </form>
+@if (filters.Any(f => f.Value is not null) || Model.CategoryId.HasValue || Model.PriceError is not null)
+{
+    <div class="shop-filter-chips" aria-label="فیلترهای فعال">
+        @foreach (var filter in filters.Where(f => f.Value is not null))
+        {
+            <a asp-route="ShopIndex" asp-all-route-data="@Model.FilterRoute(without: filter.Key)"
+               aria-label="@($"حذف فیلتر {filter.Value}")">@filter.Value <span aria-hidden="true">×</span></a>
+        }
+        <a class="shop-filter-chips__clear" asp-route="ShopIndex">پاک کردن همه فیلترها</a>
+    </div>
+}

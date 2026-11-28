@@ -63,10 +63,9 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
         var page = Math.Clamp(filter.Page, 1, Math.Max(1, (int)Math.Ceiling(total / (double)pageSize)));
         query = filter.Sort switch
         {
-            "new" => query.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id),
             "cheap" => query.OrderBy(p => p.SalePrice ?? p.Price).ThenBy(p => p.Id),
             "expensive" => query.OrderByDescending(p => p.SalePrice ?? p.Price).ThenBy(p => p.Id),
-            _ => query.OrderByDescending(p => p.Id)
+            _ => query.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id)
         };
         var available = db.Products.AsNoTracking().Where(p => p.IsActive && p.StockQuantity > 0);
         return new CatalogPage(await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(),

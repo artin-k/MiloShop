@@ -1,4 +1,4 @@
-﻿using MiloShop.Infrastructure.Persistence;
+using MiloShop.Infrastructure.Persistence;
 using MiloShop.Domain.Entities;
 using MiloShop.Web.ViewModels.Shop;
 using Microsoft.AspNetCore.Mvc;
@@ -27,11 +27,17 @@ namespace MiloShop.Web.Controllers
             decimal? maxPrice,
             int? categoryId, string? brand = null, string? material = null, int page = 1)
         {
+            q = string.IsNullOrWhiteSpace(q) ? null : q.Trim();
+            sort = sort is "cheap" or "expensive" ? sort : "new";
+            var invalidPrice = ModelState[nameof(minPrice)]?.Errors.Count > 0 ||
+                ModelState[nameof(maxPrice)]?.Errors.Count > 0 || minPrice < 0 || maxPrice < 0;
+            var priceError = invalidPrice ? "قیمت را به تومان و با عدد نامنفی وارد کنید."
+                : minPrice > maxPrice ? "سقف قیمت باید بیشتر از حداقل قیمت یا برابر با آن باشد." : null;
+
             var result = await _catalog.GetCatalogAsync(new CatalogFilter(q, sort, minPrice, maxPrice, categoryId, brand, material, page));
             var model = new ShopViewModel
             {
-                ShopName = "MiloShop",
-                ShopDescription = "لوازم‌التحریر و هدیه برای لحظه‌های خلاقانه",
+                PriceError = priceError,
                 Products = result.Products,
                 Categories = result.Categories,
                 Brands = result.Brands, Materials = result.Materials,

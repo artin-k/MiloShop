@@ -1,0 +1,61 @@
+@model Product
+@{
+    var price = Model.SalePrice ?? Model.Price;
+    var discounted = price < Model.Price;
+    var icon = Model.Category?.Icon ?? StationeryIcon.ForCategory(Model.Category?.Name);
+    var returnUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}#catalog-results";
+    var signedIn = User.Identity?.IsAuthenticated == true;
+}
+<article class="shop-card" data-cover="@icon">
+    <a class="shop-card__media" asp-route="ProductDetails" asp-route-id="@Model.Id" asp-route-slug="@Model.Slug" aria-label="@Model.Title">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="" loading="lazy" decoding="async" width="400" height="250" />
+        }
+        else
+        {
+            <partial name="_NotebookCover" model="icon" />
+        }
+        @if (discounted)
+        {
+            <span class="shop-card__sale">تخفیف</span>
+        }
+    </a>
+    <div class="shop-card__body">
+        @if (!string.IsNullOrWhiteSpace(Model.Category?.Name))
+        {
+            <p class="shop-card__category">@Model.Category.Name</p>
+        }
+        <h3><a asp-route="ProductDetails" asp-route-id="@Model.Id" asp-route-slug="@Model.Slug">@Model.Title</a></h3>
+        @if (!string.IsNullOrWhiteSpace(Model.ShortDescription))
+        {
+            <p class="shop-card__summary">@Model.ShortDescription</p>
+        }
+        <div class="shop-card__bottom">
+            <p class="shop-card__price">
+                <strong>@price.ToString("#,0.##")</strong> <small>تومان</small>
+                @if (discounted)
+                {
+                    <del aria-label="@($"قیمت قبلی {Model.Price:#,0.##} تومان")">@Model.Price.ToString("#,0.##")</del>
+                }
+            </p>
+            <div class="shop-card__actions">
+                @if (signedIn)
+                {
+                    <form method="post" asp-controller="Cart" asp-action="Add" asp-route-id="@Model.Id" asp-route-returnUrl="@returnUrl">
+                        <button class="button shop-card__buy" type="submit" aria-label="@($"افزودن {Model.Title} به سبد")">
+                            <partial name="_Icon" model='@("cart")' /> افزودن به سبد
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a class="button shop-card__buy" asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@returnUrl" aria-label="@($"ورود برای خرید {Model.Title}")">
+                        <partial name="_Icon" model='@("cart")' /> ورود و خرید
+                    </a>
+                }
+                <partial name="_CompareProduct" model="Model" />
+            </div>
+        </div>
+    </div>
+</article>
