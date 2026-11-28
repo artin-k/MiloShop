@@ -39,8 +39,8 @@ function mountImagination(root) {
   const palette = Array.from({ length: DEPTH_BANDS }, (_, i) => {
     const shade = i / (DEPTH_BANDS - 1);
     return {
-      light: `rgb(${74 - shade * 47} ${109 - shade * 56} ${95 - shade * 48} / ${0.55 + shade * 0.4})`,
-      dark: `rgb(${119 + shade * 93} ${160 + shade * 69} ${144 + shade * 68} / ${0.5 + shade * 0.45})`,
+      light: `rgb(${48 + shade * 54} ${105 - shade * 51} ${157 - shade * 19} / ${0.55 + shade * 0.4})`,
+      dark: `rgb(${104 + shade * 112} ${160 + shade * 16} ${228 + shade * 22} / ${0.5 + shade * 0.45})`,
     };
   });
   let width = 0,
@@ -118,7 +118,7 @@ function mountImagination(root) {
       const [x, y] = project(Math.cos(angle) * 1.27, wave * 1.15, wave * 0.65);
       addDot(orbit, x, y, radius * 0.75);
     }
-    context.fillStyle = dark ? "rgb(188 223 207 / 0.27)" : "rgb(55 105 85 / 0.24)";
+    context.fillStyle = dark ? "rgb(255 213 136 / 0.36)" : "rgb(152 101 35 / 0.30)";
     context.fill(orbit);
     for (let i = 0; i < PARTICLE_COUNT * 3; i += 3) {
       const [x, y, depth] = project(current[i], current[i + 1], current[i + 2]);

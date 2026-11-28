@@ -1,0 +1,31 @@
+@model MiloShop.Web.ViewModels.Home.HomePageViewModel
+@* Layout adapted from Hirael Feature 07 by Mohammad Shehadeh (MIT).
+   https://hirael.com/blocks/features/feature-07 *@
+@{
+    var icons = new[] { "notebook", "pen", "desk" };
+}
+<section class="studio-section desk-guide" id="gate" aria-labelledby="desk-title">
+    <div class="studio-shell desk-guide__shell">
+        <header class="desk-guide__heading">
+            <p class="desk-guide__label">@Model.Content["DeskLabel"]</p>
+            <h2 id="desk-title">@Model.Content["DeskTitle"]</h2>
+            <p>@Model.Content["DeskIntro"]</p>
+        </header>
+        <ul class="desk-guide__cards">
+            @for (var i = 0; i < icons.Length; i++)
+            {
+                var index = i + 1;
+                <li>
+                    <a class="desk-card" data-cover="@icons[i]" asp-route="ShopIndex" asp-route-q='@Model.Content["DeskQuery" + index]'>
+                        <span class="desk-card__orb"><partial name="_Icon" model="icons[i]" /></span>
+                        <div>
+                            <h3>@Model.Content["DeskLink" + index]</h3>
+                            <p>@Model.Content["DeskHint" + index]</p>
+                        </div>
+                    </a>
+                </li>
+            }
+        </ul>
+        <p class="desk-guide__tip">@Model.Content["DeskTip"]</p>
+    </div>
+</section>

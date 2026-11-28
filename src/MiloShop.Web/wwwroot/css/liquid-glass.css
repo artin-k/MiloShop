@@ -3,14 +3,13 @@
     --glass-face: #23342e;
     --glass-shine: #ffffff19;
     --glass-edge: #c4e0cc38;
-    --glass-selected: #618d7652;
+    --glass-selected: color-mix(in srgb, var(--pencil-violet) 18%, var(--surface));
     --glass-shadow: #050f0b40;
 }
 :root[data-theme="light"] {
     --glass-face: #f7f6ed;
     --glass-shine: #ffffffb8;
     --glass-edge: #53715b41;
-    --glass-selected: #8cb79c59;
     --glass-shadow: #344f3b1c;
 }
 
@@ -76,7 +75,7 @@
     border: 1px solid var(--glass-edge);
     border-radius: 18px;
 }
-.admin-shortcuts a:hover { border-color: var(--ember); }
+.admin-shortcuts a:hover { border-color: var(--pencil-accent); }
 .admin-shortcuts span { color: var(--bone-dim); font-size: 14px; }
 .commerce-page :is(.admin-toolbar, .admin-card) { margin-block: 16px; }
 .commerce-page .admin-card {

@@ -4,7 +4,7 @@
         <div class="foot-brand"><span class="footer-word">MILOSHOP</span><p>برای فکرهایی که هنوز روی کاغذ نیامده‌اند. نوشت‌افزار و ابزار خلاقیت برای شروع‌های تازه.</p></div>
         <div><h4>کشف کن</h4><ul><li><a href="/Shop">فروشگاه</a></li><li><a href="/Shop?sort=new">تازه‌ترین محصولات</a></li><li><a href="@(Model["Home.FeaturesVisibility"] == "hidden" ? "/#bookshelf" : "/#pathways")">مجموعه‌ها</a></li></ul></div>
         <div><h4>حساب شما</h4><ul><li><a href="/Profile">پروفایل</a></li><li><a href="/Cart">سبد خرید</a></li><li><a href="/Auth/SignUp">ساخت حساب</a></li></ul></div>
-        <div><h4>میلو</h4><ul>@if (Model["Home.DeskVisibility"] != "hidden") { <li><a href="/#gate">داستان ما</a></li> }<li><a href="/#bookshelf">مجموعه‌های میلو</a></li>
+        <div><h4>میلو</h4><ul>@if (Model["Home.DeskVisibility"] != "hidden") { <li><a href="/#gate">راهنمای چیدمان میز</a></li> }<li><a href="/#bookshelf">مجموعه‌های میلو</a></li>
             @if (!string.IsNullOrWhiteSpace(Model["MainPhone"])) { <li><a href="tel:@Model["MainPhone"]">@Model["MainPhone"]</a></li> }
             @if (!string.IsNullOrWhiteSpace(Model["SupportEmail"])) { <li><a href="mailto:@Model["SupportEmail"]">@Model["SupportEmail"]</a></li> }
             @if (!string.IsNullOrWhiteSpace(Model["OfficeAddress"])) { <li>@Model["OfficeAddress"]</li> }

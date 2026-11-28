@@ -25,6 +25,10 @@
     }
     <!script type="importmap">@Json.Serialize(new { imports = new Dictionary<string, string> { ["milo-imagination-shapes"] = shapeModule } })</!script>
     <script type="module" src="~/js/imagination-orb.js" asp-append-version="true"></script>
+    @if (Model.Content["DeskVisibility"] == "visible")
+    {
+        <script type="module" src="~/js/desk-guide.js" asp-append-version="true"></script>
+    }
     @if (Model.Content["ReviewsVisibility"] == "visible" && Model.Testimonials.Count > 1)
     {
         <script type="module" src="~/js/testimonials.js" asp-append-version="true"></script>
@@ -62,12 +66,7 @@
 }
 @if (Model.Content["DeskVisibility"] == "visible")
 {
-<section class="studio-section" id="gate" aria-labelledby="desk-title"><div class="studio-shell desk-spread">
-    <figure><img src="/images/studio/desk-1-736.webp" srcset="/images/studio/desk-1-360.webp 360w, /images/studio/desk-1-736.webp 736w" sizes="(max-width: 820px) calc(100vw - 32px), 40vw" width="736" height="1104" loading="lazy" decoding="async" alt="چیدمان دفتر، قلم و ابزار کار روزانه" /></figure>
-    <div><p class="eyebrow">@Model.Content["DeskLabel"]</p><h2 id="desk-title">@Model.Content["DeskTitle"]</h2><p>@Model.Content["DeskIntro"]</p>
-    <ul class="desk-list"><li><a asp-route="ShopIndex" asp-route-q='@Model.Content["DeskQuery1"]'>@Model.Content["DeskLink1"]</a><span>@Model.Content["DeskHint1"]</span></li><li><a asp-route="ShopIndex" asp-route-q='@Model.Content["DeskQuery2"]'>@Model.Content["DeskLink2"]</a><span>@Model.Content["DeskHint2"]</span></li><li><a asp-route="ShopIndex" asp-route-q='@Model.Content["DeskQuery3"]'>@Model.Content["DeskLink3"]</a><span>@Model.Content["DeskHint3"]</span></li></ul>
-    <p>@Model.Content["DeskTip"]</p></div>
-</div></section>
+    <partial name="_DeskGuide" model="Model" />
 }
 @if (Model.Content["ClosingVisibility"] == "visible")
 {
