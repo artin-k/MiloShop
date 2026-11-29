@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -67,11 +67,12 @@ namespace MiloShop.Web.Controllers
 
         // GET /Profile/Edit
         [HttpGet("Edit")]
-        public async Task<IActionResult> Edit()
+        public async Task<IActionResult> Edit(string? returnUrl = null)
         {
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return Redirect("/Auth/Login");
 
+            ViewData["ReturnUrl"] = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             var vm = new UpdateProfileVM
             {
                 UserName = user.UserName ?? "",
@@ -88,8 +89,10 @@ namespace MiloShop.Web.Controllers
         // POST /Profile/Edit
         [HttpPost("Edit")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(UpdateProfileVM vm)
+        public async Task<IActionResult> Edit(UpdateProfileVM vm, string? returnUrl = null)
         {
+            var localReturnUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+            ViewData["ReturnUrl"] = localReturnUrl;
             if (!ModelState.IsValid)
                 return View(vm);
 
@@ -122,6 +125,9 @@ namespace MiloShop.Web.Controllers
                     ModelState.AddModelError("", e.Description);
                 return View(vm);
             }
+
+            if (localReturnUrl is not null)
+                return LocalRedirect(localReturnUrl);
 
             TempData["ProfileSaved"] = "پروفایل با موفقیت به‌روزرسانی شد.";
             return RedirectToAction(nameof(Index));

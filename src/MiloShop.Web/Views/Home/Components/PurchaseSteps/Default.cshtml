@@ -1,0 +1,74 @@
+@using MiloShop.Web.ViewModels.Home
+@model PurchaseProgress
+@{
+    var returnUrl = Url.Content("~/#eternity");
+    var editUrl = Url.Action("Edit", "Profile", new { returnUrl });
+    var cartUrl = Url.Action("Index", "Cart");
+    var needsCartReview = Model.Cart == PurchaseCartState.NeedsReview;
+    var steps = new (string Title, string Description, bool Complete, string? Href)[]
+    {
+        ("حساب کاربری", Model.SignedIn ? "به حساب میلو وارد شده‌ای." : "ثبت‌نام کن یا وارد حساب میلو شو.",
+            Model.SignedIn, Url.Action("Index", "Profile")),
+        ("اطلاعات تحویل", Model.HasDeliveryDetails ? "اطلاعات تحویل در حسابت ذخیره شده است." : "نام کامل، شماره تماس و آدرس را ذخیره کن.",
+            Model.HasDeliveryDetails, editUrl),
+        ("انتخاب محصول", needsCartReview ? "موجودی بعضی از کالاهای سبد تغییر کرده است. سبدت را بررسی کن."
+            : Model.Cart == PurchaseCartState.Ready ? "محصول انتخابی در سبد خرید است."
+            : "نوشت‌افزار دلخواهت را به سبد خرید اضافه کن.", Model.Cart == PurchaseCartState.Ready, cartUrl),
+        ("بازبینی سفارش", "مبلغ و اطلاعات تحویل را قبل از ثبت سفارش بررسی کن.", false, null)
+    };
+    var (nextLabel, nextUrl) = Model.CurrentStep switch
+    {
+        1 => ("ساخت حساب", Url.Action("SignUp", "Auth", new { returnUrl })),
+        2 => ("تکمیل اطلاعات تحویل", editUrl),
+        3 when needsCartReview => ("بررسی سبد خرید", cartUrl),
+        3 => ("انتخاب نوشت‌افزار", Url.RouteUrl("ShopIndex")),
+        _ => ("بازبینی سفارش", Url.Action("Checkout", "Cart"))
+    };
+}
+<section class="studio-section purchase-steps" id="eternity" aria-labelledby="purchase-steps-title">
+    <div class="studio-shell purchase-steps__shell">
+        <h2 id="purchase-steps-title">مسیر خرید شما</h2>
+        <ol class="purchase-steps__list" aria-labelledby="purchase-steps-title">
+            @for (var i = 0; i < steps.Length; i++)
+            {
+                var step = steps[i];
+                var current = i + 1 == Model.CurrentStep;
+                var attention = i == 2 && needsCartReview;
+                var status = step.Complete ? "complete" : attention ? "attention" : current ? "current" : "upcoming";
+                <li class="purchase-step" data-status="@status" aria-current="@(current ? "step" : null)">
+                    <span class="purchase-step__marker" aria-hidden="true">
+                        @if (step.Complete)
+                        {
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        }
+                        else
+                        {
+                            @(attention ? "!" : "۱۲۳۴"[i].ToString())
+                        }
+                    </span>
+                    <div class="purchase-step__copy">
+                        <p class="purchase-step__status">@(step.Complete ? "انجام شده" : attention ? "نیاز به بررسی" : current ? "مرحله بعد" : "در انتظار")</p>
+                        <h3>
+                            @if (step.Complete)
+                            {
+                                <a href="@step.Href">@step.Title</a>
+                            }
+                            else
+                            {
+                                @step.Title
+                            }
+                        </h3>
+                        <p>@step.Description</p>
+                    </div>
+                </li>
+            }
+        </ol>
+        <div class="purchase-steps__actions">
+            <a class="button button--primary" href="@nextUrl">@nextLabel <span aria-hidden="true">←</span></a>
+            @if (!Model.SignedIn)
+            {
+                <a class="text-link" asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@returnUrl">ورود به حساب</a>
+            }
+        </div>
+    </div>
+</section>

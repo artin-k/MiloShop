@@ -1,4 +1,4 @@
-﻿using MiloShop.Application.Catalog;
+using MiloShop.Application.Catalog;
 using MiloShop.Web.ViewModels.Home;
 using MiloShop.Web.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -17,6 +17,7 @@ namespace MiloShop.Web.Controllers
             _settings = settings;
         }
 
+        [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
         [HttpGet("")]
         public async Task<IActionResult> Index()
         {

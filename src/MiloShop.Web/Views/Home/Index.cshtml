@@ -70,15 +70,7 @@
 }
 @if (Model.Content["ClosingVisibility"] == "visible")
 {
-<section class="studio-section" id="eternity">
-    <div class="studio-shell studio-closing">
-        <p class="eyebrow">@Model.Content["ClosingLabel"]</p>
-        <h2>@Model.Content["ClosingTitle"]</h2><div class="actions">
-            <a class="button button--primary" href="/Shop">@Model.Content["ClosingShop"]</a>
-            <a class="text-link" href="#bookshelf">@Model.Content["ClosingCollections"]</a>
-            </div>
-    </div>
-</section>
+    @await Component.InvokeAsync("PurchaseSteps")
 }
 @if (Model.Content["ReviewsVisibility"] == "visible")
 {
