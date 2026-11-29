@@ -1,0 +1,24 @@
+@model Order
+@{ ViewData["Title"] = $"سفارش #{Model.Id}"; }
+<header class="dash-heading"><h1>@ViewData["Title"]</h1><a class="dash-text-link" asp-action="Orders">بازگشت به سفارش‌ها ←</a></header>
+<div class="dash-columns">
+    <section class="dash-panel"><header><h2>اقلام سفارش</h2></header>
+        <ul class="dash-list">
+            @foreach (var item in Model.Items)
+            {
+                <li><div><span><strong>@(item.Product?.Title ?? "محصول")</strong><small>@item.Quantity عدد × @item.UnitPrice.ToString("N0") تومان</small></span>
+                    <span>@((item.Quantity * item.UnitPrice).ToString("N0")) تومان</span></div></li>
+            }
+        </ul>
+        <dl class="dash-facts">
+            <dt>تخفیف</dt><dd>@((Model.DiscountAmount ?? 0m).ToString("N0")) تومان</dd>
+            <dt>مبلغ نهایی</dt><dd>@((Model.FinalAmount ?? Model.TotalAmount - (Model.DiscountAmount ?? 0m)).ToString("N0")) تومان</dd>
+        </dl>
+    </section>
+    <section class="dash-panel"><header><h2>جزئیات ارسال</h2></header>
+        <dl class="dash-facts"><dt>وضعیت</dt><dd>@Model.Status</dd><dt>گیرنده</dt><dd>@Model.RecipientFullName</dd>
+            <dt>شماره تماس</dt><dd><bdi>@Model.RecipientPhoneNumber</bdi></dd><dt>نشانی</dt><dd>@Model.ShippingAddress</dd>
+            @if (!string.IsNullOrWhiteSpace(Model.PostalCode)) { <dt>کد پستی</dt><dd>@Model.PostalCode</dd> }
+        </dl>
+    </section>
+</div>

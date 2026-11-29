@@ -1,20 +1,18 @@
 @model MiloShop.Web.ViewModels.Profile.DashboardVM
-@{ ViewData["Title"] = "حساب شما | میلوشاپ"; }
-<header class="storefront-heading"><p class="eyebrow">YOUR SPACE / MILOSHOP</p><h1>سلام، @(Model.FullName ?? Model.UserName).</h1><p>اطلاعات حساب و وضعیت خریدهای شما.</p></header>
+@{ ViewData["Title"] = "حساب من"; }
+<header class="dash-heading"><h1>سلام، @(string.IsNullOrWhiteSpace(Model.FullName) ? Model.UserName : Model.FullName)</h1><a class="btn btn-primary" asp-action="Edit"><partial name="_Icon" model="@("pen")" /> ویرایش اطلاعات</a></header>
 @if (TempData["ProfileSaved"] is string message) { <p class="notice" role="status">@message</p> }
-<div class="two-columns">
-    <section class="panel"><h2>حساب من</h2><dl class="totals"><dt>نام کاربری</dt><dd>@Model.UserName</dd><dt>ایمیل</dt><dd>@Model.Email</dd><dt>تلفن</dt><dd>@(Model.PhoneNumber ?? "ثبت نشده")</dd><dt>سفارش‌ها</dt><dd>@Model.OrdersCount</dd><dt>آدرس</dt><dd>@(Model.Address ?? "ثبت نشده")</dd></dl><div class="actions"><a class="button" href="/Profile/Edit">ویرایش اطلاعات</a><a class="button" href="/Cart">سبد خرید (@Model.CartItems.Count)</a></div></section>
-    <aside class="panel"><h2>فصل بعدی شما.</h2><p>انتخاب‌های تازه میلو را ببینید و ایده بعدی خودتان را شروع کنید.</p><div class="actions"><a class="button button--primary" href="/Shop">فروشگاه ←</a><form asp-controller="Auth" asp-action="Logout" method="post"><button class="button" type="submit">خروج</button></form></div></aside>
+<div class="dash-stats dash-stats--account">
+    <a class="dash-stat" asp-action="Orders"><span class="dash-stat-icon"><partial name="_Icon" model="@("planner")" /></span><span>سفارش‌های من</span><strong>@Model.OrdersCount</strong></a>
+    <a class="dash-stat" asp-controller="Cart" asp-action="Index"><span class="dash-stat-icon"><partial name="_Icon" model="@("cart")" /></span><span>در سبد خرید</span><strong>@Model.CartQuantity <small>عدد</small></strong></a>
+    <a class="dash-stat" asp-action="Edit"><span class="dash-stat-icon"><partial name="_Icon" model="@("home")" /></span><span>اطلاعات ارسال</span><strong>@(Model.HasDeliveryDetails ? "تکمیل شده" : "تکمیل اطلاعات")</strong></a>
 </div>
-<section class="panel"><h2>سفارش‌های اخیر</h2>
-    @if (!Model.Orders.Any()) { <p>هنوز سفارشی ثبت نکرده‌اید.</p> }
-    else
-    {
-        <div class="table-wrap"><table><thead><tr><th>شماره سفارش</th><th>تاریخ</th><th>وضعیت</th><th>مبلغ</th></tr></thead><tbody>
-        @foreach (var order in Model.Orders)
-        {
-            <tr><td>#@order.Id</td><td>@order.OrderedAt.ToLocalTime().ToString("yyyy/MM/dd")</td><td>@order.Status</td><td>@((order.FinalAmount ?? order.TotalAmount).ToString("N0")) تومان</td></tr>
-        }
-        </tbody></table></div>
-    }
-</section>
+<div class="dash-columns">
+    <section class="dash-panel"><header><h2>سفارش‌های اخیر</h2><a asp-action="Orders">مشاهده همه ←</a></header>
+        <partial name="_DashboardOrders" model="Model.Orders" />
+        @if (Model.OrdersCount == 0) { <a class="dash-text-link" asp-route="ShopIndex">انتخاب اولین محصول ←</a> }
+    </section>
+    <section class="dash-panel"><header><h2>مشخصات حساب</h2></header>
+        <dl class="dash-facts"><dt>نام کاربری</dt><dd><bdi>@Model.UserName</bdi></dd><dt>ایمیل</dt><dd><bdi>@Model.Email</bdi></dd><dt>شماره تماس</dt><dd><bdi>@(Model.PhoneNumber ?? "ثبت نشده")</bdi></dd><dt>نشانی ارسال</dt><dd>@(Model.Address ?? "ثبت نشده")</dd></dl>
+    </section>
+</div>

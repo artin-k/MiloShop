@@ -1,6 +1,7 @@
 @model MiloShop.Web.ViewModels.Profile.UpdateProfileVM
-@{ ViewData["Title"] = "ویرایش حساب | میلوشاپ"; }
-<section class="form-panel"><p class="eyebrow">YOUR DETAILS</p><h1>اطلاعات شما.</h1>
+@{ ViewData["Title"] = "ویرایش حساب"; }
+<header class="dash-heading"><h1>ویرایش اطلاعات حساب</h1></header>
+<section class="dash-panel dash-form">
     <form asp-controller="Profile" asp-action="Edit" method="post">
         @if (ViewData["ReturnUrl"] is string returnUrl)
         {
@@ -11,7 +12,7 @@
         <label asp-for="FullName">نام و نام خانوادگی</label><input asp-for="FullName" autocomplete="name" /><span asp-validation-for="FullName" class="error"></span>
         <label asp-for="PhoneNumber">شماره تماس</label><input asp-for="PhoneNumber" autocomplete="tel" /><span asp-validation-for="PhoneNumber" class="error"></span>
         <label asp-for="Address">آدرس</label><textarea asp-for="Address" autocomplete="street-address"></textarea><span asp-validation-for="Address" class="error"></span>
-        <label asp-for="DateOfBirth">تاریخ تولد</label><input asp-for="DateOfBirth" type="date" />
+        <label asp-for="DateOfBirth">تاریخ تولد</label><input asp-for="DateOfBirth" type="date" /><span asp-validation-for="DateOfBirth" class="error"></span>
         <label asp-for="Gender">جنسیت (اختیاری)</label><select asp-for="Gender"><option value="">انتخاب نشده</option><option value="Male">مرد</option><option value="Female">زن</option></select>
         <button class="button button--primary" type="submit">ذخیره اطلاعات</button>
     </form><p class="form-hint"><a href="/Profile">بازگشت به حساب</a></p>

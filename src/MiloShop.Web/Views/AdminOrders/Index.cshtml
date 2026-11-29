@@ -6,13 +6,15 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-    <div class="text-muted">لیست سفارش‌های ثبت‌شده</div>
+    <h1>@(ViewBag.Pending ? "سفارش‌های در انتظار بررسی" : "سفارش‌ها")</h1>
+    @if (ViewBag.Pending) { <a class="btn" asp-route="AdminOrdersIndex">همه سفارش‌ها</a> }
+    else { <a class="btn" asp-route="AdminOrdersIndex" asp-route-pending="true">در انتظار بررسی</a> }
 </div>
 
 @if (!Model.Any())
 {
     <div class="alert alert-secondary border-0">
-        هنوز سفارشی ثبت نشده است.
+        سفارشی برای نمایش وجود ندارد.
     </div>
 }
 else
@@ -76,4 +78,13 @@ else
             </table>
         </div>
     </div>
+}
+
+@if (ViewBag.Pages > 1)
+{
+    <nav class="pagination" aria-label="صفحه‌های سفارش">
+        @if (ViewBag.Page > 1) { <a asp-route="AdminOrdersIndex" asp-route-pending="@ViewBag.Pending" asp-route-page="@(ViewBag.Page - 1)">صفحه قبل</a> }
+        <span>صفحه @ViewBag.Page از @ViewBag.Pages</span>
+        @if (ViewBag.Page < ViewBag.Pages) { <a asp-route="AdminOrdersIndex" asp-route-pending="@ViewBag.Pending" asp-route-page="@(ViewBag.Page + 1)">صفحه بعد</a> }
+    </nav>
 }

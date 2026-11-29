@@ -4,6 +4,14 @@
     {
         public const string PendingReviewStatus = "در انتظار بررسی";
 
+        public static string? NextStatus(string current) => current switch
+        {
+            PendingReviewStatus => "در حال آماده‌سازی",
+            "در حال آماده‌سازی" => "ارسال شده",
+            "ارسال شده" => "تحویل داده شده",
+            _ => null
+        };
+
         public int Id { get; set; }
 
         public string UserId { get; set; } = null!;

@@ -1,3 +1,5 @@
-﻿@{
-    Layout = "_Layout";
+@{
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+    Layout = controller == "Profile" || controller?.StartsWith("Admin", StringComparison.Ordinal) == true
+        ? "_DashboardLayout" : "_Layout";
 }

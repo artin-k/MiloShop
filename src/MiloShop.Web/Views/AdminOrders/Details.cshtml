@@ -41,7 +41,7 @@
 
             <div class="d-flex justify-content-between">
                 <span class="text-muted">تخفیف</span>
-                <span>@(Model.DiscountAmount ?? 0m).ToString("N0") تومان</span>
+                <span>@((Model.DiscountAmount ?? 0m).ToString("N0")) تومان</span>
             </div>
 
             <div class="d-flex justify-content-between mt-2">
@@ -53,6 +53,14 @@
                 <span class="text-muted">وضعیت</span>
                 <span class="badge text-bg-info">@Model.Status</span>
             </div>
+
+            @if (Order.NextStatus(Model.Status) is string next)
+            {
+                <form asp-action="Advance" asp-route-id="@Model.Id" method="post">
+                    <input type="hidden" name="fromStatus" value="@Model.Status" />
+                    <button class="btn btn-primary" type="submit">تغییر وضعیت به «@next»</button>
+                </form>
+            }
 
             @if (!string.IsNullOrWhiteSpace(Model.CouponCode))
             {

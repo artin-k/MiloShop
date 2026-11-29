@@ -1,18 +1,12 @@
-﻿namespace MiloShop.Web.ViewModels.Profile
-{
-    public class DashboardVM
-    {
-        public string UserName { get; set; } = "";
-        public string Email { get; set; } = "";
-        public string? FullName { get; set; }
-        public string? Gender { get; set; }
-        public string? PhoneNumber { get; set; }
-        public string? ProfileImageUrl { get; set; }
-        public DateTime? DateOfBirth { get; set; }
-        public string? Address { get; set; }
+using MiloShop.Web.ViewModels.Dashboard;
 
-        public int OrdersCount { get; set; }
-        public List<MiloShop.Domain.Entities.Order> Orders { get; set; } = [];
-        public List<CartItemVM> CartItems { get; set; } = new();
-    }
+namespace MiloShop.Web.ViewModels.Profile;
+
+public record DashboardVM(string UserName, string? FullName, string? Email, string? PhoneNumber,
+    string? Address, int CartQuantity, int OrdersCount, IReadOnlyList<OrderSummary> Orders)
+{
+    public bool HasDeliveryDetails => !string.IsNullOrWhiteSpace(FullName)
+        && !string.IsNullOrWhiteSpace(PhoneNumber) && !string.IsNullOrWhiteSpace(Address);
 }
+
+public record OrderHistory(IReadOnlyList<OrderSummary> Orders, int Page, int Pages);

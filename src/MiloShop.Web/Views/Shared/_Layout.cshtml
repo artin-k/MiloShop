@@ -42,10 +42,6 @@
     <partial name="_Header" />
     <div class="page" id="top">
         <main id="main" class="@(scene ? "" : "shop-shell")">
-            @if (!scene && User.IsInRole("Admin") && Context.Request.Path.StartsWithSegments("/Admin"))
-            {
-                <partial name="_AdminNav" />
-            }
             @if (TempData["OrderError"] is string orderError) { <p class="notice error" role="alert">@orderError</p> }
             @if (TempData["OrderPlaced"] is string orderPlaced) { <p class="notice" role="status">@orderPlaced</p> }
             @if (ViewData["ProductList"] is not true && TempData["CartNotice"] is string cartNotice)
@@ -66,10 +62,6 @@
         <script defer src="~/vendor/threeui/kage.js" asp-append-version="true"></script>
     }
     <script defer src="~/js/milo.js" asp-append-version="true"></script>
-    @if (!scene && User.IsInRole("Admin") && Context.Request.Path.StartsWithSegments("/Admin"))
-    {
-        <script type="module" src="~/vendor/liquid-glass/navigation.js" asp-append-version="true"></script>
-    }
     <script type="module" src="~/js/doodle-footer.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

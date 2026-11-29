@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using MiloShop.Infrastructure.Persistence;
 using MiloShop.Domain.Entities;
 using MiloShop.Web.ViewModels.Profile;
+using MiloShop.Web.ViewModels.Dashboard;
 
 namespace MiloShop.Web.Controllers
 {
@@ -29,40 +30,62 @@ namespace MiloShop.Web.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return Redirect("/Auth/Login");
 
-            // Load cart items (and product info) for this user
-            var cartItems = await _db.CartItems
-                .Where(c => c.UserId == user.Id)
-                .Include(c => c.Product)
-                .ToListAsync();
+            var orders = OrdersFor(user.Id);
+            var cartQuantity = await _db.CartItems.Where(item => item.UserId == user.Id)
+                .SumAsync(item => item.Quantity);
+            return View(new DashboardVM(user.UserName ?? "", user.FullName, user.Email,
+                user.PhoneNumber, user.Address, cartQuantity, await orders.CountAsync(),
+                await orders.Take(3).Select(OrderSummary.FromOrder).ToListAsync()));
+        }
 
-            // Load orders count (or orders list if you want)
-            var ordersCount = await _db.Orders.CountAsync(o => o.UserId == user.Id);
+        private IOrderedQueryable<Order> OrdersFor(string userId) =>
+            _db.Orders.AsNoTracking().Where(order => order.UserId == userId)
+                .OrderByDescending(order => order.OrderedAt).ThenByDescending(order => order.Id);
 
-            var vm = new DashboardVM
+        [HttpGet("Orders")]
+        public async Task<IActionResult> Orders(int page = 1)
+        {
+            var userId = _userManager.GetUserId(User);
+            if (userId is null) return Challenge();
+            const int pageSize = 12;
+            var orders = OrdersFor(userId);
+            var pages = Math.Max(1, (int)Math.Ceiling(await orders.CountAsync() / (double)pageSize));
+            page = Math.Clamp(page, 1, pages);
+            var rows = await orders.Skip((page - 1) * pageSize).Take(pageSize)
+                .Select(OrderSummary.FromOrder).ToListAsync();
+            return View(new OrderHistory(rows, page, pages));
+        }
+
+        [HttpGet("Orders/{id:int}")]
+        public async Task<IActionResult> OrderDetails(int id)
+        {
+            var userId = _userManager.GetUserId(User);
+            if (userId is null) return Challenge();
+            var order = await _db.Orders.AsNoTracking().Include(o => o.Items).ThenInclude(i => i.Product)
+                .SingleOrDefaultAsync(o => o.Id == id && o.UserId == userId);
+            return order == null ? NotFound() : View(order);
+        }
+
+        [HttpGet("Security")]
+        public IActionResult Security() => View(new ChangePasswordVM());
+
+        [HttpPost("Security")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Security(ChangePasswordVM vm, [FromServices] SignInManager<ApplicationUser> signIn)
+        {
+            if (!ModelState.IsValid) return View(vm);
+            var user = await _userManager.GetUserAsync(User);
+            if (user is null) return Challenge();
+            var result = await _userManager.ChangePasswordAsync(user, vm.CurrentPassword, vm.NewPassword);
+            if (!result.Succeeded)
             {
-                UserName = user.UserName ?? "",
-                Email = user.Email ?? "",
-                FullName = user.FullName,
-                Gender = user.Gender,
-                PhoneNumber = user.PhoneNumber,
-                DateOfBirth = user.DateOfBirth,
-                Address = user.Address,
-                ProfileImageUrl = user.ProfileImageUrl,
-
-                OrdersCount = ordersCount,
-                Orders = await _db.Orders.AsNoTracking().Where(o => o.UserId == user.Id)
-                    .OrderByDescending(o => o.OrderedAt).Take(10).ToListAsync(),
-                CartItems = cartItems.Select(ci => new CartItemVM
-                {
-                    Id = ci.Id,
-                    ProductName = ci.Product?.Title ?? "(Deleted product)",
-                    Quantity = ci.Quantity,
-                    UnitPrice = ci.Product?.SalePrice ?? ci.Product?.Price ?? 0,
-                    ProductImageUrl = ci.Product?.ImageUrl
-                }).ToList()
-            };
-
-            return View(vm);
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError("", error.Code == "PasswordMismatch" ? "رمز فعلی درست نیست." : error.Description);
+                return View(vm);
+            }
+            await signIn.RefreshSignInAsync(user);
+            TempData["DashboardNotice"] = "رمز عبور تغییر کرد.";
+            return RedirectToAction(nameof(Index));
         }
 
         // GET /Profile/Edit
@@ -89,7 +112,7 @@ namespace MiloShop.Web.Controllers
         // POST /Profile/Edit
         [HttpPost("Edit")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(UpdateProfileVM vm, string? returnUrl = null)
+        public async Task<IActionResult> Edit(UpdateProfileVM vm, [FromServices] SignInManager<ApplicationUser> signIn, string? returnUrl = null)
         {
             var localReturnUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
             ViewData["ReturnUrl"] = localReturnUrl;
@@ -101,24 +124,15 @@ namespace MiloShop.Web.Controllers
 
             var newUserName = vm.UserName.Trim();
 
-            if (!string.Equals(user.UserName, newUserName, StringComparison.Ordinal))
-            {
-                var setName = await _userManager.SetUserNameAsync(user, newUserName);
-                if (!setName.Succeeded)
-                {
-                    foreach (var e in setName.Errors)
-                        ModelState.AddModelError("", e.Description);
-                    return View(vm);
-                }
-            }
-
+            var nameChanged = !string.Equals(user.UserName, newUserName, StringComparison.Ordinal);
             user.FullName = vm.FullName?.Trim();
             user.Address = vm.Address?.Trim();
             user.PhoneNumber = vm.PhoneNumber?.Trim();
             user.Gender = string.IsNullOrWhiteSpace(vm.Gender) ? null : vm.Gender;
             user.DateOfBirth = vm.DateOfBirth;
 
-            var update = await _userManager.UpdateAsync(user);
+            var update = nameChanged ? await _userManager.SetUserNameAsync(user, newUserName)
+                : await _userManager.UpdateAsync(user);
             if (!update.Succeeded)
             {
                 foreach (var e in update.Errors)
@@ -126,6 +140,7 @@ namespace MiloShop.Web.Controllers
                 return View(vm);
             }
 
+            if (nameChanged) await signIn.RefreshSignInAsync(user);
             if (localReturnUrl is not null)
                 return LocalRedirect(localReturnUrl);
 

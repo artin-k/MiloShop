@@ -1,0 +1,21 @@
+@model IReadOnlyList<MiloShop.Web.ViewModels.Dashboard.OrderSummary>
+@{
+    var admin = ViewContext.RouteData.Values["controller"] as string == "AdminHome";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("fa-IR");
+}
+@if (Model.Count == 0)
+{
+    <p class="dash-empty">@(admin ? "هنوز سفارشی در فروشگاه ثبت نشده است." : "هنوز سفارشی ثبت نکرده‌اید.")</p>
+}
+else
+{
+    <ul class="dash-list">
+    @foreach (var order in Model)
+    {
+        <li><a asp-controller="@(admin ? "AdminOrders" : "Profile")" asp-action="@(admin ? "Details" : "OrderDetails")" asp-route-id="@order.Id">
+            <span><strong>سفارش <bdi>#@order.Id</bdi></strong><small>@order.OrderedAt.ToLocalTime().ToString("yyyy/MM/dd", culture) · @order.Status</small></span>
+            <span class="dash-amount">@order.Amount.ToString("N0") تومان <span aria-hidden="true">←</span></span>
+        </a></li>
+    }
+    </ul>
+}

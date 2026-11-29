@@ -1,0 +1,62 @@
+@{
+    var admin = (ViewContext.RouteData.Values["controller"] as string)?.StartsWith("Admin", StringComparison.Ordinal) == true;
+    var workspaceName = admin ? "مدیریت فروشگاه" : "حساب من";
+}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <title>@ViewData["Title"] | میلو</title>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    <link rel="preload" href="~/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    @foreach (var sheet in new[] { "base", "milo", "themes", "liquid-glass", "dashboard" })
+    {
+        <link rel="stylesheet" href="~/css/@(sheet).css" asp-append-version="true" />
+    }
+</head>
+<body class="commerce-page dashboard">
+    <partial name="_StationeryIcons" />
+    <a class="skip-link" href="#main">پرش به محتوا</a>
+    <div class="dash-shell">
+        <aside class="dash-sidebar">
+            <a class="dash-brand" href="/" title="صفحه اصلی میلو">
+                <span class="dash-logo"><partial name="_Icon" model="@("notebook")" /></span>
+                <span class="dash-brand-copy"><strong>میلو</strong><small>@workspaceName</small></span>
+            </a>
+            <details class="dash-menu" open>
+                <summary>فهرست @workspaceName</summary>
+                <partial name="_DashboardNav" model="admin" />
+            </details>
+            <button class="dash-collapse" type="button" hidden aria-controls="dash-links" aria-expanded="true">
+                <span aria-hidden="true">⇥</span><span class="dash-label">جمع کردن فهرست</span>
+            </button>
+        </aside>
+        <div class="dash-work">
+            <header class="dash-toolbar">
+                <span>@workspaceName</span>
+                <div><a asp-route="ShopIndex"><partial name="_Icon" model="@("shop")" /> فروشگاه</a>
+                    <button class="theme-toggle" type="button" aria-label="تغییر پوسته">
+                        <span class="theme-sun"><partial name="_Icon" model="@("sun")" /></span>
+                        <span class="theme-moon"><partial name="_Icon" model="@("moon")" /></span>
+                    </button>
+                </div>
+            </header>
+            <main id="main" class="dash-main">
+                @foreach (var key in new[] { "OrderError", "OrderPlaced", "CartNotice", "DashboardNotice" })
+                {
+                    if (TempData[key] is string message)
+                    {
+                        <p class="notice" role="status">@message</p>
+                    }
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script defer src="~/js/dashboard.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

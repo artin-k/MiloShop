@@ -1,0 +1,18 @@
+@model MiloShop.Web.ViewModels.Profile.ChangePasswordVM
+@{ ViewData["Title"] = "امنیت حساب"; }
+<header class="dash-heading"><h1>تغییر رمز عبور</h1></header>
+<section class="dash-panel dash-form">
+    <form asp-action="Security" method="post">
+        <div asp-validation-summary="ModelOnly" class="error" role="alert"></div>
+        <label asp-for="CurrentPassword">رمز عبور فعلی</label>
+        <input asp-for="CurrentPassword" type="password" autocomplete="current-password" required />
+        <span asp-validation-for="CurrentPassword" class="error"></span>
+        <label asp-for="NewPassword">رمز عبور تازه</label>
+        <input asp-for="NewPassword" type="password" autocomplete="new-password" required />
+        <span asp-validation-for="NewPassword" class="error"></span>
+        <label asp-for="ConfirmPassword">تکرار رمز تازه</label>
+        <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" required />
+        <span asp-validation-for="ConfirmPassword" class="error"></span>
+        <button class="btn btn-primary" type="submit">ذخیره رمز تازه</button>
+    </form>
+</section>

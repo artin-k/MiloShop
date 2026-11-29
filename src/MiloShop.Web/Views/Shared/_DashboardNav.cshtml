@@ -1,0 +1,44 @@
+@model bool
+@{
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+    var action = ViewContext.RouteData.Values["action"] as string;
+    var sections = new[] {
+        ("AdminHome", "AdminDashboard", "admin", "نمای کلی"),
+        ("AdminOrders", "AdminOrdersIndex", "cart", "سفارش‌ها"),
+        ("AdminProducts", "AdminProductsIndex", "shop", "محصولات"),
+        ("AdminCategories", "AdminCategoriesIndex", "collections", "دسته‌بندی‌ها"),
+        ("AdminOffers", "AdminOffersIndex", "gift", "پیشنهادها"),
+        ("AdminCoupons", "AdminCouponsIndex", "star", "کدهای تخفیف"),
+        ("AdminHomepage", "AdminHomepageIndex", "home", "صفحه اصلی"),
+        ("AdminTestimonials", "AdminTestimonialsIndex", "pen", "دیدگاه‌ها"),
+        ("AdminSettings", "AdminSettingsIndex", "desk", "تنظیمات")
+    };
+}
+<nav id="dash-links" class="dash-links" aria-label="@(Model ? "مدیریت فروشگاه" : "حساب کاربری")">
+    @if (Model)
+    {
+        @foreach (var (section, route, icon, label) in sections)
+        {
+            <a asp-route="@route" aria-current="@(controller == section ? "page" : null)" title="@label" aria-label="@label">
+                <partial name="_Icon" model="icon" /><span class="dash-label">@label</span>
+            </a>
+        }
+        <a class="dash-secondary" asp-controller="Profile" asp-action="Index" title="حساب من" aria-label="حساب من"><partial name="_Icon" model="@("account")" /><span class="dash-label">حساب من</span></a>
+    }
+    else
+    {
+        @foreach (var (target, icon, label) in new[] { ("Index", "admin", "نمای کلی"), ("Edit", "account", "اطلاعات حساب"), ("Orders", "planner", "سفارش‌های من"), ("Security", "key", "امنیت حساب") })
+        {
+            var current = action == target || (target == "Orders" && action == "OrderDetails");
+            <a asp-controller="Profile" asp-action="@target" aria-current="@(current ? "page" : null)" title="@label" aria-label="@label"><partial name="_Icon" model="icon" /><span class="dash-label">@label</span></a>
+        }
+        <a asp-controller="Cart" asp-action="Index" title="سبد خرید" aria-label="سبد خرید"><partial name="_Icon" model="@("cart")" /><span class="dash-label">سبد خرید</span></a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a class="dash-secondary" asp-route="AdminDashboard" title="مدیریت فروشگاه" aria-label="مدیریت فروشگاه"><partial name="_Icon" model="@("desk")" /><span class="dash-label">مدیریت فروشگاه</span></a>
+        }
+    }
+    <form asp-controller="Auth" asp-action="Logout" method="post">
+        <button type="submit" title="خروج از حساب" aria-label="خروج از حساب"><partial name="_Icon" model="@("logout")" /><span class="dash-label">خروج از حساب</span></button>
+    </form>
+</nav>

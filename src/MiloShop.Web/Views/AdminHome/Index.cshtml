@@ -1,17 +1,36 @@
-﻿@{
-    ViewData["Title"] = "داشبورد";
-}
-
-<header class="storefront-heading">
-    <h1>داشبورد مدیریت</h1>
-</header>
-<div class="admin-shortcuts">
-    <a class="panel" asp-route="AdminHomepageIndex"><strong>صفحه اصلی</strong><span>متن بنر، کارت‌های راهنمای خرید، نمادها و پیوندهای جستجو</span></a>
-    <a class="panel" asp-route="AdminTestimonialsIndex"><strong>دیدگاه‌های مشتریان</strong><span>انتخاب یا پنهان کردن دیدگاه‌ها از صفحه اصلی</span></a>
-    <a class="panel" asp-route="AdminProductsIndex"><strong>محصولات</strong><span>قیمت، موجودی، مشخصات و اولویت نمایش در صفحه اصلی</span></a>
-    <a class="panel" asp-route="AdminCategoriesIndex"><strong>دسته‌بندی‌ها</strong><span>مجموعه‌های فروشگاه و قفسه صفحه اصلی</span></a>
-    <a class="panel" asp-route="AdminOrdersIndex"><strong>سفارش‌ها</strong><span>پیگیری خریدها و جزئیات ارسال</span></a>
-    <a class="panel" asp-route="AdminOffersIndex"><strong>پیشنهادها</strong><span>مدیریت پیشنهادهای فروشگاه</span></a>
-    <a class="panel" asp-route="AdminCouponsIndex"><strong>کدهای تخفیف</strong><span>تعریف کد، اعتبار و محدودیت استفاده</span></a>
-    <a class="panel" asp-route="AdminSettingsIndex"><strong>تنظیمات</strong><span>راه‌های تماس و شبکه‌های اجتماعی</span></a>
+@model MiloShop.Web.ViewModels.Dashboard.AdminOverview
+@{ ViewData["Title"] = "داشبورد مدیریت"; }
+<header class="dash-heading"><h1>نمای کلی فروشگاه</h1><a class="btn btn-primary" asp-controller="AdminProducts" asp-action="Create"><partial name="_Icon" model="@("pen")" /> افزودن محصول</a></header>
+<div class="dash-stats">
+    @foreach (var (icon, label, value, unit, route) in new[] {
+        ("notebook", "ارزش سفارش‌های ثبت‌شده", Model.OrderValue.ToString("N0"), "تومان", "AdminOrdersIndex"),
+        ("cart", "کل سفارش‌ها", Model.OrderCount.ToString("N0"), "", "AdminOrdersIndex"),
+        ("planner", "در انتظار بررسی", Model.PendingCount.ToString("N0"), "", "AdminOrdersIndex"),
+        ("shop", "محصولات فعال", Model.ActiveProducts.ToString("N0"), "", "AdminProductsIndex")
+    })
+    {
+        <a class="dash-stat" asp-route="@route" asp-route-pending="@(icon == "planner" ? "true" : null)"><span class="dash-stat-icon"><partial name="_Icon" model="icon" /></span><span>@label</span><strong>@value <small>@unit</small></strong></a>
+    }
+</div>
+<div class="dash-columns">
+    <section class="dash-panel">
+        <header><h2>تازه‌ترین سفارش‌ها</h2><a asp-route="AdminOrdersIndex">همه سفارش‌ها ←</a></header>
+        <partial name="_DashboardOrders" model="Model.RecentOrders" />
+    </section>
+    <section class="dash-panel">
+        <header><h2>پرفروش‌ترین محصولات</h2></header>
+        @if (Model.PopularProducts.Count == 0)
+        {
+            <p class="dash-empty">با ثبت اولین سفارش، محصولات اینجا نمایش داده می‌شوند.</p>
+        }
+        else
+        {
+            <ol class="dash-list">
+                @foreach (var product in Model.PopularProducts)
+                {
+                    <li><a asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@product.Id"><strong>@product.Title</strong><small>@product.Quantity.ToString("N0") عدد</small></a></li>
+                }
+            </ol>
+        }
+    </section>
 </div>
