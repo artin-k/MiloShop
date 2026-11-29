@@ -48,6 +48,10 @@
             }
             @if (TempData["OrderError"] is string orderError) { <p class="notice error" role="alert">@orderError</p> }
             @if (TempData["OrderPlaced"] is string orderPlaced) { <p class="notice" role="status">@orderPlaced</p> }
+            @if (ViewData["ProductList"] is not true && TempData["CartNotice"] is string cartNotice)
+            {
+                <p class="notice" role="status">@cartNotice <a asp-controller="Cart" asp-action="Index">دیدن سبد خرید ←</a></p>
+            }
             @RenderBody()
         </main>
         @await Component.InvokeAsync("Footer")

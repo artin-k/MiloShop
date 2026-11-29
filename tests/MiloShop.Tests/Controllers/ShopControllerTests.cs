@@ -35,8 +35,34 @@ public class ShopControllerTests
         var view = result.Should().BeOfType<ViewResult>().Subject;
         var model = view.Model.Should().BeOfType<ShopViewModel>().Subject;
 
+        model.PriceError.Should().BeNull();
         model.Products.Select(p => p.Title).Should().ContainInOrder("P1", "P2");
         model.Products.Should().OnlyContain(p => p.CategoryId == categoryA.Id);
+    }
+
+    [Fact]
+    public async Task Index_DefaultSortUsesCreationDateAndReportsInvalidPriceRanges()
+    {
+        await using var db = TestDbContextFactory.Create();
+        var category = new Category { Name = "Notebooks" };
+        db.Categories.Add(category);
+        await db.SaveChangesAsync();
+
+        var now = DateTime.UtcNow;
+        db.Products.AddRange(
+            new Product { Title = "New", Slug = "new", Sku = "new", Price = 50, CategoryId = category.Id, CreatedAt = now, StockQuantity = 2 },
+            new Product { Title = "Old", Slug = "old", Sku = "old", Price = 50, CategoryId = category.Id, CreatedAt = now.AddDays(-1), StockQuantity = 2 });
+        await db.SaveChangesAsync();
+
+        var controller = new ShopController(db, new CatalogQueries(db));
+        var result = (ViewResult)await controller.Index(null, null, null, null, null);
+        var model = (ShopViewModel)result.Model!;
+        model.Products.Select(p => p.Title).Should().Equal("New", "Old");
+        model.Sort.Should().Be("new");
+        model.PriceError.Should().BeNull();
+
+        result = (ViewResult)await controller.Index(null, null, 100, 50, null);
+        ((ShopViewModel)result.Model!).PriceError.Should().NotBeNullOrEmpty();
     }
 
     [Fact]

@@ -87,6 +87,7 @@ namespace MiloShop.Web.Controllers
 
             if (Url.IsLocalUrl(returnUrl))
             {
+                TempData["CartNotice"] = $"«{product.Title}» به سبد خرید اضافه شد.";
                 return Redirect(returnUrl!);
             }
 

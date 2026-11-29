@@ -1,38 +1,80 @@
 @model MiloShop.Web.ViewModels.Shop.ShopViewModel
 @{
     ViewData["Title"] = "فروشگاه لوازم‌التحریر و هدیه";
-    ViewData["Description"] = "محصولات میلوشاپ را با دسته‌بندی، قیمت و نام محصول پیدا کنید.";
-    ViewBag.BodyClass = "storefront-page";
+    ViewData["Description"] = "دفتر، قلم، لوازم نقاشی و ابزار میز کار را در فروشگاه میلو بر اساس دسته‌بندی، نام و قیمت پیدا و مقایسه کنید.";
     ViewData["ProductList"] = true;
+    var refined = Model.FilterRoute().Count > 0 || Model.PriceError is not null;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
 }
 
-<div class="storefront-shell">
-    <header class="storefront-heading">
-        <p class="milo-kicker">برای ایده‌های تازه</p>
-        <h1>ابزار مناسبِ شیوه کار شما.</h1>
-        <p>نوشت‌افزار را با دسته‌بندی، برند، جنس و بودجه پیدا کنید. برای جزئیات بیشتر، مشخصات محصولات را کنار هم مقایسه کنید.</p>
-    </header>
-    <partial name="_Filters" model="Model" />
-    <section aria-labelledby="catalog-title">
-        <div class="catalog-heading"><h2 id="catalog-title">نوشت‌افزار و ابزار میز کار</h2><span>@Model.TotalCount محصول · صفحه @Model.Page</span></div>
-        @if (Model.Products.Any())
+<div class="milo-shop @(refined ? "milo-shop--refined" : null)">
+    <header class="shop-hero">
+        <div class="shop-hero__copy">
+            <p><a href="/">خانه</a> <span aria-hidden="true">/</span> فروشگاه</p>
+            <h1>نوشت‌افزار برای<br /> <span>ایده‌های رنگی</span></h1>
+            @if (!refined)
+            {
+                <p>دفتر، قلم و رنگ برای مدرسه، خانه و میز کار.</p>
+            }
+        </div>
+        @if (!refined)
         {
-            <div class="product-grid">
-                @foreach (var product in Model.Products)
-                {
-                    <partial name="_ProductCard" model="product" />
-                }
+            <div class="shop-hero__art">
+                <img src="~/images/shop/stationery-840.webp"
+                     srcset="@Url.Content("~/images/shop/stationery-480.webp") 480w, @Url.Content("~/images/shop/stationery-840.webp") 840w"
+                     sizes="(max-width: 650px) calc(100vw - 64px), (max-width: 1320px) 47vw, 600px"
+                     width="840" height="560" fetchpriority="high" decoding="async" alt="" />
+                <span class="shop-hero__sticker"><partial name="_CrewIllustration" model='@("bird")' /></span>
             </div>
         }
-        else
+    </header>
+
+    <partial name="_Categories" model="Model" />
+    <partial name="_Filters" model="Model" />
+
+    <section class="shop-results" id="catalog-results" aria-labelledby="catalog-title">
+        @if (TempData["CartNotice"] is string cartNotice)
         {
-            <div class="catalog-empty">
-                <partial name="_CrewIllustration" model='@("bird")' />
-                <h2>محصولی پیدا نشد.</h2>
-                <p>عبارت جست‌وجو یا فیلترها را تغییر دهید.</p>
-                <a class="button button--primary" asp-route="ShopIndex">پاک کردن فیلترها</a>
-            </div>
+            <div class="shop-cart-notice" role="status">@cartNotice <a asp-controller="Cart" asp-action="Index">دیدن سبد خرید ←</a></div>
+        }
+        <div class="shop-results__heading">
+            <h2 id="catalog-title">@(Model.Categories.FirstOrDefault(c => c.Id == Model.CategoryId)?.Name ?? "محصولات فروشگاه")</h2>
+            @if (Model.PriceError is null)
+            {
+                <span>@Model.TotalCount.ToString("N0") محصول</span>
+            }
+        </div>
+        @if (Model.PriceError is null)
+        {
+            @if (Model.Products.Count > 0)
+            {
+                <div class="shop-grid">
+                    @foreach (var product in Model.Products)
+                    {
+                        <partial name="_CatalogCard" model="product" />
+                    }
+                </div>
+                <partial name="_Pagination" model="Model" />
+            }
+            else
+            {
+                <div class="catalog-empty shop-empty">
+                    <partial name="_CrewIllustration" model='@("bird")' />
+                    @if (Model.FilterRoute().Keys.Any(key => key != "sort"))
+                    {
+                        <h3>محصولی با این فیلترها پیدا نشد.</h3>
+                        <p>عبارت جست‌وجو یا فیلترها را تغییر دهید.</p>
+                        <a class="button" asp-route="ShopIndex">پاک کردن فیلترها</a>
+                    }
+                    else
+                    {
+                        <h3>هنوز محصولی در فروشگاه موجود نیست.</h3>
+                        <a class="button" href="/#bookshelf">دیدن مجموعه‌ها</a>
+                    }
+                </div>
+            }
         }
     </section>
-    <partial name="_Pagination" model="Model" />
 </div>

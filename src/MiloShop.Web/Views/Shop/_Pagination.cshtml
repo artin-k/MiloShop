@@ -1,10 +1,15 @@
 @model MiloShop.Web.ViewModels.Shop.ShopViewModel
-@{ var pages = (int)Math.Ceiling(Model.TotalCount / (double)Model.PageSize); }
-@if (pages > 1)
+@if (Model.PageCount > 1)
 {
-    <nav class="pagination" aria-label="صفحه‌بندی محصولات">
-        @if (Model.Page > 1) { <a class="button" asp-route="ShopIndex" asp-route-page="@(Model.Page - 1)" asp-route-q="@Model.Query" asp-route-sort="@Model.Sort" asp-route-categoryId="@Model.CategoryId" asp-route-brand="@Model.SelectedBrand" asp-route-material="@Model.SelectedMaterial" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice">صفحه قبل</a> }
-        <span aria-current="page">@Model.Page از @pages</span>
-        @if (Model.Page < pages) { <a class="button" asp-route="ShopIndex" asp-route-page="@(Model.Page + 1)" asp-route-q="@Model.Query" asp-route-sort="@Model.Sort" asp-route-categoryId="@Model.CategoryId" asp-route-brand="@Model.SelectedBrand" asp-route-material="@Model.SelectedMaterial" asp-route-minPrice="@Model.MinPrice" asp-route-maxPrice="@Model.MaxPrice">صفحه بعد</a> }
+    <nav class="shop-pagination" aria-label="صفحه‌بندی محصولات">
+        @if (Model.Page > 1)
+        {
+            <a class="button" asp-route="ShopIndex" asp-all-route-data="@Model.FilterRoute(page: Model.Page - 1)" asp-fragment="catalog-results">صفحه قبل</a>
+        }
+        <span aria-current="page">صفحه @Model.Page از @Model.PageCount</span>
+        @if (Model.Page < Model.PageCount)
+        {
+            <a class="button" asp-route="ShopIndex" asp-all-route-data="@Model.FilterRoute(page: Model.Page + 1)" asp-fragment="catalog-results">صفحه بعد</a>
+        }
     </nav>
 }

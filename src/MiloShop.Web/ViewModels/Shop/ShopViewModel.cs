@@ -1,42 +1,52 @@
-﻿using System.Collections.Generic;
+using System.Globalization;
 using MiloShop.Domain.Entities;
 
-namespace MiloShop.Web.ViewModels.Shop
+namespace MiloShop.Web.ViewModels.Shop;
+
+public class ShopViewModel
 {
-    public class ShopViewModel
+    public List<Product> Products { get; set; } = [];
+    public List<Category> Categories { get; set; } = [];
+    public List<string> Brands { get; set; } = [];
+    public List<string> Materials { get; set; } = [];
+    public string? Query { get; set; }
+    public string Sort { get; set; } = "new";
+    public decimal? MinPrice { get; set; }
+    public decimal? MaxPrice { get; set; }
+    public int? CategoryId { get; set; }
+    public string? SelectedBrand { get; set; }
+    public string? SelectedMaterial { get; set; }
+    public string? PriceError { get; set; }
+    public int TotalCount { get; set; }
+    public int Page { get; set; } = 1;
+    public int PageSize { get; set; } = 24;
+    public int PageCount => (int)Math.Ceiling(TotalCount / (double)PageSize);
+
+    public Dictionary<string, string> FilterRoute(string? without = null, int page = 1)
     {
-        public string ShopName { get; set; } = string.Empty;
-        public string ShopDescription { get; set; } = string.Empty;
-        public List<Product> Products { get; set; } = new();// ✅ correct type
-        public List<Category> Categories { get; set; } = new(); // ✅ correct type
-        public List<Review> Reviews { get; set; } = new(); // ✅ correct type
-        public string? Query { get; set; }
-        public string? Sort { get; set; }
-        public decimal? MinPrice { get; set; }
-        public decimal? MaxPrice { get; set; }
-        public int? CategoryId { get; set; }
-        public List<string> Brands { get; set; } = [];
-        public List<string> Materials { get; set; } = [];
-        public string? SelectedBrand { get; set; }
-        public string? SelectedMaterial { get; set; }
-        public int TotalCount { get; set; }
-        public int Page { get; set; } = 1;
-        public int PageSize { get; set; } = 24;
+        var route = new Dictionary<string, string>();
+        Add("q", Query);
+        Add("sort", Sort == "new" ? null : Sort);
+        Add("categoryId", CategoryId?.ToString(CultureInfo.InvariantCulture));
+        Add("brand", SelectedBrand);
+        Add("material", SelectedMaterial);
+        Add("minPrice", MinPrice?.ToString(CultureInfo.InvariantCulture));
+        Add("maxPrice", MaxPrice?.ToString(CultureInfo.InvariantCulture));
+        if (page > 1) Add("page", page.ToString(CultureInfo.InvariantCulture));
+        return route;
 
+        void Add(string key, string? value)
+        {
+            if (key != without && !string.IsNullOrEmpty(value))
+                route.Add(key, value);
+        }
+    }
 
-        //
-        public int Id { get; set; }
-        public string Title { get; set; } = "";
-        public string Description { get; set; } = "";
-        public string ImageUrl { get; set; } = "";
-        public string Brand { get; set; } = "";
-        public string Material { get; set; } = "";
-        public string CategoryName { get; set; } = "";
-        public bool IsActive { get; set; }
-        public decimal Price { get; set; }
-
-
-
-
+    public Dictionary<string, string> CategoryRoute(int? categoryId)
+    {
+        var route = FilterRoute(without: "categoryId");
+        if (categoryId.HasValue)
+            route.Add("categoryId", categoryId.Value.ToString(CultureInfo.InvariantCulture));
+        return route;
     }
 }
