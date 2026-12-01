@@ -67,3 +67,9 @@
 @media (prefers-reduced-motion: reduce) {
     .coupon-countdown canvas { display: none; }
 }
+
+.landing-discount { padding-block-start: clamp(1.25rem, 3vw, 2.5rem); scroll-margin-top: 6rem; }
+.landing-discount .coupon-offer { margin-bottom: 0; }
+.coupon-offer--empty { grid-template-columns: 1fr auto; }
+.coupon-offer--empty h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
+@media (max-width: 760px) { .coupon-offer--empty { grid-template-columns: 1fr; } }

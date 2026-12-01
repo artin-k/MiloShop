@@ -15,6 +15,29 @@ namespace MiloShop.Tests.Controllers;
 public class AdminOffersControllerTests
 {
     [Fact]
+    public async Task PublishAndPause_CreateOneTimedCouponAndKeepItBlockedWhilePaused()
+    {
+        await using var db = TestDbContextFactory.Create();
+        var controller = new AdminOffersController(db, BuildEnvironmentMock(Path.GetTempPath()).Object)
+        {
+            TempData = Mock.Of<Microsoft.AspNetCore.Mvc.ViewFeatures.ITempDataDictionary>()
+        };
+        var tomorrow = MiloShop.Web.Models.JalaliDate.TehranTime(DateTime.UtcNow).Date.AddDays(1);
+        var form = new DiscountOfferForm
+        {
+            Code = " desk20 ", Value = 20,
+            DeadlineDate = MiloShop.Web.Models.JalaliDate.Format(tomorrow), DeadlineTime = "18:30"
+        };
+        (await controller.Publish(form)).Should().BeOfType<RedirectToActionResult>();
+        var offer = db.Offers.Single();
+        db.Coupons.Single().Code.Should().Be("DESK20");
+        var service = new MiloShop.Infrastructure.Services.CouponService(db);
+        (await service.ValidateAndCalculateAsync("DESK20", 100)).DiscountAmount.Should().Be(20);
+        await controller.Delete(offer.Id);
+        (await service.ConsumeAsync(offer.CouponId!.Value)).Succeeded.Should().BeFalse();
+    }
+
+    [Fact]
     public async Task Edit_WithUploadedBanner_KeepsUploadedImageUrl()
     {
         await using var db = TestDbContextFactory.Create();

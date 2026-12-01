@@ -1,0 +1,17 @@
+@model JalaliField
+<div class="jalali-field" data-calendar-url="@Url.Action("Calendar", "AdminOffers")">
+    <label for="@Model.Name">@Model.Label</label>
+    <div class="jalali-input">
+        @Html.TextBox(Model.Name, Model.Value, new { dir = "ltr", placeholder = "۱۴۰۵/۰۹/۱۰", autocomplete = "off", maxlength = "10" })
+        <button type="button" class="btn" data-open hidden aria-controls="@Model.Name-calendar" aria-expanded="false" aria-label="انتخاب @Model.Label از تقویم">تقویم</button>
+    </div>
+    <div id="@Model.Name-calendar" class="jalali-calendar" hidden>
+        <div class="jalali-month">
+            <button type="button" data-month="-1" aria-label="ماه قبل">→</button>
+            <strong aria-live="polite"></strong>
+            <button type="button" data-month="1" aria-label="ماه بعد">←</button>
+        </div>
+        <div class="jalali-days" data-days></div>
+    </div>
+    @Html.ValidationMessage(Model.Name, null, new { @class = "error" })
+</div>

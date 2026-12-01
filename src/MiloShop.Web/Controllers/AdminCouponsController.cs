@@ -1,3 +1,4 @@
+using MiloShop.Web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -34,19 +35,20 @@ namespace MiloShop.Web.Controllers
         public IActionResult Create()
         {
             ViewData["Title"] = "Create Coupon";
-            return View(new Coupon());
+            return View("Form", new Coupon());
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Coupon model)
+        public async Task<IActionResult> Create(Coupon model, string? expiryDate = null)
         {
+            ApplyExpiry(model, expiryDate);
             await ValidateCouponAsync(model, null);
 
             if (!ModelState.IsValid)
             {
                 ViewData["Title"] = "Create Coupon";
-                return View(model);
+                return View("Form", model);
             }
 
             model.Code = NormalizeCode(model.Code);
@@ -63,21 +65,22 @@ namespace MiloShop.Web.Controllers
             if (item == null) return NotFound();
 
             ViewData["Title"] = "Edit Coupon";
-            return View(item);
+            return View("Form", item);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Coupon model)
+        public async Task<IActionResult> Edit(int id, Coupon model, string? expiryDate = null)
         {
             if (id != model.Id) return BadRequest();
 
+            ApplyExpiry(model, expiryDate);
             await ValidateCouponAsync(model, id);
 
             if (!ModelState.IsValid)
             {
                 ViewData["Title"] = "Edit Coupon";
-                return View(model);
+                return View("Form", model);
             }
 
             var item = await _context.Coupons.FindAsync(id);
@@ -103,10 +106,23 @@ namespace MiloShop.Web.Controllers
             var item = await _context.Coupons.FindAsync(id);
             if (item == null) return NotFound();
 
+            if (await _context.Offers.AnyAsync(o => o.CouponId == id))
+            {
+                TempData["DashboardNotice"] = "این کد به پیشنهاد متصل است. برای توقف استفاده، آن را غیرفعال کنید.";
+                return RedirectToAction(nameof(Index));
+            }
+
             _context.Coupons.Remove(item);
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Index));
+        }
+
+        private void ApplyExpiry(Coupon model, string? expiryDate)
+        {
+            if (string.IsNullOrWhiteSpace(expiryDate)) return;
+            if (JalaliDate.TryDate(expiryDate, out var date)) model.ExpireAt = date;
+            else ModelState.AddModelError("ExpiryDate", "تاریخ شمسی معتبر وارد کنید.");
         }
 
         private static string NormalizeCode(string? code)
@@ -119,14 +135,14 @@ namespace MiloShop.Web.Controllers
             var code = NormalizeCode(model.Code);
             if (string.IsNullOrWhiteSpace(code))
             {
-                ModelState.AddModelError(nameof(Coupon.Code), "Code is required.");
+                ModelState.AddModelError(nameof(Coupon.Code), "کد را وارد کنید.");
             }
             else
             {
                 var exists = await _context.Coupons.AnyAsync(c => c.Code == code && (!existingId.HasValue || c.Id != existingId.Value));
                 if (exists)
                 {
-                    ModelState.AddModelError(nameof(Coupon.Code), "Code already exists.");
+                    ModelState.AddModelError(nameof(Coupon.Code), "این کد قبلاً ثبت شده است.");
                 }
             }
 
@@ -134,25 +150,25 @@ namespace MiloShop.Web.Controllers
             {
                 if (model.Value <= 0 || model.Value > 100)
                 {
-                    ModelState.AddModelError(nameof(Coupon.Value), "Percent value must be between 0 and 100.");
+                    ModelState.AddModelError(nameof(Coupon.Value), "درصد باید بیشتر از صفر و حداکثر ۱۰۰ باشد.");
                 }
             }
             else
             {
                 if (model.Value <= 0)
                 {
-                    ModelState.AddModelError(nameof(Coupon.Value), "Fixed amount must be greater than 0.");
+                    ModelState.AddModelError(nameof(Coupon.Value), "مبلغ تخفیف باید بیشتر از صفر باشد.");
                 }
             }
 
             if (model.UsageLimit.HasValue && model.UsageLimit.Value < 0)
             {
-                ModelState.AddModelError(nameof(Coupon.UsageLimit), "Usage limit cannot be negative.");
+                ModelState.AddModelError(nameof(Coupon.UsageLimit), "حد دفعات استفاده نمی‌تواند منفی باشد.");
             }
 
             if (model.MinOrderAmount.HasValue && model.MinOrderAmount.Value < 0)
             {
-                ModelState.AddModelError(nameof(Coupon.MinOrderAmount), "Minimum order amount cannot be negative.");
+                ModelState.AddModelError(nameof(Coupon.MinOrderAmount), "حداقل خرید نمی‌تواند منفی باشد.");
             }
         }
     }

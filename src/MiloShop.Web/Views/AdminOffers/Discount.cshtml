@@ -1,0 +1,26 @@
+@model MiloShop.Web.ViewModels.Admin.DiscountOfferForm
+@{ ViewData["Title"] = Model.Id == 0 ? "ساخت پیشنهاد تخفیف" : "ویرایش پیشنهاد تخفیف"; }
+<header class="dash-heading"><h1>@ViewData["Title"]</h1><a class="dash-text-link" asp-action="Index">همه پیشنهادها ←</a></header>
+<section class="dash-panel offer-editor">
+    <form asp-action="Publish" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="error" role="alert"></div>
+        <label asp-for="Code">کد تخفیف</label>
+        <input asp-for="Code" dir="ltr" maxlength="50" autocomplete="off" placeholder="MILO20" required />
+        <span asp-validation-for="Code" class="error"></span>
+        <div class="offer-pair">
+            <div><label asp-for="Type">نوع تخفیف</label><select asp-for="Type"><option value="Percent">درصدی</option><option value="Fixed">مبلغ ثابت (تومان)</option></select></div>
+            <div><label asp-for="Value">مقدار تخفیف</label><input asp-for="Value" type="number" step="0.01" min="0.01" required /><span asp-validation-for="Value" class="error"></span></div>
+        </div>
+        <div class="offer-pair">
+            <partial name="_JalaliField" model="@(new JalaliField(nameof(Model.DeadlineDate), "تاریخ پایان (شمسی)", Model.DeadlineDate))" />
+            <div><label asp-for="DeadlineTime">ساعت پایان به وقت تهران</label><input asp-for="DeadlineTime" type="time" required /></div>
+        </div>
+        <p>آخرین پیشنهاد زمان‌دار فعال زیر مجموعه‌های صفحهٔ اصلی نمایش داده می‌شود. با پایان مهلت، اعتبار پیشنهاد تمام می‌شود.</p>
+        <button class="btn btn-primary" type="submit">انتشار پیشنهاد</button>
+    </form>
+    @if (Model.Id > 0)
+    {
+        <a class="dash-text-link" asp-action="Advanced" asp-route-id="@Model.Id">تنظیمات پیشرفتهٔ پیشنهاد ←</a>
+    }
+</section>

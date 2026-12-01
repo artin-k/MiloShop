@@ -175,4 +175,4 @@ function mountCountdown(offer) {
     window.addEventListener('pageshow', tick);
 }
 
-document.querySelectorAll('.coupon-offer').forEach(mountCountdown);
+document.querySelectorAll('.coupon-offer[data-promotion]').forEach(mountCountdown);

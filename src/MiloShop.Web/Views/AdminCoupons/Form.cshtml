@@ -1,0 +1,21 @@
+@model Coupon
+@{ ViewData["Title"] = Model.Id == 0 ? "ساخت کد تخفیف" : "ویرایش کد تخفیف"; }
+<header class="dash-heading"><h1>@ViewData["Title"]</h1><a asp-action="Index">بازگشت ←</a></header>
+<form class="dash-panel offer-editor" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="error"></div>
+    <label asp-for="Code">کد تخفیف</label><input asp-for="Code" dir="ltr" required maxlength="50" />
+    <div class="offer-pair">
+        <div><label asp-for="Type">نوع تخفیف</label><select asp-for="Type"><option value="Percent">درصدی</option><option value="Fixed">مبلغ ثابت (تومان)</option></select></div>
+        <div><label asp-for="Value">مقدار تخفیف</label><input asp-for="Value" type="number" step=".01" min=".01" required /></div>
+    </div>
+    <partial name="_JalaliField" model="@(new JalaliField("ExpiryDate", "آخرین روز اعتبار (شمسی، اختیاری)", Model.ExpireAt is DateTime d ? JalaliDate.Format(d) : null))" />
+    <p>کد تا پایان این روز به وقت UTC معتبر است. برای تعیین ساعت دقیق به وقت تهران، پیشنهاد تخفیف بسازید.</p>
+    <div class="offer-pair">
+        <div><label asp-for="UsageLimit">حداکثر دفعات استفاده (اختیاری)</label><input asp-for="UsageLimit" min="0" /></div>
+        <div><label asp-for="MinOrderAmount">حداقل خرید به تومان (اختیاری)</label><input asp-for="MinOrderAmount" type="number" step=".01" min="0" /></div>
+    </div>
+    <label><input asp-for="IsActive" /> کد فعال است</label>
+    <button class="btn btn-primary" type="submit">ذخیرهٔ کد</button>
+</form>

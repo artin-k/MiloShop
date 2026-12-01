@@ -33,7 +33,9 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
             }).ToListAsync();
         var now = DateTime.UtcNow;
         var coupon = await db.AvailableCoupons(now).AsNoTracking()
-            .OrderByDescending(c => db.Offers.Any(o => o.Kind == OfferKind.Coupon && o.CouponId == c.Id))
+            .OrderByDescending(c => db.Offers.Where(o => o.Kind == OfferKind.Coupon && o.CouponId == c.Id
+                && o.IsActive && o.StartsAt <= now && o.EndsAt > now).Max(o => (int?)o.Id))
+            .ThenByDescending(c => db.Offers.Any(o => o.Kind == OfferKind.Coupon && o.CouponId == c.Id))
             .ThenByDescending(c => c.CreatedAt).ThenByDescending(c => c.Id).FirstOrDefaultAsync();
         var windows = coupon is null ? [] : await db.Offers.AsNoTracking()
             .Where(o => o.CouponId == coupon.Id && o.Kind == OfferKind.Coupon && o.IsActive

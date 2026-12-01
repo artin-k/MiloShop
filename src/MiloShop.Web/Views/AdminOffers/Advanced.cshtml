@@ -1,0 +1,37 @@
+@model MiloShop.Web.ViewModels.Admin.OfferEditVm
+@{ ViewData["Title"] = "تنظیمات پیشرفتهٔ پیشنهاد"; }
+<header class="dash-heading"><h1>@ViewData["Title"]</h1><a asp-action="Index">بازگشت ←</a></header>
+<form class="dash-panel offer-editor" asp-action="@(Model.Id == 0 ? "Create" : "Edit")" asp-route-id="@(Model.Id == 0 ? (int?)null : Model.Id)" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="All" class="error"></div>
+    <label asp-for="Title">عنوان پیشنهاد</label><input asp-for="Title" required maxlength="120" />
+    <label asp-for="Kind">نوع پیشنهاد</label><select asp-for="Kind"><option value="Product">محصول</option><option value="Coupon">کد تخفیف موجود</option></select>
+    <div data-offer-kind="Product">
+        <label asp-for="ProductId">محصول</label><select asp-for="ProductId" asp-items="ViewBag.Products"><option value="">انتخاب محصول</option></select>
+        <div class="offer-pair"><div><label asp-for="ProductPercentOff">درصد تخفیف</label><input asp-for="ProductPercentOff" min="1" max="100" /></div>
+        <div><label asp-for="OfferPrice">یا قیمت پیشنهادی (تومان)</label><input asp-for="OfferPrice" type="number" step=".01" min=".01" /></div></div>
+    </div>
+    <div data-offer-kind="Coupon"><label asp-for="CouponId">کد تخفیف</label><select asp-for="CouponId" asp-items="ViewBag.Coupons"><option value="">انتخاب کد</option></select></div>
+    <div class="offer-pair">
+        <partial name="_JalaliField" model="@(new JalaliField("StartDate", "تاریخ شروع (شمسی)", Model.StartDate))" />
+        <div><label asp-for="StartTime">ساعت شروع به وقت تهران</label><input asp-for="StartTime" type="time" required /></div>
+    </div>
+    <div class="offer-pair">
+        <partial name="_JalaliField" model="@(new JalaliField("EndDate", "تاریخ پایان (اختیاری)", Model.EndDate))" />
+        <div><label asp-for="EndTime">ساعت پایان به وقت تهران</label><input asp-for="EndTime" type="time" /></div>
+    </div>
+    @if (!string.IsNullOrEmpty(Model.BannerImageUrl)) { <img src="@Model.BannerImageUrl" alt="بنر فعلی" width="180" /> }
+    <label asp-for="BannerFile">تصویر پیشنهاد (اختیاری)</label><input type="file" asp-for="BannerFile" accept=".jpg,.jpeg,.png,.webp" />
+    <label><input asp-for="IsActive" /> پیشنهاد فعال است</label>
+    <button class="btn btn-primary" type="submit">ذخیره پیشنهاد</button>
+</form>
+@section Scripts {
+    <script>
+        const kind = document.getElementById('Kind');
+        function showFields() {
+            document.querySelectorAll('[data-offer-kind]').forEach(group => group.hidden = group.dataset.offerKind !== kind.value);
+        }
+        kind.addEventListener('change', showFields);
+        showFields();
+    </script>
+}

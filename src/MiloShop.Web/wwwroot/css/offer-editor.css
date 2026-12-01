@@ -1,0 +1,26 @@
+.offer-editor { max-inline-size: 46rem; }
+.offer-editor p, .offer-list small { color: var(--muted); font-size: .88rem; }
+.offer-editor p { margin-block: 1.4rem; }
+.offer-editor label { font-weight: 600; }
+.offer-editor [hidden], .jalali-field [hidden] { display: none; }
+.offer-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.jalali-input, .offer-actions { display: flex; align-items: center; gap: .5rem; }
+.jalali-input input { min-width: 0; }
+.jalali-input button { flex: none; }
+.jalali-calendar { margin-block: .6rem; padding: .5rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); max-inline-size: 22rem; }
+.jalali-month { display: flex; justify-content: space-between; align-items: center; }
+.jalali-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); text-align: center; }
+.jalali-days span { font-size: .8rem; color: var(--muted); }
+.jalali-calendar button { min-height: 2.5rem; border-radius: .4rem; padding: 0 .25rem; }
+.jalali-month button { min-width: 2.75rem; }
+.jalali-calendar button:hover, .jalali-calendar [aria-pressed=true] { background: var(--line-soft); color: var(--pencil-violet); }
+.jalali-calendar [aria-current=date] { text-decoration: underline; }
+.offer-list { list-style: none; margin: 0; padding: 0; }
+.offer-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding-block: 1rem; }
+.offer-list li + li { border-top: 1px solid var(--line-soft); }
+.offer-list small { display: block; }
+.offer-state { border-radius: .4rem; padding: .15rem .5rem; background: var(--line-soft); font-size: .78rem; }
+@media (max-width: 640px) {
+    .offer-pair { grid-template-columns: minmax(0,1fr); gap: 0; }
+    .offer-actions { flex-wrap: wrap; }
+}

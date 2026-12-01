@@ -1,5 +1,6 @@
 @{
     var admin = (ViewContext.RouteData.Values["controller"] as string)?.StartsWith("Admin", StringComparison.Ordinal) == true;
+    var promotions = (ViewContext.RouteData.Values["controller"] as string) is "AdminOffers" or "AdminCoupons";
     var workspaceName = admin ? "مدیریت فروشگاه" : "حساب من";
 }
 <!doctype html>
@@ -15,6 +16,11 @@
     @foreach (var sheet in new[] { "base", "milo", "themes", "liquid-glass", "dashboard" })
     {
         <link rel="stylesheet" href="~/css/@(sheet).css" asp-append-version="true" />
+    }
+    @if (promotions)
+    {
+        <link rel="stylesheet" href="~/css/offer-editor.css" asp-append-version="true" />
+        <script type="module" src="~/js/jalali-picker.js" asp-append-version="true"></script>
     }
 </head>
 <body class="commerce-page dashboard">
