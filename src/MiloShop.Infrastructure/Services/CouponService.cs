@@ -36,7 +36,8 @@ namespace MiloShop.Infrastructure.Services
             if (!coupon.IsActive)
                 return Fail("این کد غیرفعال است.");
 
-            if (coupon.ExpireAt.HasValue && coupon.ExpireAt.Value.Date < DateTime.UtcNow.Date)
+            var now = DateTime.UtcNow;
+            if (coupon.ExpireAt.HasValue && coupon.ExpireAt.Value.Date < now.Date)
                 return Fail("این کد منقضی شده است.");
 
             if (coupon.MinOrderAmount.HasValue && cartTotal < coupon.MinOrderAmount.Value)
@@ -44,6 +45,10 @@ namespace MiloShop.Infrastructure.Services
 
             if (coupon.UsageLimit.HasValue && coupon.UsedCount >= coupon.UsageLimit.Value)
                 return Fail("سقف استفاده از این کد تکمیل شده است.");
+
+            if (!await _context.Coupons.Where(c => c.Id == coupon.Id)
+                .WithinOfferSchedule(_context, now).AnyAsync(cancellationToken))
+                return Fail("این کد خارج از بازهٔ زمانی پیشنهاد است.");
 
             decimal discount = 0;
 
@@ -79,30 +84,19 @@ namespace MiloShop.Infrastructure.Services
             int couponId,
             CancellationToken cancellationToken = default)
         {
+            var available = _context.AvailableCoupons().Where(c => c.Id == couponId);
             if (!_context.Database.IsRelational())
             {
-                var coupon = await _context.Coupons
-                    .FirstOrDefaultAsync(c => c.Id == couponId, cancellationToken);
-
-                if (coupon == null ||
-                    !coupon.IsActive ||
-                    (coupon.ExpireAt.HasValue && coupon.ExpireAt.Value < DateTime.UtcNow.Date) ||
-                    (coupon.UsageLimit.HasValue && coupon.UsedCount >= coupon.UsageLimit.Value))
-                {
+                var coupon = await available.SingleOrDefaultAsync(cancellationToken);
+                if (coupon == null)
                     return new CouponConsumeResult(false, "کوپن دیگر معتبر یا قابل استفاده نیست.");
-                }
 
                 coupon.UsedCount += 1;
                 await _context.SaveChangesAsync(cancellationToken);
                 return new CouponConsumeResult(true, null);
             }
 
-            var today = DateTime.UtcNow.Date;
-            var affectedRows = await _context.Coupons
-                .Where(c => c.Id == couponId)
-                .Where(c => c.IsActive)
-                .Where(c => !c.ExpireAt.HasValue || c.ExpireAt.Value >= today)
-                .Where(c => !c.UsageLimit.HasValue || c.UsedCount < c.UsageLimit.Value)
+            var affectedRows = await available
                 .ExecuteUpdateAsync(
                     setters => setters.SetProperty(c => c.UsedCount, c => c.UsedCount + 1),
                     cancellationToken);

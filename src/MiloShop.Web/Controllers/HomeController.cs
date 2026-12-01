@@ -28,6 +28,7 @@ namespace MiloShop.Web.Controllers
             return View(model);
         }
 
+        [ResponseCache(Location = ResponseCacheLocation.None, NoStore = true)]
         [HttpGet("Studio")]
         public async Task<IActionResult> Studio()
             => View("~/Views/Studio/Index.cshtml", await BuildPageAsync());
@@ -41,6 +42,8 @@ namespace MiloShop.Web.Controllers
                 Collections = page.Collections,
                 NewProducts = page.Products,
                 ActiveOffer = page.Offer,
+                CouponEndsAt = page.CouponEndsAt,
+                CouponTitle = page.CouponTitle,
                 ActiveCoupon = page.Coupon
             };
         }

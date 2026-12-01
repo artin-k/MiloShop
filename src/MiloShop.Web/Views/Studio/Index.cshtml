@@ -4,6 +4,18 @@
     ViewData["Description"] = "تجربه تعاملی سه‌بعدی میلو با ThreeUI؛ برای خرید محصولات به فروشگاه برگردید.";
     ViewData["Scene"] = true;
 }
+@section Styles {
+    @if (Model.ActiveCoupon is not null)
+    {
+        <link rel="stylesheet" href="~/css/coupon-offer.css" asp-append-version="true" />
+    }
+}
+@section Scripts {
+    @if (Model.ActiveCoupon is not null)
+    {
+        <script type="module" src="~/js/coupon-countdown.js" asp-append-version="true"></script>
+    }
+}
 <partial name="~/Views/Studio/_Hero.cshtml" model="Model" />
 <partial name="~/Views/Studio/_Story.cshtml" model="Model" />
 <partial name="~/Views/Studio/_Collections.cshtml" model="Model" />

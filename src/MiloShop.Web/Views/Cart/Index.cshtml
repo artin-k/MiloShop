@@ -40,7 +40,7 @@ else
             <dl class="totals"><dt>جمع محصولات</dt><dd>@Model.Subtotal.ToString("N0") تومان</dd><dt>تخفیف</dt><dd>@Model.DiscountAmount.ToString("N0") تومان</dd><dt>مبلغ نهایی</dt><dd>@Model.FinalTotal.ToString("N0") تومان</dd></dl>
             <form asp-controller="Cart" asp-action="ApplyCoupon" method="post"><label for="code">کد تخفیف</label><input id="code" name="code" value="@Model.CouponCode" /><div class="actions"><button class="button" type="submit">اعمال کد</button></div></form>
             @if (!string.IsNullOrWhiteSpace(Model.CouponMessage)) { <p class="notice" role="status">@Model.CouponMessage</p> }
-            <div class="actions"><a class="button button--primary" asp-controller="Cart" asp-action="Checkout" asp-route-couponCode="@Model.CouponCode">ادامه سفارش ←</a></div>
+            <div class="actions"><a class="button button--primary" asp-controller="Cart" asp-action="Checkout" asp-route-couponCode="@(Model.CouponOk ? Model.CouponCode : null)">ادامه سفارش ←</a></div>
         </aside>
     </div>
 }

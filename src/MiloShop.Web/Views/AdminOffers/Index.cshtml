@@ -16,7 +16,7 @@
                     <th>Kind</th>
                     <th>Title</th>
                     <th>Active</th>
-                    <th>Window</th>
+                    <th>بازهٔ پیشنهاد (UTC)</th>
                     <th>Target</th>
                     <th>Actions</th>
                 </tr>
@@ -30,9 +30,9 @@
                         <td>@offer.Title</td>
                         <td>@offer.IsActive</td>
                         <td>
-                            @offer.StartsAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")
+                            @offer.StartsAt.ToString("yyyy/MM/dd HH:mm")
                             -
-                            @(offer.EndsAt?.ToLocalTime().ToString("yyyy/MM/dd HH:mm") ?? "No end")
+                            @(offer.EndsAt?.ToString("yyyy/MM/dd HH:mm") ?? "No end")
                         </td>
                         <td>
                             @if (offer.Kind == OfferKind.Product)

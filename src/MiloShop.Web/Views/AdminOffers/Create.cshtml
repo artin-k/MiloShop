@@ -32,16 +32,16 @@
         </div>
 
         <div class="col-md-4 mb-3">
-            <label asp-for="StartsAt" class="form-label"></label>
+            <label asp-for="StartsAt" class="form-label">شروع پیشنهاد (UTC)</label>
             <input asp-for="StartsAt" class="form-control" type="datetime-local" />
             <span asp-validation-for="StartsAt" class="text-danger"></span>
         </div>
 
         <div class="col-md-4 mb-3">
-            <label asp-for="EndsAt" class="form-label"></label>
+            <label asp-for="EndsAt" class="form-label">پایان پیشنهاد (UTC)</label>
             <input asp-for="EndsAt" class="form-control" type="datetime-local" />
             <span asp-validation-for="EndsAt" class="text-danger"></span>
-            <div class="form-text">Leave empty for no timer.</div>
+            <div class="form-text">اگر زمان پایان تعیین کنید، کد فقط تا پایان بازهٔ فعال پیشنهاد قابل استفاده است.</div>
         </div>
     </div>
 

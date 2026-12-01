@@ -1,0 +1,52 @@
+@model MiloShop.Web.ViewModels.Home.HomePageViewModel
+@{
+    var coupon = Model.ActiveCoupon!;
+    var deadline = Model.CouponEndsAt is DateTime end ? DateTime.SpecifyKind(end, DateTimeKind.Utc) : (DateTime?)null;
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("fa-IR");
+    var tehran = TimeZoneInfo.FindSystemTimeZoneById("Asia/Tehran");
+}
+<section class="coupon-offer" dir="rtl" aria-label="پیشنهاد تخفیف" data-deadline="@deadline?.ToString("O")">
+    <div class="coupon-offer__copy">
+        <h3>@(Model.CouponTitle ?? "تخفیف خرید از میلو")</h3>
+        <p>
+            @if (coupon.Type == CouponType.Percent)
+            {
+                <strong>@coupon.Value.ToString("0.##", culture)٪ تخفیف</strong>
+            }
+            else
+            {
+                <strong>@coupon.Value.ToString("N0", culture) تومان تخفیف</strong>
+            }
+            @if (coupon.MinOrderAmount is > 0)
+            {
+                <span> برای خریدهای @coupon.MinOrderAmount.Value.ToString("N0", culture) تومان و بیشتر</span>
+            }
+        </p>
+    </div>
+    @if (deadline is DateTime utcDeadline)
+    {
+        <div class="coupon-offer__clock">
+            <time class="coupon-offer__deadline" datetime="@utcDeadline.ToString("O")">
+                مهلت استفاده تا @TimeZoneInfo.ConvertTimeFromUtc(utcDeadline, tehran).ToString("yyyy/MM/dd، HH:mm", culture) به وقت تهران
+            </time>
+            <div class="coupon-countdown" hidden>
+                <time class="coupon-countdown__accessible"></time>
+                <div class="coupon-countdown__display" dir="ltr" aria-hidden="true">
+                    @foreach (var label in new[] { "ساعت", "دقیقه", "ثانیه" })
+                    {
+                        <div class="coupon-countdown__cell">
+                            <span class="coupon-countdown__digits"></span>
+                            <span class="coupon-countdown__label">@label</span>
+                        </div>
+                    }
+                </div>
+                <canvas aria-hidden="true"></canvas>
+            </div>
+        </div>
+    }
+    <div class="coupon-offer__redeem">
+        <bdi class="coupon-offer__code">@coupon.Code</bdi>
+        <button class="button" type="button" hidden data-code="@coupon.Code">کپی کد</button>
+    </div>
+    <p class="coupon-offer__status" role="status"></p>
+</section>

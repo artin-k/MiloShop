@@ -4,9 +4,14 @@
     ViewData["Title"] = "میلو | کاغذ، قلم و ابزار خلاقیت";
     ViewData["Description"] = "نوشت‌افزار، دفتر، ابزار طراحی و لوازم میز کار در میلو؛ مشخصات را مقایسه کنید و انتخاب متناسب با کار خودتان را پیدا کنید.";
     ViewData["Home"] = true;
+    var showCoupon = Model.ActiveCoupon is not null && Model.Content["ProductsVisibility"] == "visible";
     var showShelf = Model.Content["ProductsVisibility"] == "visible" && Model.NewProducts.Count > 0;
 }
 @section Styles {
+    @if (showCoupon)
+    {
+        <link rel="stylesheet" href="~/css/coupon-offer.css" asp-append-version="true" />
+    }
     @if (showShelf)
     {
         <link rel="stylesheet" href="~/css/product-shelf.css" asp-append-version="true" />
@@ -16,6 +21,10 @@
     <link rel="stylesheet" href="~/css/bookshelf.css" asp-append-version="true" />
 }
 @section Scripts {
+    @if (showCoupon)
+    {
+        <script type="module" src="~/js/coupon-countdown.js" asp-append-version="true"></script>
+    }
     @if (showShelf)
     {
         <script type="module" src="~/js/product-shelf.js" asp-append-version="true"></script>
@@ -56,7 +65,10 @@
 {
 <section class="studio-section" id="lessons" aria-labelledby="arrivals-title"><div class="studio-shell">
     <header class="studio-heading"><div><p class="eyebrow">@Model.Content["ProductsLabel"]</p><h2 id="arrivals-title">@Model.Content["ProductsTitle"]</h2></div><a class="text-link" href="/Shop?sort=new">جدیدترین‌ها ←</a></header>
-    @if (Model.ActiveCoupon is not null) { <p class="notice">کد تخفیف فعال: <strong>@Model.ActiveCoupon.Code</strong> <button class="button" type="button" data-code="@Model.ActiveCoupon.Code">کپی کد</button></p> }
+    @if (showCoupon)
+    {
+        <partial name="_CouponOffer" model="Model" />
+    }
     @if (showShelf)
     {
         <partial name="_ProductShelf" model="Model.NewProducts" />

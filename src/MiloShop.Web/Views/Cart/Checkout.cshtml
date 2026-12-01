@@ -2,7 +2,6 @@
 @{ ViewData["Title"] = "ثبت سفارش | میلوشاپ"; }
 <header class="storefront-heading"><p class="eyebrow">ONE LAST STEP</p><h1>جزئیات آخر، برای شروع تازه.</h1><p>اطلاعات تحویل را وارد کنید. سفارش برای بررسی فروشگاه ثبت می‌شود.</p></header>
 <form asp-controller="Cart" asp-action="Checkout" method="post">
-    <input asp-for="CouponCode" type="hidden" />
     <div asp-validation-summary="ModelOnly" class="error" role="alert"></div>
     <div class="two-columns">
         <section class="panel"><h2>اطلاعات تحویل</h2><div class="form-grid">
@@ -15,7 +14,15 @@
         <aside class="panel"><h2>سفارش شما</h2>
             @foreach (var item in Model.Items) { <p>@item.ProductName × @item.Quantity <span class="price">@((item.UnitPrice * item.Quantity).ToString("N0")) تومان</span></p> }
             <dl class="totals"><dt>جمع</dt><dd>@Model.Subtotal.ToString("N0") تومان</dd><dt>تخفیف</dt><dd>@Model.DiscountAmount.ToString("N0") تومان</dd><dt>نهایی</dt><dd>@Model.FinalTotal.ToString("N0") تومان</dd></dl>
-            @if (!string.IsNullOrWhiteSpace(Model.CouponMessage)) { <p class="notice">@Model.CouponMessage</p> }
+            <input asp-for="CouponCode" type="hidden" />
+            @if (!string.IsNullOrWhiteSpace(Model.CouponCode))
+            {
+                <p><bdi>@Model.CouponCode</bdi> · <a asp-action="Checkout">حذف کد تخفیف</a></p>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.CouponMessage) && ViewData.ModelState["CouponCode"]?.Errors.Count is not > 0)
+            {
+                <p class="notice" role="status">@Model.CouponMessage</p>
+            }
             <span asp-validation-for="CouponCode" class="error"></span>
             <label class="check-inline"><input asp-for="ConfirmPurchase" /> اطلاعات سفارش را بررسی و تأیید می‌کنم.</label>
             <span asp-validation-for="ConfirmPurchase" class="error"></span>

@@ -170,6 +170,8 @@ namespace MiloShop.Web.Controllers
                 if (!check.Ok)
                 {
                     model.CouponOk = false;
+                    model.DiscountAmount = 0;
+                    model.FinalTotal = model.Subtotal;
                     model.CouponMessage = check.Message;
                     ModelState.AddModelError(nameof(CheckoutViewModel.CouponCode), check.Message ?? "کد تخفیف نامعتبر است.");
                     return View(model);
@@ -247,11 +249,13 @@ namespace MiloShop.Web.Controllers
 
             if (coupon != null)
             {
-                var consume = await _couponService.ConsumeAsync(coupon.Id);
+                var consume = await _couponService.ConsumeAsync(coupon.Id, HttpContext.RequestAborted);
                 if (!consume.Succeeded)
                 {
                     await tx.RollbackAsync();
                     model.CouponOk = false;
+                    model.DiscountAmount = 0;
+                    model.FinalTotal = model.Subtotal;
                     model.CouponMessage = consume.Message;
                     ModelState.AddModelError(nameof(CheckoutViewModel.CouponCode), consume.Message ?? "خطا در اعمال کد تخفیف.");
                     return View(model);

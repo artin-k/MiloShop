@@ -18,7 +18,6 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
 
     public async Task<HomePage> GetHomeAsync()
     {
-        var now = DateTime.UtcNow;
         var products = await db.Products.AsNoTracking()
             .Include(p => p.Category)
             .Where(p => p.IsActive && p.StockQuantity > 0)
@@ -32,15 +31,23 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
                 Category = c,
                 AvailableProductCount = c.Products.Count(p => p.IsActive && p.StockQuantity > 0)
             }).ToListAsync();
-        var coupon = await db.Coupons.AsNoTracking()
-            .Where(c => c.IsActive && (!c.ExpireAt.HasValue || c.ExpireAt >= now)
-                && (!c.UsageLimit.HasValue || c.UsedCount < c.UsageLimit))
-            .OrderByDescending(c => c.CreatedAt).FirstOrDefaultAsync();
+        var now = DateTime.UtcNow;
+        var coupon = await db.AvailableCoupons(now).AsNoTracking()
+            .OrderByDescending(c => db.Offers.Any(o => o.Kind == OfferKind.Coupon && o.CouponId == c.Id))
+            .ThenByDescending(c => c.CreatedAt).ThenByDescending(c => c.Id).FirstOrDefaultAsync();
+        var windows = coupon is null ? [] : await db.Offers.AsNoTracking()
+            .Where(o => o.CouponId == coupon.Id && o.Kind == OfferKind.Coupon && o.IsActive
+                && (o.EndsAt == null || o.EndsAt > now))
+            .OrderBy(o => o.StartsAt).ToListAsync();
+        var campaign = windows.Where(o => o.StartsAt <= now)
+            .OrderByDescending(o => o.CreatedAt).ThenByDescending(o => o.Id).FirstOrDefault();
         var offer = await db.Offers.AsNoTracking().Include(o => o.Product).Include(o => o.Coupon)
             .Where(o => o.IsActive && o.StartsAt <= now && (!o.EndsAt.HasValue || o.EndsAt > now))
             .OrderByDescending(o => o.CreatedAt).FirstOrDefaultAsync();
         return new HomePage(products, categoryRows.Select(row => row.Category).ToList(), offer, coupon)
         {
+            CouponEndsAt = coupon is null ? null : CouponAvailability.GetDeadline(coupon, windows, now),
+            CouponTitle = campaign?.Title,
             Collections = categoryRows.Select(row => new CategoryCollection(row.Category.Id,
                 row.Category.Name, row.Category.Description, row.AvailableProductCount, row.Category.Icon, row.Category.ImageUrl)).ToList()
         };

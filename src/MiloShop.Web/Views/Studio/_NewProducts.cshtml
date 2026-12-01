@@ -21,7 +21,7 @@
   </div>
   @if (Model.ActiveCoupon is not null)
   {
-      <div class="notice">کد تخفیف فعال: <strong>@Model.ActiveCoupon.Code</strong> <button class="button" type="button" data-code="@Model.ActiveCoupon.Code">کپی کد</button></div>
+      <partial name="_CouponOffer" model="Model" />
   }
   <div class="product-grid">
     @foreach (var product in Model.NewProducts)

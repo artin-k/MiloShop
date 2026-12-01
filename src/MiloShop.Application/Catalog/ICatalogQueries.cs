@@ -21,6 +21,8 @@ public record ProductTestimonial(string Comment, string UserName, int Rating, in
 
 public record HomePage(List<Product> Products, List<Category> Categories, Offer? Offer, Coupon? Coupon)
 {
+    public DateTime? CouponEndsAt { get; init; }
+    public string? CouponTitle { get; init; }
     public List<CategoryCollection> Collections { get; init; } = [];
 }
 

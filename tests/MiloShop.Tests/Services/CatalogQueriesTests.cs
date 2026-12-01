@@ -18,6 +18,31 @@ public class CatalogQueriesTests
     }
 
     [Fact]
+    public async Task Home_PromotesTheLinkedCouponAndCountsDownToTheFirstGapInItsSchedule()
+    {
+        await using var db = TestDbContextFactory.Create();
+        var now = DateTime.UtcNow;
+        var coupon = new Coupon { Code = "CAMPAIGN", Value = 10, CreatedAt = now.AddDays(-1) };
+        db.Coupons.Add(new Coupon { Code = "NEWER", Value = 15, CreatedAt = now });
+        db.Offers.AddRange(
+            new Offer { Kind = OfferKind.Coupon, Coupon = coupon, Title = "Current", StartsAt = now.AddHours(-1), EndsAt = now.AddHours(1) },
+            new Offer { Kind = OfferKind.Coupon, Coupon = coupon, Title = "Overlapping", StartsAt = now.AddMinutes(30), EndsAt = now.AddHours(2) },
+            new Offer { Kind = OfferKind.Coupon, Coupon = coupon, Title = "Next week", StartsAt = now.AddDays(7) });
+        await db.SaveChangesAsync();
+        var catalog = new CatalogQueries(db);
+
+        var home = await catalog.GetHomeAsync();
+        home.Coupon!.Code.Should().Be(coupon.Code);
+        home.CouponTitle.Should().Be("Current");
+        home.CouponEndsAt.Should().Be(now.AddHours(2));
+
+        coupon.ExpireAt = now.Date;
+        db.Offers.Single(o => o.Title == "Overlapping").EndsAt = now.AddDays(2);
+        await db.SaveChangesAsync();
+        (await catalog.GetHomeAsync()).CouponEndsAt.Should().Be(now.Date.AddDays(1));
+    }
+
+    [Fact]
     public async Task Home_CollectionsUseStoredCategoriesAndCountsFromTheSameAvailableCatalog()
     {
         await using var db = TestDbContextFactory.Create();
