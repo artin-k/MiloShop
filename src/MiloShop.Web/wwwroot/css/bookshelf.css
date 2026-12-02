@@ -1,7 +1,4 @@
 /* Milo's surrounding section only; the registered ThreeUI styles stay intact. */
-.bookshelf-section {
-  border-block: 1px solid var(--line-soft);
-}
 .bookshelf-intro {
   max-width: 68ch;
   color: var(--bone-dim);
@@ -37,7 +34,7 @@ span.category-icon {
 }
 .stationery-home .bookshelf-section { padding-block: 18px; }
 .bookshelf-section .studio-heading { margin-bottom: 10px; }
-.bookshelf-section .studio-heading h2 { font-size: clamp(20px, 2vw, 27px); }
+.bookshelf-section .studio-heading h2 { font-size: clamp(28px, 2.4vw, 36px); }
 .category-card:hover { border-color: var(--pencil-accent); }
 .category-card__copy { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
 .category-card__copy strong { font-size: 15px; }

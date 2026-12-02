@@ -3,7 +3,7 @@
 .photo-wall {
     --print-width: clamp(10rem, 46vw, 15rem);
     color: var(--bone);
-    border: 1px solid var(--line); border-radius: .75rem; overflow: hidden;
+    border-radius: .75rem; overflow: hidden;
 }
 .photo-line {
     position: relative; display: flex; align-items: flex-start; gap: .9rem;
@@ -31,7 +31,13 @@
 .photo-wall.is-ready .photo-card:not(.is-current) .photo-print { transform: scale(.9); filter: saturate(.72); }
 .photo-wall .photo-line.is-dragging, .photo-wall .photo-line.is-dragging .photo-card { cursor: grabbing; }
 .photo-bar:not([hidden]), .photo-controls { display: flex; align-items: center; gap: .55rem; }
-.photo-bar { margin-inline: clamp(.85rem, 3vw, 2rem); padding-block: .75rem; border-top: 1px solid var(--line-soft); justify-content: space-between; flex-wrap: wrap; }
+.photo-bar {
+    margin: 0 clamp(.5rem, 2vw, 2rem) .5rem;
+    padding: .65rem clamp(.75rem, 2vw, 1.4rem);
+    border-radius: .9rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
 .photo-caption { min-width: 0; flex: 1 1 12rem; }
 .photo-title, .photo-description { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .photo-title { font-weight: 600; }

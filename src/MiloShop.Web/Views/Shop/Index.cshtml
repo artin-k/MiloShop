@@ -13,7 +13,7 @@
     <header class="shop-hero">
         <div class="shop-hero__copy">
             <p><a href="/">خانه</a> <span aria-hidden="true">/</span> فروشگاه</p>
-            <h1>نوشت‌افزار برای<br /> <span>ایده‌های رنگی</span></h1>
+            <h1 class="paper-title">نوشت‌افزار برای<br /> <span>ایده‌های رنگی</span></h1>
             @if (!refined)
             {
                 <p>دفتر، قلم و رنگ برای مدرسه، خانه و میز کار.</p>
@@ -40,7 +40,7 @@
             <div class="shop-cart-notice" role="status">@cartNotice <a asp-controller="Cart" asp-action="Index">دیدن سبد خرید ←</a></div>
         }
         <div class="shop-results__heading">
-            <h2 id="catalog-title">@(Model.Categories.FirstOrDefault(c => c.Id == Model.CategoryId)?.Name ?? "محصولات فروشگاه")</h2>
+            <h2 class="paper-title" id="catalog-title">@(Model.Categories.FirstOrDefault(c => c.Id == Model.CategoryId)?.Name ?? "محصولات فروشگاه")</h2>
             @if (Model.PriceError is null)
             {
                 <span>@Model.TotalCount.ToString("N0") محصول</span>

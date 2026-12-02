@@ -1,6 +1,8 @@
 /* Semantic theme tokens: edit this file to tune both modes without touching ThreeUI. */
 :root {
     color-scheme:dark;
+    --paper-line-step: 36px;
+    --paper-rule-color: rgb(240 238 228 / .085);
     --surface:#182420; --field:#15211e; --field-border:#64786c;
     --nav-surface:rgba(16,27,25,.97); --panel-shadow:none; --danger:#ffb3a4;
     --pencil-blue: #a9bcff;
@@ -14,6 +16,7 @@
 }
 :root[data-theme="light"] {
     color-scheme:light;
+    --paper-rule-color: rgb(23 43 41 / .085);
     --ink:#f5f2e9; --ink-2:#fffdf8; --bone:#23352e; --bone-dim:#485b50;
     --muted:#596b65; --line:rgba(23,43,41,.2); --line-soft:rgba(23,43,41,.12);
     --surface:#fffdf8; --field:#fff;
@@ -29,7 +32,9 @@
 
 /* Paint the ruling once so its lines stay aligned across every section. */
 body, html.no-webgl body.scene-page {
-    background: var(--ink) repeating-linear-gradient(to bottom, transparent 0 35px, var(--line-soft) 35px 36px);
+    background: var(--ink) repeating-linear-gradient(to bottom,
+        transparent 0 calc(var(--paper-line-step) - 1px),
+        var(--paper-rule-color) calc(var(--paper-line-step) - 1px) var(--paper-line-step));
 }
 
 /* Pencil colors travel with the stationery icon, independent of which view renders it. */
@@ -39,7 +44,7 @@ body, html.no-webgl body.scene-page {
 [data-cover="planner"] { --pencil-accent: var(--pencil-blue); }
 [data-cover="art"] { --pencil-accent: var(--pencil-gold); }
 
-.commerce-page :is(.storefront-heading, .form-panel) h1::after {
+.commerce-page .form-panel h1::after {
     content: "";
     display: block;
     inline-size: min(4.5rem, 25%);

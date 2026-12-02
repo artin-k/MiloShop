@@ -1,0 +1,30 @@
+@font-face {
+    font-family: "Aref Ruqaa";
+    src: url("../fonts/ArefRuqaa-Arabic.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+#main .paper-title {
+    position: relative;
+    inset-block-start: var(--paper-title-offset, 0px);
+    font-family: "Aref Ruqaa", MiloPersian, Onest, sans-serif;
+    font-weight: 400;
+    line-height: calc(2 * var(--paper-line-step));
+    overflow-wrap: anywhere;
+}
+
+#main .paper-title--compact {
+    line-height: var(--paper-line-step);
+    padding-block: .5rem;
+}
+
+/* A zero-size inline box measures the first line's typographic baseline. */
+.paper-title__baseline {
+    display: inline-block;
+    inline-size: 0;
+    block-size: 0;
+    vertical-align: baseline;
+}

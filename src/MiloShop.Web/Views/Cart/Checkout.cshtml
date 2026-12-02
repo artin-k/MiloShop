@@ -1,6 +1,6 @@
 @model MiloShop.Web.ViewModels.CheckoutViewModel
 @{ ViewData["Title"] = "ثبت سفارش | میلوشاپ"; }
-<header class="storefront-heading"><p class="eyebrow">ONE LAST STEP</p><h1>جزئیات آخر، برای شروع تازه.</h1><p>اطلاعات تحویل را وارد کنید. سفارش برای بررسی فروشگاه ثبت می‌شود.</p></header>
+<header class="storefront-heading"><p class="eyebrow">ONE LAST STEP</p><h1 class="paper-title">جزئیات آخر، برای شروع تازه.</h1><p>اطلاعات تحویل را وارد کنید. سفارش برای بررسی فروشگاه ثبت می‌شود.</p></header>
 <form asp-controller="Cart" asp-action="Checkout" method="post">
     <div asp-validation-summary="ModelOnly" class="error" role="alert"></div>
     <div class="two-columns">

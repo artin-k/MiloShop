@@ -2,7 +2,7 @@
 @{ var items = Model.Testimonials; }
 <section class="studio-section" aria-labelledby="testimonials-title">
     <div class="studio-shell review-shell">
-        <h2 id="testimonials-title">@Model.Content["ReviewsTitle"]</h2>
+        <h2 class="paper-title" id="testimonials-title">@Model.Content["ReviewsTitle"]</h2>
         @if (items.Count == 0)
         {
             <p>هنوز دیدگاهی دربارهٔ محصولات ثبت نشده است.</p>

@@ -8,7 +8,6 @@
     margin-block: 0 clamp(1.6rem, 4vw, 3rem);
     padding: clamp(1rem, 3vw, 2rem);
     overflow: hidden;
-    border: 1px solid var(--line);
     border-radius: 1.15rem;
     color: var(--bone);
 }
@@ -20,7 +19,7 @@
     border-inline-start: .25rem solid var(--pencil-violet);
     border-radius: 0 .25rem .25rem 0;
 }
-.coupon-offer h3 { margin: 0 0 .3rem; font-size: clamp(1.1rem, 2.8vw, 1.6rem); line-height: 1.4; overflow-wrap: anywhere; }
+.coupon-offer h2 { margin: 0 0 .4rem; font-size: clamp(26px, 2.3vw, 34px); overflow-wrap: anywhere; }
 .coupon-offer p { margin: 0; color: var(--bone-dim); font-size: .9rem; }
 .coupon-offer strong { color: var(--pencil-violet); }
 .coupon-offer [hidden] { display: none; }
@@ -70,5 +69,4 @@
 .landing-discount { padding-block-start: clamp(1.25rem, 3vw, 2.5rem); scroll-margin-top: 6rem; }
 .landing-discount .coupon-offer { margin-bottom: 0; }
 .coupon-offer--empty { grid-template-columns: 1fr auto; }
-.coupon-offer--empty h2 { font-size: 1.2rem; margin: 0 0 .25rem; }
 @media (max-width: 760px) { .coupon-offer--empty { grid-template-columns: 1fr; } }

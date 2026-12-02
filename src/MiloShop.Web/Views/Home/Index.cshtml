@@ -55,7 +55,7 @@
 <section class="paper-hero" id="hero" aria-labelledby="hero-title">
     <div class="studio-shell paper-hero__grid">
         <div class="paper-hero__copy">
-            <h1 id="hero-title">@Model.Content["HeroTitle"]<br /><em>@Model.Content["HeroAccent"]</em></h1>
+            <h1 class="paper-title" id="hero-title">@Model.Content["HeroTitle"]<br /><em>@Model.Content["HeroAccent"]</em></h1>
             <div class="actions"><a class="button button--primary" href="/Shop">@Model.Content["HeroShop"]</a><a class="button" href="#bookshelf">@Model.Content["HeroCollections"]</a></div>
         </div>
         <partial name="_ImaginationOrb" />
@@ -74,7 +74,7 @@
     else
     {
         <section class="coupon-offer coupon-offer--empty" aria-label="پیشنهاد تخفیف">
-            <div><h2>پیشنهاد ویژهٔ میلو</h2><p>در حال حاضر کد تخفیف فعالی نداریم.</p></div>
+            <div><h2 class="paper-title paper-title--compact">پیشنهاد ویژهٔ میلو</h2><p>در حال حاضر کد تخفیف فعالی نداریم.</p></div>
             @if (User.IsInRole("Admin"))
             {
                 <a class="button" asp-controller="AdminOffers" asp-action="Create">ساخت پیشنهاد تخفیف</a>
@@ -89,7 +89,7 @@
 @if (Model.Content["ProductsVisibility"] == "visible")
 {
 <section class="studio-section" id="lessons" aria-labelledby="arrivals-title"><div class="studio-shell">
-    <header class="studio-heading"><div><p class="eyebrow">@Model.Content["ProductsLabel"]</p><h2 id="arrivals-title">@Model.Content["ProductsTitle"]</h2></div><a class="text-link" href="/Shop?sort=new">جدیدترین‌ها ←</a></header>
+    <header class="studio-heading"><div><p class="eyebrow">@Model.Content["ProductsLabel"]</p><h2 class="paper-title" id="arrivals-title">@Model.Content["ProductsTitle"]</h2></div><a class="text-link" href="/Shop?sort=new">جدیدترین‌ها ←</a></header>
     @if (showShelf)
     {
         <partial name="_ProductShelf" model="Model.NewProducts" />

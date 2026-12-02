@@ -41,7 +41,7 @@
         </div>
         <div class="product-detail__info">
             <p class="milo-kicker">@(Model.Category?.Name ?? "انتخاب میلو")</p>
-            <h1>@Model.Title</h1>
+            <h1 class="paper-title">@Model.Title</h1>
             <p class="product-detail__lead">@Model.ShortDescription</p>
             <dl class="product-detail__specs">
                 @if (!string.IsNullOrWhiteSpace(Model.Brand)) { <dt>برند</dt><dd>@Model.Brand</dd> }
@@ -66,7 +66,7 @@
         </div>
     </article>
     <section class="product-description" aria-labelledby="description-title">
-        <h2 id="description-title">درباره محصول</h2>
+        <h2 class="paper-title" id="description-title">درباره محصول</h2>
         <p>@Model.Description</p>
     </section>
 </div>

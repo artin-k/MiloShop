@@ -7,7 +7,7 @@
 }
 <section class="coupon-offer" data-promotion dir="rtl" aria-label="پیشنهاد تخفیف" data-deadline="@deadline?.ToString("O")">
     <div class="coupon-offer__copy">
-        <h3>@(Model.CouponTitle ?? "تخفیف خرید از میلو")</h3>
+        <h2 class="paper-title paper-title--compact">@(Model.CouponTitle ?? "تخفیف خرید از میلو")</h2>
         <p>
             @if (coupon.Type == CouponType.Percent)
             {
