@@ -3,7 +3,6 @@
 .photo-wall {
     --print-width: clamp(10rem, 46vw, 15rem);
     color: var(--bone);
-    border-radius: .75rem; overflow: hidden;
 }
 .photo-line {
     position: relative; display: flex; align-items: flex-start; gap: .9rem;
@@ -30,27 +29,37 @@
 .photo-wall.is-ready .photo-card.is-current { cursor: pointer; }
 .photo-wall.is-ready .photo-card:not(.is-current) .photo-print { transform: scale(.9); filter: saturate(.72); }
 .photo-wall .photo-line.is-dragging, .photo-wall .photo-line.is-dragging .photo-card { cursor: grabbing; }
-.photo-bar:not([hidden]), .photo-controls { display: flex; align-items: center; gap: .55rem; }
-.photo-bar {
-    margin: 0 clamp(.5rem, 2vw, 2rem) .5rem;
-    padding: .65rem clamp(.75rem, 2vw, 1.4rem);
-    border-radius: .9rem;
-    justify-content: space-between;
-    flex-wrap: wrap;
+.photo-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    inline-size: max-content;
+    margin-inline: auto;
+    padding: 4px;
+    border-radius: 999px;
 }
-.photo-caption { min-width: 0; flex: 1 1 12rem; }
-.photo-title, .photo-description { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.photo-title { font-weight: 600; }
-.photo-title:hover { text-decoration: underline; }
-.photo-description, .photo-count { font-size: .84rem; color: var(--bone-dim); }
-.photo-count { font-variant-numeric: tabular-nums; margin-inline-end: .4rem; }
+.photo-position {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
 .photo-controls button {
-    display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line);
-    background: var(--surface); color: var(--bone); border-radius: 50%; font: inherit; cursor: pointer;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
 }
 .photo-controls .photo-play-icon, .photo-controls .is-paused .photo-pause-icon { display: none; }
 .photo-controls .is-paused .photo-play-icon { display: inline; }
-.photo-controls button:hover { color: var(--ink); background: var(--bone); }
+.photo-controls button:hover { background: var(--clear-glass-lens); }
 .photo-gallery :focus-visible { outline: 2px solid var(--pencil-violet); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
     .photo-print { transition: transform .45s ease, filter .45s ease; }

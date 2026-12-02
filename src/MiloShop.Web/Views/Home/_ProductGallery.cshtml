@@ -1,5 +1,4 @@
 @model IReadOnlyList<MiloShop.Application.Catalog.GalleryPhoto>
-@{ var first = Model[0]; }
 <section id="product-gallery" class="studio-section photo-gallery" aria-labelledby="gallery-title">
     <div class="studio-shell">
         <header class="studio-heading"><h2 class="paper-title" id="gallery-title">گالری محصولات</h2></header>
@@ -10,7 +9,7 @@
                 </svg>
                 @foreach (var photo in Model)
                 {
-                    <a class="photo-card" asp-route="ProductDetails" asp-route-id="@photo.Id" asp-route-slug="@photo.Slug" data-caption="@photo.Caption" draggable="false">
+                    <a class="photo-card" asp-route="ProductDetails" asp-route-id="@photo.Id" asp-route-slug="@photo.Slug" draggable="false">
                         <span class="photo-print">
                             <img src="@photo.ImageUrl" alt="" width="360" height="360" loading="lazy" decoding="async" draggable="false" />
                             <span class="photo-note" dir="auto">@photo.Title</span>
@@ -21,22 +20,16 @@
             </div>
             @if (Model.Count > 1)
             {
-                <div class="photo-bar" hidden>
-                    <div class="photo-caption">
-                        <a class="photo-title" asp-route="ProductDetails" asp-route-id="@first.Id" asp-route-slug="@first.Slug">@first.Title</a>
-                        <span class="photo-description">@first.Caption</span>
-                    </div>
-                    <div class="photo-controls">
-                        <span class="photo-count" aria-live="off"></span>
-                        <button type="button" data-prev aria-label="عکس قبلی">→</button>
-                        <button type="button" data-next aria-label="عکس بعدی">←</button>
-                        <button type="button" data-play aria-label="توقف پخش خودکار">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path class="photo-pause-icon" d="M7 5v10M13 5v10" />
-                                <path class="photo-play-icon" d="m7 4 9 6-9 6Z" />
-                            </svg>
-                        </button>
-                    </div>
+                <div class="photo-controls clear-glass" role="group" aria-label="پیمایش عکس‌ها" hidden>
+                    <button type="button" data-prev aria-label="عکس قبلی">→</button>
+                    <button type="button" data-next aria-label="عکس بعدی">←</button>
+                    <button type="button" data-play aria-label="توقف پخش خودکار">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path class="photo-pause-icon" d="M7 5v10M13 5v10" />
+                            <path class="photo-play-icon" d="m7 4 9 6-9 6Z" />
+                        </svg>
+                    </button>
+                    <span class="photo-position" role="status" aria-live="off"></span>
                 </div>
             }
         </div>

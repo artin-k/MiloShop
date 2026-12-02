@@ -2,7 +2,7 @@ using MiloShop.Application.Common.Interfaces;
 
 namespace MiloShop.Application.Catalog;
 
-public record GalleryPhoto(int Id, string Slug, string Title, string? Caption, string ImageUrl);
+public record GalleryPhoto(int Id, string Slug, string Title, string ImageUrl);
 
 public enum GalleryMode { Automatic, Curated, Hidden }
 

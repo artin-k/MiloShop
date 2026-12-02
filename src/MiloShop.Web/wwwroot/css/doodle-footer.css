@@ -153,9 +153,15 @@
   color: var(--bone-dim);
   font-size: .83rem;
 }
-.doodle-footer__controls { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.doodle-footer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-inline: 12px;
+  border-radius: 999px;
+}
 .doodle-footer__controls a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; }
-.doodle-footer__motion:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; color: var(--bone-dim); font: inherit; }
+.doodle-footer__motion:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: inherit; }
 .doodle-footer__motion:hover { color: var(--bone); }
 
 @media (max-width: 760px) {

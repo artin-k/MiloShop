@@ -20,13 +20,13 @@
   gap: clamp(16px, 3vw, 48px);
 }
 .paper-hero h1 {
-  font-size: clamp(40px, 4.7vw, 66px);
+  font-size: clamp(34px, 4vw, 56px);
   margin: 0;
   font-weight: 400;
 }
 .paper-hero h1 em {
   font-style: normal;
-  color: var(--pencil-violet);
+  color: var(--paper-note-ink);
 }
 .paper-hero .actions {
   gap: 10px;
@@ -52,6 +52,7 @@
   margin: 0;
 }
 .studio-heading .eyebrow {
+  color: var(--paper-note-ink);
   margin-bottom: 8px;
 }
 .feature-shell, .review-shell { max-width: 1040px; }
@@ -65,7 +66,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
-.feature-cell { padding: clamp(12px, 1.5vw, 20px); border-radius: 12px; }
+.feature-cell { padding: clamp(12px, 1.5vw, 20px); border: 1px solid var(--line); border-radius: 12px; }
 .feature-cell:hover, .feature-cell:focus-visible { background: var(--line-soft); }
 .feature-cell h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; }
 .feature-cell .milo-icon { color: var(--pencil-accent); }
@@ -137,16 +138,12 @@
 .desk-guide__label {
   display: inline-block;
   margin: 0;
-  padding: 3px 14px;
-  border: 1px solid color-mix(in srgb, var(--pencil-gold) 32%, var(--line));
-  border-radius: 999px;
-  color: var(--pencil-gold);
-  background: color-mix(in srgb, var(--marker-gold) 24%, var(--surface));
-  font-size: .72rem;
+  color: var(--paper-note-ink);
+  font-size: .8rem;
 }
 .desk-guide h2 {
   margin-block: 10px 8px;
-  font-size: clamp(36px, 4.2vw, 54px);
+  font-size: clamp(32px, 3.8vw, 48px);
   text-wrap: balance;
 }
 .desk-guide__heading > p:last-child, .desk-guide__tip {
@@ -173,6 +170,7 @@
   gap: 18px;
   height: 100%;
   padding: 24px 16px 20px;
+  border: 1px solid var(--line);
   border-radius: 18px;
   text-align: center;
   overflow-wrap: anywhere;
@@ -192,8 +190,7 @@
   outline: 1px solid color-mix(in srgb, var(--pencil-accent) 25%, var(--line));
   outline-offset: 4px;
   color: var(--pencil-accent);
-  background: var(--surface);
-  box-shadow: 0 5px 12px color-mix(in srgb, var(--pencil-accent) 17%, transparent);
+  background: var(--ink);
 }
 .desk-card[data-cover="notebook"] .desk-card__orb {
   border: 2px dashed color-mix(in srgb, var(--pencil-accent) 57%, var(--line));
@@ -201,8 +198,9 @@
 .desk-card h3 {
   margin: 0;
   font-size: 1.1rem;
+}
+.desk-card:is(:hover, :focus-visible) h3 {
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--pencil-accent) 65%, transparent);
   text-underline-offset: .3em;
 }
 .desk-card p {
@@ -228,6 +226,7 @@
 .purchase-steps__shell {
   max-width: 1140px;
   padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
   border-radius: 18px;
 }
 .purchase-steps h2 {
@@ -327,7 +326,7 @@
     grid-template-columns: 1fr;
     gap: 18px;
   }
-  .paper-hero h1 { font-size: clamp(36px, 10vw, 51px); }
+  .paper-hero h1 { font-size: clamp(27px, 8.6vw, 42px); }
   .paper-hero .button { font-size: 13px; padding-inline: 14px; }
   .studio-section {
     padding: 24px 0;

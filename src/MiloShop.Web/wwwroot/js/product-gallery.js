@@ -5,13 +5,13 @@ if (wall) mountPhotoLine(wall);
 function mountPhotoLine(wall) {
     const line = wall.querySelector(".photo-line");
     const cards = [...line.querySelectorAll(".photo-card")];
-    const bar = wall.querySelector(".photo-bar");
-    if (cards.length < 2 || !bar) return;
+    const controls = wall.querySelector(".photo-controls");
+    if (cards.length < 2 || !controls) return;
 
-    const title = bar.querySelector(".photo-title");
-    const caption = bar.querySelector(".photo-description");
-    const count = bar.querySelector(".photo-count");
-    const play = bar.querySelector("[data-play]");
+    const position = controls.querySelector(".photo-position");
+    const previous = controls.querySelector("[data-prev]");
+    const next = controls.querySelector("[data-next]");
+    const play = controls.querySelector("[data-play]");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const numbers = new Intl.NumberFormat("fa-IR");
     const swing = cards.map(() => ({ angle: 0, speed: 0 }));
@@ -27,11 +27,7 @@ function mountPhotoLine(wall) {
             card.classList.toggle("is-current", i === index);
             card.tabIndex = i === index ? 0 : -1;
         });
-        const card = cards[index];
-        title.textContent = card.querySelector(".photo-note").textContent;
-        title.href = card.href;
-        caption.textContent = card.dataset.caption;
-        count.textContent = numbers.format(index + 1) + " از " + numbers.format(cards.length);
+        position.textContent = "عکس " + numbers.format(index + 1) + " از " + numbers.format(cards.length);
     }
 
     function draw(now, dt) {
@@ -97,12 +93,12 @@ function mountPhotoLine(wall) {
         paused = value;
         play.classList.toggle("is-paused", paused);
         play.setAttribute("aria-label", paused ? "شروع پخش خودکار" : "توقف پخش خودکار");
-        count.setAttribute("aria-live", paused ? "polite" : "off");
+        position.setAttribute("aria-live", paused ? "polite" : "off");
         resetTimer();
     }
 
     wall.classList.add("is-ready");
-    bar.hidden = false;
+    controls.hidden = false;
     resize();
     new ResizeObserver(resize).observe(line);
     function refresh() {
@@ -120,13 +116,14 @@ function mountPhotoLine(wall) {
     wall.addEventListener("focusin", event => { if (event.target !== play) setPaused(true); });
     play.addEventListener("click", () => setPaused(!paused));
     function step(delta) { setPaused(true); go(target + delta); }
-    bar.querySelector("[data-prev]").addEventListener("click", () => step(-1));
-    bar.querySelector("[data-next]").addEventListener("click", () => step(1));
+    previous.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
     wall.addEventListener("keydown", event => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
-        if (line.contains(document.activeElement)) title.focus({ preventScroll: true });
-        step(event.key === "ArrowLeft" ? 1 : -1);
+        const forward = event.key === "ArrowLeft";
+        if (line.contains(document.activeElement)) (forward ? next : previous).focus({ preventScroll: true });
+        step(forward ? 1 : -1);
     });
 
     line.addEventListener("pointerdown", event => {

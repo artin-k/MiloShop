@@ -21,7 +21,7 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
             && p.ImageUrl.Trim() != "");
 
     private static IQueryable<GalleryPhoto> SelectPhotos(IQueryable<Product> products) =>
-        products.Select(p => new GalleryPhoto(p.Id, p.Slug, p.Title, p.ShortDescription, p.ImageUrl));
+        products.Select(p => new GalleryPhoto(p.Id, p.Slug, p.Title, p.ImageUrl));
 
     public Task<List<GalleryPhoto>> GetGalleryOptionsAsync() =>
         SelectPhotos(PhotographedProducts.OrderBy(p => p.Title).ThenBy(p => p.Id)).ToListAsync();

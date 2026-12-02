@@ -17,7 +17,7 @@
     font-weight: 700;
 }
 .shop-hero__copy h1 span {
-    color: var(--pencil-violet);
+    color: var(--paper-note-ink);
 }
 .shop-hero__copy p { margin: 0; color: var(--bone-dim); font-size: clamp(.93rem, 1.6vw, 1.12rem); }
 .shop-hero__copy p:first-child { font-size: .8rem; }
