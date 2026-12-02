@@ -31,9 +31,7 @@
 .orb-pause [hidden] { display: none; }
 .orb-steps {
   padding: 3px;
-  border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  background: var(--glass-face);
 }
 .orb-steps button,
 .orb-pause {

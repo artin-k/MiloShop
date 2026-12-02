@@ -1,66 +1,85 @@
-/* Shared glass surfaces for Milo's native controls and Nimbus navigation. */
+/* The supplied Pioneer LiquidButton rim and refraction, shared by links and panels. */
 :root {
-    --glass-face: #23342e;
-    --glass-shine: #ffffff19;
-    --glass-edge: #c4e0cc38;
-    --glass-selected: color-mix(in srgb, var(--pencil-violet) 18%, var(--surface));
-    --glass-shadow: #050f0b40;
+    --pioneer-ink: #f0eee4;
+    --pioneer-edge: rgb(255 255 255 / .15);
+    --pioneer-hover: rgb(255 255 255 / .10);
+    --pioneer-rim:
+        0 0 8px rgb(0 0 0 / .03),
+        0 2px 6px rgb(0 0 0 / .08),
+        inset 3px 3px .5px -3.5px rgb(255 255 255 / .09),
+        inset -3px -3px .5px -3.5px rgb(255 255 255 / .85),
+        inset 1px 1px 1px -.5px rgb(255 255 255 / .6),
+        inset -1px -1px 1px -.5px rgb(255 255 255 / .6),
+        inset 0 0 6px 6px rgb(255 255 255 / .12),
+        inset 0 0 2px 2px rgb(255 255 255 / .06),
+        0 0 12px rgb(0 0 0 / .15);
+    --pioneer-optics: blur(4px);
 }
 :root[data-theme="light"] {
-    --glass-face: #f7f6ed;
-    --glass-shine: #ffffffb8;
-    --glass-edge: #53715b41;
-    --glass-shadow: #344f3b1c;
+    --pioneer-ink: #292929;
+    --pioneer-edge: rgb(0 0 0 / .15);
+    --pioneer-hover: rgb(0 0 0 / .055);
+    --pioneer-rim:
+        0 0 6px rgb(0 0 0 / .03),
+        0 2px 6px rgb(0 0 0 / .08),
+        inset 3px 3px .5px -3px rgb(0 0 0 / .9),
+        inset -3px -3px .5px -3px rgb(0 0 0 / .85),
+        inset 1px 1px 1px -.5px rgb(0 0 0 / .6),
+        inset -1px -1px 1px -.5px rgb(0 0 0 / .6),
+        inset 0 0 6px 6px rgb(0 0 0 / .12),
+        inset 0 0 2px 2px rgb(0 0 0 / .06),
+        0 0 12px rgb(255 255 255 / .15);
 }
+@supports (backdrop-filter: url("#milo-pioneer-glass")) {
+    :root { --pioneer-optics: url("#milo-pioneer-glass"); }
+}
+.pioneer-glass-filter { position: absolute; pointer-events: none; }
 
-.liquid-nav-host:empty, .glass-links[hidden] { display: none; }
-.liquid-nav-host--admin { margin: 0 0 36px; }
-.liquid-nav-host .nimbus-nav[data-tone] {
-    direction: rtl;
-    font-family: MiloPersian, Onest, sans-serif;
-    --n-fg: var(--bone);
-    --n-fg-soft: var(--bone-dim);
-    --n-tint: color-mix(in srgb, var(--glass-face) 82%, transparent);
-}
-.liquid-nav-host .nimbus-item {
-    min-height: 44px;
-    padding-inline: clamp(10px, 1.1vw, 17px);
-    white-space: nowrap;
-    transition: none;
-}
-.liquid-nav-host .nimbus-item:focus-visible { outline-color: var(--ember); }
-.liquid-nav-host .nimbus-item[aria-current="page"] { background: var(--glass-selected); }
-.liquid-nav-host .nimbus-nav[data-active="false"] :is(.nimbus-water, .nimbus-drop) { display: none; }
-.liquid-nav-host .nimbus-nav[data-tone="dark"] .nimbus-drop {
-    background: var(--glass-selected);
-    box-shadow: inset 0 0 0 1px var(--glass-edge);
-}
-.liquid-nav-host .nv-ico svg { width: 18px; height: 18px; }
-
+.pioneer-glass,
 .commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause) {
-    background: var(--glass-face);
-    border: 1px solid var(--glass-edge);
-    box-shadow: inset 0 1px 0 var(--glass-shine), 0 3px 9px var(--glass-shadow);
+    background-color: var(--pioneer-tint, transparent);
+    border: 1px solid var(--pioneer-edge);
+    box-shadow: var(--pioneer-rim);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: var(--pioneer-optics);
+    color: var(--pioneer-ink);
+}
+/* Refraction is applied once to a glass container and its backdrop. */
+.pioneer-glass :is(.button, .btn, .milo-button) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause):not(:disabled):hover,
+.commerce-page :is(.bookshelf-volumes button, .orb-steps button)[aria-pressed="true"] {
+    background-color: var(--pioneer-hover);
+    color: var(--pioneer-ink);
+    border-color: var(--pioneer-edge);
 }
 .commerce-page :is(.button--primary, .btn-primary, .milo-button--primary) {
-    background: var(--vermilion);
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--vermilion) 92%, transparent);
+    color: white;
 }
-.commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause):enabled:hover,
-.commerce-page :is(a.button, a.btn, .admin-nav a):hover,
-.commerce-page :is(.bookshelf-volumes button[aria-pressed="true"], .orb-steps button[aria-pressed="true"]) {
-    background: var(--glass-selected);
-    color: var(--bone);
-    border-color: var(--ember);
+.commerce-page :is(.button--primary, .btn-primary, .milo-button--primary):not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--vermilion) 90%, white);
+    color: white;
 }
-.commerce-page :is(.button--primary, .btn-primary, .milo-button--primary):is(:enabled:hover, a:hover) {
-    background: color-mix(in srgb, var(--vermilion) 90%, white);
-    color: #ffffff;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .commerce-page :is(.button, .btn, .milo-button, .orb-pause) { transition: scale .3s ease; }
+    .commerce-page :is(.button, .btn, .milo-button, .orb-pause):not(:disabled):hover { scale: 1.05; }
 }
+@media (prefers-reduced-transparency: reduce) {
+    :root { --pioneer-optics: none; }
+    .pioneer-glass,
+    .commerce-page :is(.button, .btn, .milo-button, .orb-pause) {
+        background-color: var(--surface);
+        -webkit-backdrop-filter: none;
+    }
+}
+
 .theme-toggle, .nav-burger { min-width: 44px; min-height: 44px; }
 .commerce-page :is(.catalog-filters, .form-panel, .compare-bar, #compare-dialog, .bookshelf-shopping) {
     background: var(--surface);
-    border-color: var(--glass-edge);
+    border-color: var(--pioneer-edge);
     border-radius: 18px;
 }
 .commerce-page .admin-nav a { border-radius: 999px; }
@@ -72,14 +91,14 @@
     gap: 6px;
     margin: 0;
     background: var(--surface);
-    border: 1px solid var(--glass-edge);
+    border: 1px solid var(--pioneer-edge);
     border-radius: 18px;
 }
 .admin-shortcuts a:hover { border-color: var(--pencil-accent); }
 .admin-shortcuts span { color: var(--bone-dim); font-size: 14px; }
 .commerce-page :is(.admin-toolbar, .admin-card) { margin-block: 16px; }
 .commerce-page .admin-card {
-    border: 1px solid var(--glass-edge);
+    border: 1px solid var(--pioneer-edge);
     border-radius: 18px;
     padding: 16px;
     background: var(--surface);
@@ -103,38 +122,14 @@ body.commerce-page { --nav-h: 70px; }
     stroke-linejoin: round;
     stroke-linecap: round;
 }
-/* The header and compact control groups use the same neutral glass. */
-.commerce-page {
-    --clear-glass-fill: rgb(18 18 18 / .32);
-    --clear-glass-edge: rgb(255 255 255 / .27);
-    --clear-glass-shadow: rgb(0 0 0 / .30);
-    --clear-glass-lens: rgb(255 255 255 / .10);
-    --clear-glass-ink: #f0f0f0;
-    --clear-glass-ink-active: #fff;
-}
-[data-theme="light"] .commerce-page {
-    --clear-glass-fill: rgb(255 255 255 / .25);
-    --clear-glass-edge: rgb(90 90 90 / .24);
-    --clear-glass-shadow: rgb(35 35 35 / .14);
-    --clear-glass-lens: rgb(40 40 40 / .075);
-    --clear-glass-ink: #383838;
-    --clear-glass-ink-active: #171717;
-}
 .commerce-page .nav {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     gap: clamp(8px, 2vw, 28px);
     pointer-events: none;
 }
-.commerce-page .nav > :is(.brand, .theme-toggle),
-.commerce-page :is(.tubelight-nav, .clear-glass) {
-    background: var(--clear-glass-fill);
-    border: 1px solid var(--clear-glass-edge);
-    box-shadow: inset 0 1px 0 #ffffffa6, inset 0 -1px 1px #ffffff66,
-        inset 0 0 9px #ffffff2b, 0 4px 12px var(--clear-glass-shadow);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
-    color: var(--clear-glass-ink);
+.commerce-page .nav .pioneer-glass {
+    --pioneer-tint: color-mix(in srgb, var(--ink) 45%, transparent);
     pointer-events: auto;
 }
 .commerce-page .brand {
@@ -160,20 +155,19 @@ body.commerce-page { --nav-h: 70px; }
     overflow: visible;
     border-radius: 999px;
     white-space: nowrap;
-    color: var(--clear-glass-ink);
+    color: var(--pioneer-ink);
 }
 .tubelight-nav .nav-label { height: auto; line-height: 1.4; font-weight: 600; }
 .tubelight-nav .nav-link:hover > .nav-label { transform: none; }
 .tubelight-nav .nav-link .milo-icon { display: none; }
 .tubelight-nav .nav-link:hover,
-.tubelight-nav .nav-link[aria-current] { color: var(--clear-glass-ink-active); }
+.tubelight-nav .nav-link[aria-current] { color: var(--bone); }
 .tubelight-nav .nav-link:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-.tubelight-nav .nav-link:hover { background: #ffffff1a; }
+.tubelight-nav .nav-link:hover { background: var(--pioneer-hover); }
 .tubelight-nav:not(.is-tracking) .nav-link[aria-current],
 .tubelight-lamp {
-    background: var(--clear-glass-lens);
-    box-shadow: inset 0 1px 1px #ffffffd9, inset 0 -1px 1px #ffffff62,
-        inset 0 0 0 1px var(--clear-glass-edge), 0 2px 5px var(--clear-glass-shadow);
+    background: var(--pioneer-hover);
+    box-shadow: var(--pioneer-rim);
 }
 .tubelight-lamp {
     position: absolute;
@@ -188,16 +182,6 @@ body.commerce-page { --nav-h: 70px; }
 .tubelight-nav.is-tracking .tubelight-lamp { visibility: visible; }
 .tubelight-nav.is-animated .tubelight-lamp {
     transition: transform 320ms cubic-bezier(.2, .9, .25, 1.08), width 320ms ease;
-}
-.tubelight-lamp::before,
-.tubelight-nav:not(.is-tracking) .nav-link[aria-current]::before {
-    content: "";
-    position: absolute;
-    inset: 1px 17% auto;
-    height: 2px;
-    border-radius: 100%;
-    background: #ffffff80;
-    box-shadow: 0 2px 7px #ffffff50;
 }
 @media (min-width: 821px) and (max-width: 1050px) {
     .commerce-page .brand-tx i { display: none; }

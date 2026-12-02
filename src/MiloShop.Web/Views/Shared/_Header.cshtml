@@ -4,14 +4,14 @@
     var adminPage = path.StartsWithSegments("/Admin");
 }
 <header class="nav" id="nav">
-    <a class="brand" href="/" aria-label="میلوشاپ، صفحه اصلی" data-cursor>
+    <a class="brand @(scene ? null : "pioneer-glass")" href="/" aria-label="میلوشاپ، صفحه اصلی" data-cursor>
         <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
             <rect x="8" y="6" width="28" height="33" rx="3" fill="var(--vermilion)" />
             <path d="M16 6v33M21 15h10M21 21h10M21 27h7" stroke="#f4f1ea" stroke-width="1.5" />
         </svg>
         <span class="brand-tx"><b>MILO / میلو</b><i>PAPER · PENS · POSSIBILITIES</i></span>
     </a>
-    <nav class="nav-links glass-links @(scene ? "" : "tubelight-nav")" id="navlinks" aria-label="ناوبری اصلی">
+    <nav class="nav-links @(scene ? null : "tubelight-nav pioneer-glass")" id="navlinks" aria-label="ناوبری اصلی">
         @if (scene)
         {
             <a class="nav-link" href="#gate" data-cursor><span>داستان میلو</span><span class="alt" aria-hidden="true">داستان میلو</span></a>
@@ -35,7 +35,7 @@
             <span class="tubelight-lamp" aria-hidden="true"></span>
         }
     </nav>
-    <button class="theme-toggle" type="button" aria-label="تغییر پوسته" aria-pressed="false">
+    <button class="theme-toggle @(scene ? null : "pioneer-glass")" type="button" aria-label="تغییر پوسته" aria-pressed="false">
         <span class="theme-sun"><partial name="_Icon" model="@("sun")" /></span>
         <span class="theme-moon"><partial name="_Icon" model="@("moon")" /></span>
     </button>

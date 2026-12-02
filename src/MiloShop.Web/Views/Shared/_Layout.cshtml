@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/milo.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/themes.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/liquid-glass.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pioneer-glass.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/doodle-footer.css" asp-append-version="true" />
     <noscript><link rel="stylesheet" href="~/css/no-script.css" asp-append-version="true" /></noscript>
     @await RenderSectionAsync("Styles", required: false)
@@ -44,6 +44,7 @@
     @await RenderSectionAsync("Head", required: false)
 </head>
 <body class="@(scene ? "scene-page" : "commerce-page") @(ViewData["Home"] is true ? "stationery-home" : "")" data-layout-hero="b" data-layout-story="b" data-layout-gallery="b" data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
+    <partial name="_PioneerGlassFilter" />
     <partial name="_StationeryIcons" />
     <partial name="_DoodleArtwork" />
     <a class="skip-link" href="#main">پرش به محتوا</a>

@@ -66,8 +66,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
-.feature-cell { padding: clamp(12px, 1.5vw, 20px); border: 1px solid var(--line); border-radius: 12px; }
-.feature-cell:hover, .feature-cell:focus-visible { background: var(--line-soft); }
+.feature-cell { padding: clamp(12px, 1.5vw, 20px); border-radius: 12px; }
+.feature-cell:is(:hover, :focus-visible) { --pioneer-tint: var(--pioneer-hover); }
 .feature-cell h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; }
 .feature-cell .milo-icon { color: var(--pencil-accent); }
 .feature-cell p { margin: 4px 0 0; font-size: 14px; }
