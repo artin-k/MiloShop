@@ -10,7 +10,7 @@
             @for (var i = 1; i <= HomepageContent.FeatureCount; i++)
             {
                 var key = $"Feature{i}";
-                <a asp-route="ShopIndex" asp-route-q='@Model.Content[key + "Query"]' class="feature-cell pioneer-glass" data-cover='@Model.Content[key + "Icon"]'>
+                <a asp-route="ShopIndex" asp-route-q='@Model.Content[key + "Query"]' class="feature-cell glow-card" data-cover='@Model.Content[key + "Icon"]'>
                     <h3><partial name="_Icon" model='Model.Content[key + "Icon"]' /> @Model.Content[key + "Title"]</h3>
                     <p>@Model.Content[key + "Description"]</p>
                 </a>

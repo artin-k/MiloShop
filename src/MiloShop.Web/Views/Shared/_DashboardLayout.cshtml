@@ -13,11 +13,11 @@
     <title>@ViewData["Title"] | میلو</title>
     <script src="~/js/theme.js" asp-append-version="true"></script>
     <link rel="preload" href="~/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    @foreach (var sheet in new[] { "base", "milo", "themes", "pioneer-glass", "dashboard" })
+    @foreach (var sheet in new[] { "base", "milo", "themes", "glow-card", "dashboard" })
     {
         <link rel="stylesheet" href="~/css/@(sheet).css" asp-append-version="true" />
     }
-    <script defer src="~/js/pioneer-glass.js" asp-append-version="true"></script>
+    <script defer src="~/js/glow-card.js" asp-append-version="true"></script>
     @if (promotions)
     {
         <link rel="stylesheet" href="~/css/offer-editor.css" asp-append-version="true" />
@@ -25,7 +25,6 @@
     }
 </head>
 <body class="commerce-page dashboard">
-    <partial name="_PioneerGlassFilter" />
     <partial name="_StationeryIcons" />
     <a class="skip-link" href="#main">پرش به محتوا</a>
     <div class="dash-shell">
@@ -46,7 +45,7 @@
             <header class="dash-toolbar">
                 <span>@workspaceName</span>
                 <div><a asp-route="ShopIndex"><partial name="_Icon" model="@("shop")" /> فروشگاه</a>
-                    <button class="theme-toggle pioneer-glass" type="button" aria-label="تغییر پوسته">
+                    <button class="theme-toggle glow-card" type="button" aria-label="تغییر پوسته">
                         <span class="theme-sun"><partial name="_Icon" model="@("sun")" /></span>
                         <span class="theme-moon"><partial name="_Icon" model="@("moon")" /></span>
                     </button>

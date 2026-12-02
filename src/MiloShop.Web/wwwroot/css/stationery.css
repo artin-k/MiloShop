@@ -67,7 +67,7 @@
   gap: 12px;
 }
 .feature-cell { padding: clamp(12px, 1.5vw, 20px); border-radius: 12px; }
-.feature-cell:is(:hover, :focus-visible) { --pioneer-tint: var(--pioneer-hover); }
+.feature-cell:is(:hover, :focus-visible) { --glow-card-tint: var(--glow-card-hover); }
 .feature-cell h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; }
 .feature-cell .milo-icon { color: var(--pencil-accent); }
 .feature-cell p { margin: 4px 0 0; font-size: 14px; }

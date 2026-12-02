@@ -59,7 +59,7 @@
 }
 .photo-controls .photo-play-icon, .photo-controls .is-paused .photo-pause-icon { display: none; }
 .photo-controls .is-paused .photo-play-icon { display: inline; }
-.photo-controls button:hover { background: var(--pioneer-hover); }
+.photo-controls button:hover { background: var(--glow-card-hover); }
 .photo-gallery :focus-visible { outline: 2px solid var(--pencil-violet); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
     .photo-print { transition: transform .45s ease, filter .45s ease; }
