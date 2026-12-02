@@ -1,13 +1,13 @@
 .product-shelf {
     --art-height: clamp(112px, 12vw, 156px);
-    --plank: linear-gradient(to bottom, #d5d1c9, #f3f1ec 46%, #fffdf9 50%, #d9d5cd);
+    --plank: #d5d1c9;
     display: grid;
     gap: 1.6rem;
     max-inline-size: 920px;
     margin: 1.25rem auto 0;
 }
 [data-theme="dark"] .product-shelf {
-    --plank: linear-gradient(to bottom, #454844, #72746f 46%, #83847e 50%, #4c4f49);
+    --plank: #515954;
 }
 .shelf-row { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 1.4rem; }
 .shelf-item {
@@ -23,7 +23,7 @@
     inset-block-start: var(--art-height);
     height: 10px;
     background: var(--plank);
-    box-shadow: 0 6px 8px -4px #17140f55;
+    box-shadow: inset 0 2px var(--line), 0 6px 8px -4px #17140f55;
     pointer-events: none;
 }
 .shelf-stage {
@@ -32,16 +32,6 @@
     justify-content: center;
     position: relative;
     height: var(--art-height);
-}
-.shelf-stage::before {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    width: 56%;
-    height: 8px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, #15171455, transparent 72%);
-    z-index: 1;
 }
 .shelf-art {
     display: block;
@@ -100,7 +90,6 @@ html:has(.shelf-inspector[open]) { overflow: hidden; }
     touch-action: pan-y;
     cursor: grab;
     perspective: 800px;
-    background: radial-gradient(ellipse at center 97%, var(--line-soft), transparent 58%);
     border-bottom: 2px solid var(--line);
 }
 .shelf-inspector__photo:active { cursor: grabbing; }

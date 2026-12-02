@@ -11,7 +11,6 @@
     border: 1px solid var(--line);
     border-radius: 1.15rem;
     color: var(--bone);
-    background: linear-gradient(120deg, transparent 20%, color-mix(in srgb, var(--pencil-violet) 10%, transparent)), var(--surface);
 }
 .coupon-offer::before {
     content: "";

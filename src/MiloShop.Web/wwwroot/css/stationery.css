@@ -12,10 +12,6 @@
   align-items: center;
   min-block-size: clamp(390px, calc(90svh - var(--nav-h)), 180px);
   padding-block: clamp(10px, 4svh, 10px);
-  background:
-    radial-gradient(ellipse at 24% 42%, color-mix(in srgb, var(--pencil-blue) 13%, transparent), transparent 55%),
-    radial-gradient(ellipse at 82% 60%, color-mix(in srgb, var(--pencil-coral) 10%, transparent), transparent 46%),
-    repeating-linear-gradient(0deg, transparent 0 35px, var(--line-soft) 35px 36px);
 }
 .paper-hero__grid {
   display: grid;
@@ -31,8 +27,7 @@
 }
 .paper-hero h1 em {
   font-style: normal;
-  background: linear-gradient(175deg, var(--marker-gold), color-mix(in srgb, var(--marker-gold) 75%, transparent))
-    50% 82% / 100% .33em no-repeat;
+  box-shadow: inset 0 -.3em var(--marker-gold);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -73,13 +68,10 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
-  background: var(--line);
   border: 1px solid var(--line);
 }
-.feature-cell { padding: clamp(12px, 1.5vw, 20px); background: var(--ink); }
-.feature-cell:hover, .feature-cell:focus-visible {
-  background: color-mix(in srgb, var(--pencil-accent) 10%, var(--surface));
-}
+.feature-cell { padding: clamp(12px, 1.5vw, 20px); box-shadow: 0 0 0 1px var(--line); }
+.feature-cell:hover, .feature-cell:focus-visible { background: var(--line-soft); }
 .feature-cell h3 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; }
 .feature-cell .milo-icon { color: var(--pencil-accent); }
 .feature-cell p { margin: 4px 0 0; font-size: 14px; }
@@ -186,13 +178,12 @@
   padding: 24px 16px 20px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: color-mix(in srgb, var(--pencil-accent) 6%, var(--surface));
   text-align: center;
   overflow-wrap: anywhere;
 }
 .desk-card:is(:hover, :focus-visible) {
   border-color: var(--pencil-accent);
-  background: color-mix(in srgb, var(--pencil-accent) 11%, var(--surface));
+  background: var(--line-soft);
 }
 .desk-card__orb {
   --icon-size: clamp(33px, 4vw, 48px);
@@ -205,7 +196,7 @@
   outline: 1px solid color-mix(in srgb, var(--pencil-accent) 25%, var(--line));
   outline-offset: 4px;
   color: var(--pencil-accent);
-  background: radial-gradient(circle at 48% 38%, var(--surface), color-mix(in srgb, var(--pencil-accent) 24%, var(--surface)));
+  background: var(--surface);
   box-shadow: 0 5px 12px color-mix(in srgb, var(--pencil-accent) 17%, transparent);
 }
 .desk-card[data-cover="notebook"] .desk-card__orb {
@@ -243,9 +234,6 @@
   padding: clamp(16px, 3vw, 32px);
   border: 1px solid var(--line);
   border-radius: 18px;
-  background:
-    radial-gradient(ellipse at 92% 9%, color-mix(in srgb, var(--pencil-violet) 9%, transparent), transparent 56%),
-    var(--surface);
 }
 .purchase-steps h2 {
   font-size: clamp(23px, 3vw, 33px);

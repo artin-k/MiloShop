@@ -40,14 +40,7 @@
   padding: clamp(26px, 4vw, 55px) 0 16px;
   color: var(--bone);
   border: 0;
-  border-block-start: 4px solid transparent;
-  border-image: linear-gradient(90deg, var(--pencil-coral) 25%, var(--pencil-gold) 25% 50%,
-    var(--pencil-teal) 50% 75%, var(--pencil-violet) 75%) 1;
-  background:
-    radial-gradient(ellipse at 16% 58%, color-mix(in srgb, var(--pencil-coral) 10%, transparent), transparent 50%),
-    radial-gradient(ellipse at 80% 72%, color-mix(in srgb, var(--pencil-violet) 13%, transparent), transparent 55%),
-    repeating-linear-gradient(0deg, transparent 0 29px, color-mix(in srgb, var(--line-soft) 65%, transparent) 29px 30px),
-    var(--ink-2);
+  border-block-start: 1px solid var(--line);
 }
 .foot.doodle-footer::before { content: none; }
 

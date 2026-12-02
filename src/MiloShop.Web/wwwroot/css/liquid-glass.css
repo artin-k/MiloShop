@@ -32,34 +32,34 @@
 .liquid-nav-host .nimbus-item[aria-current="page"] { background: var(--glass-selected); }
 .liquid-nav-host .nimbus-nav[data-active="false"] :is(.nimbus-water, .nimbus-drop) { display: none; }
 .liquid-nav-host .nimbus-nav[data-tone="dark"] .nimbus-drop {
-    background: linear-gradient(160deg, var(--glass-shine), transparent), var(--glass-selected);
+    background: var(--glass-selected);
     box-shadow: inset 0 0 0 1px var(--glass-edge);
 }
 .liquid-nav-host .nv-ico svg { width: 18px; height: 18px; }
 
 .commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause) {
-    background: linear-gradient(165deg, var(--glass-shine), transparent 65%), var(--glass-face);
+    background: var(--glass-face);
     border: 1px solid var(--glass-edge);
     box-shadow: inset 0 1px 0 var(--glass-shine), 0 3px 9px var(--glass-shadow);
 }
 .commerce-page :is(.button--primary, .btn-primary, .milo-button--primary) {
-    background: linear-gradient(160deg, #ffffff26, transparent 65%), var(--vermilion);
+    background: var(--vermilion);
     color: #ffffff;
 }
 .commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause):enabled:hover,
 .commerce-page :is(a.button, a.btn, .admin-nav a):hover,
 .commerce-page :is(.bookshelf-volumes button[aria-pressed="true"], .orb-steps button[aria-pressed="true"]) {
-    background: linear-gradient(160deg, var(--glass-shine), transparent 65%), var(--glass-selected);
+    background: var(--glass-selected);
     color: var(--bone);
     border-color: var(--ember);
 }
 .commerce-page :is(.button--primary, .btn-primary, .milo-button--primary):is(:enabled:hover, a:hover) {
-    background: linear-gradient(160deg, #ffffff38, transparent 70%), var(--vermilion);
+    background: color-mix(in srgb, var(--vermilion) 90%, white);
     color: #ffffff;
 }
 .theme-toggle, .nav-burger { min-width: 44px; min-height: 44px; }
 .commerce-page :is(.catalog-filters, .form-panel, .compare-bar, #compare-dialog, .bookshelf-shopping) {
-    background: linear-gradient(155deg, var(--glass-shine), transparent 70%), var(--surface);
+    background: var(--surface);
     border-color: var(--glass-edge);
     border-radius: 18px;
 }
@@ -71,7 +71,7 @@
     display: grid;
     gap: 6px;
     margin: 0;
-    background: linear-gradient(150deg, var(--glass-shine), transparent 70%), var(--surface);
+    background: var(--surface);
     border: 1px solid var(--glass-edge);
     border-radius: 18px;
 }
@@ -108,7 +108,6 @@ body.commerce-page { --nav-h: 70px; }
     --header-glass: rgb(18 18 18 / .32);
     --header-edge: rgb(255 255 255 / .27);
     --header-shadow: rgb(0 0 0 / .30);
-    --header-sheen: rgb(255 255 255 / .29);
     --header-lens: rgb(255 255 255 / .10);
     --header-ink: #f0f0f0;
     --header-ink-active: #fff;
@@ -121,17 +120,13 @@ body.commerce-page { --nav-h: 70px; }
     --header-glass: rgb(255 255 255 / .25);
     --header-edge: rgb(90 90 90 / .24);
     --header-shadow: rgb(35 35 35 / .14);
-    --header-sheen: rgb(255 255 255 / .60);
     --header-lens: rgb(40 40 40 / .075);
     --header-ink: #383838;
     --header-ink-active: #171717;
 }
 .commerce-page .nav > :is(.brand, .theme-toggle),
 .commerce-page .tubelight-nav {
-    background:
-        radial-gradient(ellipse 114px 135% at var(--glass-x, 30%) var(--glass-y, 0%), var(--header-sheen), transparent 85%),
-        linear-gradient(to bottom, #ffffff38, transparent 30%, transparent 72%, #ffffff18),
-        var(--header-glass);
+    background: var(--header-glass);
     border: 1px solid var(--header-edge);
     box-shadow: inset 0 1px 0 #ffffffa6, inset 0 -1px 1px #ffffff66,
         inset 0 0 9px #ffffff2b, 0 4px 12px var(--header-shadow);
@@ -174,7 +169,7 @@ body.commerce-page { --nav-h: 70px; }
 .tubelight-nav .nav-link:hover { background: #ffffff1a; }
 .tubelight-nav:not(.is-tracking) .nav-link[aria-current],
 .tubelight-lamp {
-    background: radial-gradient(ellipse at 50% 0%, var(--header-sheen), transparent 73%), var(--header-lens);
+    background: var(--header-lens);
     box-shadow: inset 0 1px 1px #ffffffd9, inset 0 -1px 1px #ffffff62,
         inset 0 0 0 1px var(--header-edge), 0 2px 5px var(--header-shadow);
 }
@@ -199,7 +194,7 @@ body.commerce-page { --nav-h: 70px; }
     inset: 1px 17% auto;
     height: 2px;
     border-radius: 100%;
-    background: linear-gradient(90deg, transparent, #fff, transparent);
+    background: #ffffff80;
     box-shadow: 0 2px 7px #ffffff50;
 }
 @media (min-width: 821px) and (max-width: 1050px) {
@@ -252,8 +247,7 @@ body.commerce-page { --nav-h: 70px; }
     width: var(--cover-width, 54px);
     aspect-ratio: 4 / 5;
     color: var(--cover-foil, #f4e2b3);
-    background: repeating-linear-gradient(0deg, transparent 0 3px, #ffffff08 3px 4px),
-        linear-gradient(120deg, #ffffff1f, transparent 58%), var(--cover-color, #365c50);
+    background: var(--cover-color, #365c50);
     border-inline-start: 4px solid #0003;
     border-radius: 2px 6px 6px 2px;
     box-shadow: inset -2px 0 #ffffff20, 2px 2px #c7b89e, 0 6px 12px #15130d2d;

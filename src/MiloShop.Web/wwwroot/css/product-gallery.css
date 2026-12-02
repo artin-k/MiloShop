@@ -3,9 +3,6 @@
 .photo-wall {
     --print-width: clamp(10rem, 46vw, 15rem);
     color: var(--bone);
-    background-color: var(--surface);
-    background-image: radial-gradient(ellipse at 75% 15%, color-mix(in srgb, var(--marker-gold) 34%, transparent), transparent 56%),
-        radial-gradient(ellipse at 20% 75%, color-mix(in srgb, var(--pencil-violet) 9%, transparent), transparent 55%);
     border: 1px solid var(--line); border-radius: .75rem; overflow: hidden;
 }
 .photo-line {
@@ -23,7 +20,7 @@
 .photo-note { display: block; padding: .6rem .25rem .7rem; font-size: .96rem; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .photo-peg {
     position: absolute; left: 50%; top: 0; width: 10px; height: 26px; margin-left: -5px; border-radius: 2px;
-    background: linear-gradient(90deg, #c9a67a, #e3c9a1 45%, #b8915f); box-shadow: 0 2px 3px #0004;
+    background: #d3b185; box-shadow: inset -2px 0 #0002, 0 2px 3px #0004;
 }
 .photo-peg::after { content: ''; position: absolute; left: 4px; top: 8px; width: 2px; height: 7px; background: #543c206e; }
 .photo-wall.is-ready .photo-line {

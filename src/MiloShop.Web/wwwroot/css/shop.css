@@ -11,10 +11,6 @@
     padding: clamp(16px, 2vw, 26px);
     border: 1px solid var(--line);
     border-radius: 26px;
-    background:
-        radial-gradient(ellipse at 78% 75%, color-mix(in srgb, var(--pencil-gold) 14%, transparent), transparent 56%),
-        repeating-linear-gradient(0deg, transparent 0 27px, var(--line-soft) 27px 28px),
-        color-mix(in srgb, var(--pencil-violet) 8%, var(--surface));
 }
 .shop-hero__copy { padding-inline: clamp(0px, 1.8vw, 25px); overflow-wrap: anywhere; }
 .shop-hero__copy h1 {
@@ -25,8 +21,7 @@
 }
 .shop-hero__copy h1 span {
     box-decoration-break: clone;
-    background: linear-gradient(176deg, var(--marker-gold), color-mix(in srgb, var(--marker-gold) 75%, transparent))
-        50% 93% / 100% .34em no-repeat;
+    box-shadow: inset 0 -.3em var(--marker-gold);
 }
 .shop-hero__copy p { margin: 0; color: var(--bone-dim); font-size: clamp(.93rem, 1.6vw, 1.12rem); }
 .shop-hero__copy p:first-child { font-size: .8rem; }
@@ -179,9 +174,7 @@
     min-width: 0;
     overflow: hidden;
     border-radius: 12px;
-    background:
-        radial-gradient(ellipse at 50% 80%, color-mix(in srgb, var(--pencil-accent) 13%, transparent), transparent 70%),
-        color-mix(in srgb, var(--pencil-accent) 11%, var(--surface));
+    background: var(--ink);
 }
 .shop-card__media img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .shop-card__media .notebook-cover { --cover-width: clamp(40px, 5.2vw, 74px); }
