@@ -3,6 +3,8 @@
     --pioneer-ink: #f0eee4;
     --pioneer-edge: rgb(255 255 255 / .15);
     --pioneer-hover: rgb(255 255 255 / .10);
+    --pioneer-corner-lightness: 73%;
+    --pioneer-corner-opacity: 76%;
     --pioneer-rim:
         0 0 8px rgb(0 0 0 / .03),
         0 2px 6px rgb(0 0 0 / .08),
@@ -19,6 +21,8 @@
     --pioneer-ink: #292929;
     --pioneer-edge: rgb(0 0 0 / .15);
     --pioneer-hover: rgb(0 0 0 / .055);
+    --pioneer-corner-lightness: 48%;
+    --pioneer-corner-opacity: 60%;
     --pioneer-rim:
         0 0 6px rgb(0 0 0 / .03),
         0 2px 6px rgb(0 0 0 / .08),
@@ -33,16 +37,60 @@
 @supports (backdrop-filter: url("#milo-pioneer-glass")) {
     :root { --pioneer-optics: url("#milo-pioneer-glass"); }
 }
+@supports (mask-composite: exclude) {
+    :root { --pioneer-corner-content: ""; }
+}
 .pioneer-glass-filter { position: absolute; pointer-events: none; }
 
 .pioneer-glass,
 .commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause) {
+    position: relative;
+    --pioneer-glow-strength: 0;
     background-color: var(--pioneer-tint, transparent);
     border: 1px solid var(--pioneer-edge);
     box-shadow: var(--pioneer-rim);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: var(--pioneer-optics);
     color: var(--pioneer-ink);
+}
+/* The GlowCard spotlight is painted into the two-pixel glass rim. */
+.pioneer-glass::after,
+.commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause)::after {
+    --corner-ink: color-mix(in srgb, var(--pioneer-corner-ink, var(--pencil-blue)) var(--pioneer-corner-opacity), transparent);
+    --corner-width: clamp(22px, 25%, 48px);
+    --corner-height: min(50%, 44px);
+    --corner-hue: calc(var(--pioneer-hue-base, 220) + var(--pioneer-glow-phase, 0) * var(--pioneer-hue-spread, 200));
+    content: var(--pioneer-corner-content, none);
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 52px at var(--pioneer-glow-x, 0px) var(--pioneer-glow-y, 0px),
+            hsl(0 0% 100% / var(--pioneer-glow-strength)),
+            hsl(var(--corner-hue) 95% var(--pioneer-corner-lightness) / var(--pioneer-glow-strength)) 38%,
+            transparent) border-box,
+        radial-gradient(ellipse at left top, var(--corner-ink), transparent 85%) left top / var(--corner-width) var(--corner-height),
+        radial-gradient(ellipse at right top, var(--corner-ink), transparent 85%) right top / var(--corner-width) var(--corner-height),
+        radial-gradient(ellipse at left bottom, var(--corner-ink), transparent 85%) left bottom / var(--corner-width) var(--corner-height),
+        radial-gradient(ellipse at right bottom, var(--corner-ink), transparent 85%) right bottom / var(--corner-width) var(--corner-height);
+    background-repeat: no-repeat;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+.feature-cell {
+    --pioneer-corner-ink: var(--pencil-accent);
+    --pioneer-hue-base: 280;
+    --pioneer-hue-spread: 300;
+}
+.feature-cell[data-cover="pen"] { --pioneer-hue-base: 120; --pioneer-hue-spread: 200; }
+.feature-cell[data-cover="gift"] { --pioneer-hue-base: 0; --pioneer-hue-spread: 200; }
+.feature-cell:is([data-cover="art"], [data-cover="desk"]) { --pioneer-hue-base: 30; --pioneer-hue-spread: 200; }
+.feature-cell[data-cover="planner"] { --pioneer-hue-base: 220; --pioneer-hue-spread: 200; }
+
+@media (forced-colors: active) {
+    :root { --pioneer-corner-content: none; }
 }
 /* Refraction is applied once to a glass container and its backdrop. */
 .pioneer-glass :is(.button, .btn, .milo-button) {
