@@ -16,6 +16,33 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
             r.Product.Title, r.Product.Slug, r.Product.ImageUrl, r.Product.Category!.Name, r.Product.Category.Icon))
         .ToListAsync();
 
+    private IQueryable<Product> PhotographedProducts => db.Products.AsNoTracking()
+        .Where(p => p.IsActive && p.StockQuantity > 0 && p.HomepagePlacement != HomepagePlacement.Hidden
+            && p.ImageUrl.Trim() != "");
+
+    private static IQueryable<GalleryPhoto> SelectPhotos(IQueryable<Product> products) =>
+        products.Select(p => new GalleryPhoto(p.Id, p.Slug, p.Title, p.ShortDescription, p.ImageUrl));
+
+    public Task<List<GalleryPhoto>> GetGalleryOptionsAsync() =>
+        SelectPhotos(PhotographedProducts.OrderBy(p => p.Title).ThenBy(p => p.Id)).ToListAsync();
+
+    public async Task<List<GalleryPhoto>> GetGalleryPhotosAsync(ProductGallery gallery)
+    {
+        if (gallery.Mode == GalleryMode.Hidden) return [];
+        if (gallery.Mode == GalleryMode.Curated)
+        {
+            var ids = gallery.ProductIds;
+            if (ids.Length == 0) return [];
+            var photos = await SelectPhotos(PhotographedProducts.Where(p => ids.Contains(p.Id))).ToDictionaryAsync(p => p.Id);
+            return ids.Where(photos.ContainsKey).Select(id => photos[id]).ToList();
+        }
+
+        return await SelectPhotos(PhotographedProducts
+            .OrderByDescending(p => p.HomepagePlacement == HomepagePlacement.Featured)
+            .ThenByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id)
+            .Take(ProductGallery.Capacity)).ToListAsync();
+    }
+
     public async Task<HomePage> GetHomeAsync()
     {
         var products = await db.Products.AsNoTracking()

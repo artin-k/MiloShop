@@ -95,3 +95,14 @@
     .dash-stats--account .dash-stat:last-child { grid-column: 1/-1; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; }
     .dash-stats--account .dash-stat:last-child .dash-stat-icon { margin: 0; }
 }
+
+.gallery-editor { display: grid; gap: .85rem; max-width: 57rem; }
+.gallery-editor fieldset { min-width: 0; margin: .5rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: .7rem; }
+.gallery-editor legend { padding-inline: .4rem; }
+.gallery-editor p { color: var(--bone-dim); }
+.gallery-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .8rem 1rem; margin-block-start: 1rem; }
+.gallery-slot { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem; align-items: center; gap: .25rem .6rem; }
+.gallery-slot label { grid-column: 1 / -1; }
+.gallery-slot select { width: 100%; }
+.gallery-slot img { border-radius: .25rem; object-fit: cover; }
+.gallery-editor .button { justify-self: start; }

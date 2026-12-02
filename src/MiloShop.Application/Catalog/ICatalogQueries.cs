@@ -31,6 +31,8 @@ public interface ICatalogQueries
 {
     Task<List<ProductTestimonial>> GetTestimonialsAsync();
     Task<HomePage> GetHomeAsync();
+    Task<List<GalleryPhoto>> GetGalleryPhotosAsync(ProductGallery gallery);
+    Task<List<GalleryPhoto>> GetGalleryOptionsAsync();
     Task<CatalogPage> GetCatalogAsync(CatalogFilter filter);
     Task<Product?> GetProductAsync(int id);
     Task<List<Product>> SearchAsync(string term);

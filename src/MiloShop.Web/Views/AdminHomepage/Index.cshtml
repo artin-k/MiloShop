@@ -2,6 +2,7 @@
 @model Dictionary<string, string>
 @{ ViewData["Title"] = "ویرایش صفحه اصلی"; }
 <h1>ویرایش صفحه اصلی</h1>
+<p><a class="text-link" asp-route="AdminGalleryIndex">مدیریت عکس‌های گالری محصولات ←</a></p>
 <div asp-validation-summary="All" class="text-danger"></div>
 @if (TempData["Saved"] is string saved) { <p role="status">تغییرات «@saved» ذخیره شد.</p> }
 @foreach (var group in HomepageContent.Fields.GroupBy(f => f.Group))

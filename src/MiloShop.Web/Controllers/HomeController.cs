@@ -22,6 +22,7 @@ namespace MiloShop.Web.Controllers
         public async Task<IActionResult> Index()
         {
             var model = await BuildPageAsync();
+            model.Gallery = await _catalog.GetGalleryPhotosAsync(await ProductGallery.LoadAsync(_settings));
             model.Content = await HomepageContent.LoadAsync(_settings);
             if (model.Content["ReviewsVisibility"] == "visible")
                 model.Testimonials = await _catalog.GetTestimonialsAsync();
