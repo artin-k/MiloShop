@@ -26,7 +26,7 @@
     padding-block: .5rem;
 }
 
-#main :is(.desk-card, .feature-cell, .purchase-step__copy) h3,
+#main :is(.benefit, .feature-cell, .purchase-step__copy) h3,
 .commerce-page .doodle-footer__links h2 {
     font-family: var(--paper-handwriting);
     color: var(--paper-note-ink);
@@ -39,4 +39,8 @@
     inline-size: 0;
     block-size: 0;
     vertical-align: baseline;
+}
+
+@media (max-width: 650px) {
+    #main .paper-title { font-size: clamp(23px, 6vw, 30px); line-height: var(--paper-line-step); padding-block: .4rem; }
 }

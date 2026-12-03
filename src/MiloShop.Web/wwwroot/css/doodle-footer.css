@@ -166,11 +166,11 @@
 
 @media (max-width: 760px) {
   .doodle-footer__inner { width: calc(100% - 32px); }
-  .doodle-footer__top { grid-template-columns: 1fr; }
+  .doodle-footer__top { grid-template-columns: 1fr; gap: 14px; }
   .doodle-footer__brand p { max-width: none; }
 }
 @media (max-width: 390px) {
-  .doodle-footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doodle-footer__links { gap: 10px; }
   .doodle-footer__actions .button { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {

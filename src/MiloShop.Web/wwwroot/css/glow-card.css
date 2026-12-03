@@ -37,6 +37,18 @@
     box-shadow: var(--glow-card-shadow);
     color: var(--glow-card-ink);
 }
+/* Keep a visible response for keyboard and touch, including reduced-motion use. */
+.glow-card:focus-visible,
+.commerce-page :is(.button, .btn, .milo-button, .nav-link):focus-visible {
+    outline: 2px solid var(--pencil-blue);
+    outline-offset: -2px;
+}
+@media (hover: none) {
+    .commerce-page :is(.glow-card, .button, .nav-link, .category-card, .shop-category):active {
+        border-color: var(--pencil-blue);
+        box-shadow: inset 0 0 0 1px var(--pencil-blue);
+    }
+}
 /* A separate rim keeps the edge light sharper than the soft surface glow. */
 .glow-card::after,
 .commerce-page :is(.button, .btn, .milo-button, :where(.admin-nav) a, :where(.bookshelf-volumes) button, .orb-pause)::after {
@@ -239,7 +251,7 @@ body.commerce-page { --nav-h: 70px; }
         padding: 0;
         border-bottom: 0;
     }
-    .tubelight-nav .nav-link .milo-icon { display: block; --icon-stroke: 2; }
+    .tubelight-nav .nav-link .milo-icon { display: block; --icon-size: 20px; }
     .tubelight-nav .nav-label {
         position: absolute;
         width: 1px;

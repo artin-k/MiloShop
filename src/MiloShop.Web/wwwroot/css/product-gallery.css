@@ -64,3 +64,8 @@
 @media (prefers-reduced-motion: no-preference) {
     .photo-print { transition: transform .45s ease, filter .45s ease; }
 }
+
+@media (max-width: 650px) {
+    .photo-wall { --print-width: clamp(8rem, 39vw, 11rem); }
+    .photo-wall.is-ready .photo-line { height: calc(var(--print-width) + 6.75rem); }
+}

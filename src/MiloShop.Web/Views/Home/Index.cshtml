@@ -39,10 +39,6 @@
     }
     <!script type="importmap">@Json.Serialize(new { imports = new Dictionary<string, string> { ["milo-imagination-shapes"] = shapeModule } })</!script>
     <script type="module" src="~/js/imagination-orb.js" asp-append-version="true"></script>
-    @if (Model.Content["DeskVisibility"] == "visible")
-    {
-        <script type="module" src="~/js/desk-guide.js" asp-append-version="true"></script>
-    }
     @if (Model.Content["ReviewsVisibility"] == "visible" && Model.Testimonials.Count > 1)
     {
         <script type="module" src="~/js/testimonials.js" asp-append-version="true"></script>
@@ -99,7 +95,7 @@
 }
 @if (Model.Content["DeskVisibility"] == "visible")
 {
-    <partial name="_DeskGuide" model="Model" />
+    <partial name="_StoreBenefits" model="Model" />
 }
 @if (Model.Content["ClosingVisibility"] == "visible")
 {

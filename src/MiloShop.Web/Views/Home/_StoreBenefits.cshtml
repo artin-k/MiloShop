@@ -1,0 +1,22 @@
+@model MiloShop.Web.ViewModels.Home.HomePageViewModel
+<section class="studio-section store-benefits" id="gate" aria-labelledby="benefits-title">
+    <div class="studio-shell">
+        <h2 class="paper-title paper-title--compact" id="benefits-title">@Model.Content["BenefitsTitle"]</h2>
+        <ul class="benefit-list">
+            @foreach (var (key, icon) in new[] { ("Delivery", "truck"), ("Price", "tag"), ("Quality", "quality") })
+            {
+                <li class="benefit">
+                    <partial name="_Icon" model="icon" />
+                    <div>
+                        <h3>@Model.Content[key + "Title"]</h3>
+                        <p>@Model.Content[key + "Text"]</p>
+                        @if (key == "Price")
+                        {
+                            <a class="text-link" asp-route="ShopIndex" asp-route-sort="cheap" asp-fragment="catalog-results">دیدن ارزان‌ترین‌ها</a>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</section>

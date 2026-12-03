@@ -38,7 +38,8 @@ function mountTestimonials(root) {
 
     function syncPlayback() {
         clearInterval(timer);
-        play.textContent = playing ? 'Ⅱ' : '▷';
+        play.querySelector('[data-pause-icon]').hidden = !playing;
+        play.querySelector('[data-play-icon]').hidden = playing;
         play.setAttribute('aria-label', playing ? 'توقف نمایش خودکار' : 'شروع نمایش خودکار');
         if (playing && visible && !document.hidden) {
             timer = setInterval(() => show(current + 1), 5000);
