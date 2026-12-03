@@ -125,9 +125,16 @@ th { color:var(--muted); font-weight:400; white-space:nowrap; }
     .nav-links .nav-link { font-size:18px; height:auto; }
     .hero .hero-top { max-width:none; }
     .hero .hero-top,.hero .hero-foot { margin-inline:0; }
-    .shop-shell { width:calc(100% - 32px); padding-top:112px; }
+    .shop-shell { width:calc(100% - 32px); padding-block:calc(var(--nav-h) + 12px) 28px; }
     .product-detail,.two-columns,.form-grid { grid-template-columns:1fr; gap:24px; }
-    .form-panel { padding:24px; }
+    .form-panel { padding:16px; }
+    .form-panel h1 { font-size:clamp(25px,6vw,32px); margin-bottom:12px; }
+    .form-panel :is(.button,.form-hint) { margin-top:14px; }
+    input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea { font-size:16px; }
+
+    .storefront-heading { margin-bottom:18px; }
+    .catalog-empty,.empty { padding:22px 14px; }
+    .product-detail__image img { max-height: min(54vw, 250px); }
     .catalog-filters { padding:16px; }
     .product-tile__info { padding:16px; }
 }

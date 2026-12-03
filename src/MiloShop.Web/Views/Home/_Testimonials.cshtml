@@ -42,9 +42,9 @@
                     @if (items.Count > 1)
                     {
                         <div class="review-controls" hidden>
-                            <button type="button" data-step="-1" aria-label="دیدگاه قبلی">→</button>
-                            <button type="button" data-step="1" aria-label="دیدگاه بعدی">←</button>
-                            <button type="button" data-play></button>
+                            <button type="button" data-step="-1" aria-label="دیدگاه قبلی"><partial name="_Icon" model='@("prev")' /></button>
+                            <button type="button" data-step="1" aria-label="دیدگاه بعدی"><partial name="_Icon" model='@("next")' /></button>
+                            <button type="button" data-play><span data-pause-icon><partial name="_Icon" model='@("pause")' /></span><span data-play-icon hidden><partial name="_Icon" model='@("play")' /></span></button>
                         </div>
                     }
                 </div>

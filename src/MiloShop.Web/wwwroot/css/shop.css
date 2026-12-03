@@ -210,12 +210,12 @@
     padding: 6px 8px;
     border-radius: 11px;
     border-color: color-mix(in srgb, var(--pencil-accent) 33%, var(--line));
-    background: color-mix(in srgb, var(--pencil-accent) 12%, var(--surface));
+    background-color: color-mix(in srgb, var(--pencil-accent) 12%, var(--surface));
     color: var(--bone);
     font-size: .83rem;
     white-space: nowrap;
 }
-.commerce-page .shop-card .shop-card__buy:hover { background: color-mix(in srgb, var(--pencil-accent) 22%, var(--surface)); }
+.commerce-page .shop-card .shop-card__buy:hover { background-color: color-mix(in srgb, var(--pencil-accent) 22%, var(--surface)); }
 .shop-card__buy .milo-icon { color: var(--pencil-accent); --icon-size: 16px; }
 .shop-card .compare-choice { min-height: 36px; width: max-content; max-width: 100%; margin: 0; cursor: pointer; }
 .shop-empty { border-radius: var(--shop-rim); background: color-mix(in srgb, var(--pencil-violet) 5%, var(--surface)); }
@@ -238,9 +238,10 @@
     .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
-    .shop-hero { grid-template-columns: 1fr; }
+    .shop-hero { grid-template-columns: minmax(0, 1fr) clamp(70px, 21vw, 115px); gap: 12px; padding: 8px 0; }
     .shop-hero__copy h1 br { display: none; }
-    .shop-hero__art > img { height: clamp(115px, 32vw, 190px); }
+    .shop-hero__art > img { height: auto; aspect-ratio: 4 / 5; }
+    .shop-hero__sticker { width: 34px; inset: auto -4px -4px auto; }
     .shop-search__bar { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
     .shop-search__query { grid-column: 1 / -1; }
     .shop-search__bar > .button { padding-inline: 13px; }

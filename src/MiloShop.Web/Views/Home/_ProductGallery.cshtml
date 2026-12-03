@@ -21,13 +21,11 @@
             @if (Model.Count > 1)
             {
                 <div class="photo-controls glow-card" role="group" aria-label="پیمایش عکس‌ها" hidden>
-                    <button type="button" data-prev aria-label="عکس قبلی">→</button>
-                    <button type="button" data-next aria-label="عکس بعدی">←</button>
+                    <button type="button" data-prev aria-label="عکس قبلی"><partial name="_Icon" model='@("prev")' /></button>
+                    <button type="button" data-next aria-label="عکس بعدی"><partial name="_Icon" model='@("next")' /></button>
                     <button type="button" data-play aria-label="توقف پخش خودکار">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <path class="photo-pause-icon" d="M7 5v10M13 5v10" />
-                            <path class="photo-play-icon" d="m7 4 9 6-9 6Z" />
-                        </svg>
+                        <span class="photo-pause-icon"><partial name="_Icon" model='@("pause")' /></span>
+                        <span class="photo-play-icon"><partial name="_Icon" model='@("play")' /></span>
                     </button>
                     <span class="photo-position" role="status" aria-live="off"></span>
                 </div>

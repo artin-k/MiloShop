@@ -8,11 +8,11 @@
         ("AdminProducts", "AdminProductsIndex", "shop", "محصولات"),
         ("AdminCategories", "AdminCategoriesIndex", "collections", "دسته‌بندی‌ها"),
         ("AdminOffers", "AdminOffersIndex", "gift", "پیشنهاد تخفیف"),
-        ("AdminCoupons", "AdminCouponsIndex", "star", "کدهای تخفیف"),
+        ("AdminCoupons", "AdminCouponsIndex", "tag", "کدهای تخفیف"),
         ("AdminHomepage", "AdminHomepageIndex", "home", "صفحه اصلی"),
-        ("AdminGallery", "AdminGalleryIndex", "art", "گالری محصولات"),
-        ("AdminTestimonials", "AdminTestimonialsIndex", "pen", "دیدگاه‌ها"),
-        ("AdminSettings", "AdminSettingsIndex", "desk", "تنظیمات")
+        ("AdminGallery", "AdminGalleryIndex", "photo", "گالری محصولات"),
+        ("AdminTestimonials", "AdminTestimonialsIndex", "comment", "دیدگاه‌ها"),
+        ("AdminSettings", "AdminSettingsIndex", "settings", "تنظیمات")
     };
 }
 <nav id="dash-links" class="dash-links" aria-label="@(Model ? "مدیریت فروشگاه" : "حساب کاربری")">
@@ -28,7 +28,7 @@
     }
     else
     {
-        @foreach (var (target, icon, label) in new[] { ("Index", "admin", "نمای کلی"), ("Edit", "account", "اطلاعات حساب"), ("Orders", "planner", "سفارش‌های من"), ("Security", "key", "امنیت حساب") })
+        @foreach (var (target, icon, label) in new[] { ("Index", "admin", "نمای کلی"), ("Edit", "account", "اطلاعات حساب"), ("Orders", "truck", "سفارش‌های من"), ("Security", "key", "امنیت حساب") })
         {
             var current = action == target || (target == "Orders" && action == "OrderDetails");
             <a asp-controller="Profile" asp-action="@target" aria-current="@(current ? "page" : null)" title="@label" aria-label="@label"><partial name="_Icon" model="icon" /><span class="dash-label">@label</span></a>
@@ -36,7 +36,7 @@
         <a asp-controller="Cart" asp-action="Index" title="سبد خرید" aria-label="سبد خرید"><partial name="_Icon" model="@("cart")" /><span class="dash-label">سبد خرید</span></a>
         @if (User.IsInRole("Admin"))
         {
-            <a class="dash-secondary" asp-route="AdminDashboard" title="مدیریت فروشگاه" aria-label="مدیریت فروشگاه"><partial name="_Icon" model="@("desk")" /><span class="dash-label">مدیریت فروشگاه</span></a>
+            <a class="dash-secondary" asp-route="AdminDashboard" title="مدیریت فروشگاه" aria-label="مدیریت فروشگاه"><partial name="_Icon" model="@("admin")" /><span class="dash-label">مدیریت فروشگاه</span></a>
         }
     }
     <form asp-controller="Auth" asp-action="Logout" method="post">
