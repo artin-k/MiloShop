@@ -13,6 +13,7 @@
   min-block-size: clamp(390px, calc(90svh - var(--nav-h)), 180px);
   padding-block: clamp(10px, 4svh, 10px);
 }
+
 .paper-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
