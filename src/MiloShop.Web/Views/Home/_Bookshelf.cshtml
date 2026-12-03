@@ -3,7 +3,10 @@
 <section class="studio-section bookshelf-section" id="bookshelf" data-bookshelf-section="@(items.Count > 0 ? "categories" : "empty")" data-bookshelf-state="idle" aria-labelledby="bookshelf-title">
     <div class="studio-shell">
         <header class="studio-heading">
-            <h2 class="paper-title paper-title--compact" id="bookshelf-title">@Model.Content["CollectionsTitle"]</h2>
+            <div class="doodle-heading">
+                <h2 class="paper-title paper-title--compact" id="bookshelf-title">@Model.Content["CollectionsTitle"]</h2>
+                <partial name="_DoodleSketch" model='@("reading")' />
+            </div>
             <a class="text-link" asp-route="ShopIndex">همه محصولات ←</a>
         </header>
         @if (items.Count > 0)
