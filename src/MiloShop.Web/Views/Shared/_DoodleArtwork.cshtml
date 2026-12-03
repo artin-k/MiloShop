@@ -11,33 +11,96 @@
             <feColorMatrix in="streaks" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 2.1" result="dry-brush" />
             <feComposite in="rough" in2="dry-brush" operator="out" />
         </filter>
+        <g id="milo-yeti-body">
+            <ellipse class="crew-shadow" cx="0" cy="2" rx="54" ry="5" />
+            <path d="M-40 -92 C-62 -92 -70 -76 -68 -56 L-66 -30 C-64 -18 -54 -16 -44 -20 Z" />
+            <path d="M-40 -92 C-62 -92 -70 -76 -68 -56 L-66 -30 C-64 -18 -54 -16 -44 -20 Z" fill="url(#milo-crew-hatch)" stroke="none" />
+            <path class="crew-line" d="M-67 -64 C-58 -59 -50 -59 -43 -64" />
+            <path d="M-30 -104 C-40 -112 -44 -124 -40 -138 C-32 -129 -22 -122 -13 -114 Z" />
+            <path d="M18 -114 C26 -124 36 -130 47 -133 C45 -120 41 -110 32 -101 Z" />
+            <path class="crew-line" d="M-38 -124 L-28 -119 M39 -125 L33 -116" />
+            <path d="M-44 -2 C-54 -28 -54 -66 -42 -90 C-32 -110 -14 -118 2 -118 C22 -118 40 -108 48 -88 C58 -64 58 -28 48 -2 C30 4 -26 4 -44 -2 Z" />
+            <path d="M40 -96 C54 -66 54 -30 46 -4 C40 -2 34 -1 30 0 C40 -30 42 -64 33 -101 Z" fill="url(#milo-crew-hatch)" stroke="none" />
+            <path class="crew-line" d="M-7 -117 C-5 -126 1 -128 3 -120 C5 -127 11 -126 11 -116" />
+            <path class="crew-line crew-thin" d="M-14 -24 l-3 4 M8 -40 l3 4 M14 -46 l3 3 M20 -30 l3 3" />
+            <path class="crew-line" d="M-48 -62 C-22 -50 10 -32 49 -26 M-50 -52 C-24 -40 8 -22 49 -16" />
+            <rect x="-12" y="-46" width="15" height="13" rx="2.5" transform="rotate(26 -4.5 -39.5)" />
+        </g>
+        <g id="milo-yeti-feet">
+            <path d="M-37 -2 C-41 -14 -23 -19 -16 -7 C-14 0 -26 4 -37 -2 Z" />
+            <path d="M37 -2 C41 -14 23 -19 16 -7 C14 0 26 4 37 -2 Z" />
+            <path class="crew-line crew-thin" d="M-30 -4 l1 -4 M-24 -3 l1 -4 M30 -4 l-1 -4 M24 -3 l-1 -4" />
+        </g>
+        <g id="milo-yeti-eyes">
+            <g class="crew-eye"><circle cx="-15" cy="-86" r="8" fill="var(--crew-paper)" /><circle class="crew-ink crew-pupil" cx="-15" cy="-86" r="3.6" /></g>
+            <g class="crew-eye"><circle cx="13" cy="-88" r="8" fill="var(--crew-paper)" /><circle class="crew-ink crew-pupil" cx="13" cy="-88" r="3.6" /></g>
+        </g>
     </defs>
     <symbol id="milo-crew-yeti" viewBox="-75 -143 138 152">
       <g class="crew-inkwork">
-        <ellipse class="crew-shadow" cx="0" cy="2" rx="54" ry="5" />
-        <path d="M-40 -92 C-62 -92 -70 -76 -68 -56 L-66 -30 C-64 -18 -54 -16 -44 -20 Z" />
-        <path d="M-40 -92 C-62 -92 -70 -76 -68 -56 L-66 -30 C-64 -18 -54 -16 -44 -20 Z" fill="url(#milo-crew-hatch)" stroke="none" />
-        <path class="crew-line" d="M-67 -64 C-58 -59 -50 -59 -43 -64" />
-        <path d="M-30 -104 C-40 -112 -44 -124 -40 -138 C-32 -129 -22 -122 -13 -114 Z" />
-        <path d="M18 -114 C26 -124 36 -130 47 -133 C45 -120 41 -110 32 -101 Z" />
-        <path class="crew-line" d="M-38 -124 L-28 -119 M39 -125 L33 -116" />
-        <path d="M-44 -2 C-54 -28 -54 -66 -42 -90 C-32 -110 -14 -118 2 -118 C22 -118 40 -108 48 -88 C58 -64 58 -28 48 -2 C30 4 -26 4 -44 -2 Z" />
-        <path d="M40 -96 C54 -66 54 -30 46 -4 C40 -2 34 -1 30 0 C40 -30 42 -64 33 -101 Z" fill="url(#milo-crew-hatch)" stroke="none" />
-        <path class="crew-line" d="M-7 -117 C-5 -126 1 -128 3 -120 C5 -127 11 -126 11 -116" />
-        <path class="crew-line crew-thin" d="M-14 -24 l-3 4 M8 -40 l3 4 M14 -46 l3 3 M20 -30 l3 3" />
-        <path class="crew-line" d="M-48 -62 C-22 -50 10 -32 49 -26 M-50 -52 C-24 -40 8 -22 49 -16" />
-        <rect x="-12" y="-46" width="15" height="13" rx="2.5" transform="rotate(26 -4.5 -39.5)" />
+        <use href="#milo-yeti-body" />
         <path d="M-46 -60 C-62 -50 -63 -29 -51 -19 C-45 -15 -38 -19 -40 -28 C-43 -36 -40 -46 -36 -52" />
         <path d="M46 -58 C61 -46 61 -26 51 -18 C45 -14 38 -18 40 -26 C43 -34 41 -44 37 -50" />
-        <path d="M-37 -2 C-41 -14 -23 -19 -16 -7 C-14 0 -26 4 -37 -2 Z" />
-        <path d="M37 -2 C41 -14 23 -19 16 -7 C14 0 26 4 37 -2 Z" />
-        <path class="crew-line crew-thin" d="M-30 -4 l1 -4 M-24 -3 l1 -4 M30 -4 l-1 -4 M24 -3 l-1 -4" />
+        <use href="#milo-yeti-feet" />
         <path class="crew-line" d="M-23 -98 L-9 -96 M6 -98 L20 -100" />
         <path class="crew-line" d="M-12 -70 C-6 -64 6 -64 12 -71" />
         <path d="M3 -66.5 L5.5 -60 L8 -67.5 Z" />
-        <g class="crew-eye"><circle cx="-15" cy="-86" r="8" fill="var(--crew-paper)" /><circle class="crew-ink crew-pupil" cx="-15" cy="-86" r="3.6" /></g>
-        <g class="crew-eye"><circle cx="13" cy="-88" r="8" fill="var(--crew-paper)" /><circle class="crew-ink crew-pupil" cx="13" cy="-88" r="3.6" /></g>
+        <use href="#milo-yeti-eyes" />
       </g>
+    </symbol>
+    <symbol id="milo-sketch-drawing" viewBox="-76 -146 169 157">
+        <g class="crew-inkwork">
+            <use href="#milo-yeti-body" />
+            <use href="#milo-yeti-feet" />
+            <use href="#milo-yeti-eyes" />
+            <path class="crew-line" d="m-23-98 13 3m17-1 13-4M-11-71q12 11 23-2" />
+            <path d="M-46-60C-57-53-57-32-51-24q5 6 11 1c5-5-3-14 3-27" />
+            <path class="crew-line crew-thin" d="M58-9q9 13 19 9 6-3 11 1" />
+            <g transform="rotate(-24 50 -30)">
+                <path class="crew-accent" d="M44-82q6-3 12 0l-1 62-5 12-6-12Z" />
+                <path d="M44-20q6 2 11 0l-5 12Z" />
+                <path class="crew-line" d="m48-12 4 0M44-72q7-2 12 0" />
+                <path class="crew-line crew-thin" d="M51-67v43" />
+            </g>
+            <path d="M45-59c10 2 14 9 13 17-1 6-7 7-11 3l-9-10" />
+        </g>
+    </symbol>
+    <symbol id="milo-sketch-reading" viewBox="-76 -146 145 157">
+        <g class="crew-inkwork">
+            <use href="#milo-yeti-body" />
+            <use href="#milo-yeti-feet" />
+            <g style="--gaze-y: 1.8px">
+                <use href="#milo-yeti-eyes" />
+            </g>
+            <path class="crew-line" d="M-24-98q7-5 14-1m16 0q7-5 14-1M-7-68q7 5 13-1" />
+            <path class="crew-accent" d="M-2-42q-15-13-38-10l4 38q21-1 35 9 14-11 37-11l4-36q-24-3-42 10Z" />
+            <path d="M-3-45q-15-12-34-10l3 34q19-1 33 10 14-12 34-12l3-32Q15-57-3-45Z" />
+            <path class="crew-line crew-thin" d="m-3-45 2 34m-29-35q9-1 21 5m-20 1q8-1 19 5m15-7q13-7 24-6M6-35q13-7 23-6" />
+            <path d="M-42-40q11-5 12 6 1 11-8 9-9-2-4-15Zm84 0q-10-5-12 6-1 11 8 9 9-2 4-15Z" />
+        </g>
+    </symbol>
+    <symbol id="milo-sketch-packing" viewBox="-76 -146 145 157">
+        <g class="crew-inkwork">
+            <use href="#milo-yeti-body" />
+            <use href="#milo-yeti-feet" />
+            <g class="crew-eye">
+                <circle cx="-15" cy="-86" r="8" />
+                <circle class="crew-ink crew-pupil" cx="-15" cy="-86" r="3.6" />
+            </g>
+            <path class="crew-line" d="m-23-98 14 1m16-2q8-4 14 0m-16 13q8-8 16-2M-11-72q11 15 23-1Z" />
+            <path class="crew-beak" d="m-33-52 57-1 13 10-1 34-68 1-3-33Z" />
+            <path class="crew-line" d="m-35-41 72-2m-42 1 1 11 10-1 1-10" />
+            <path class="crew-line crew-thin" d="M13-17h11m-10-5 5-4 5 4m-5-4v8" />
+            <path d="M-35-34q11-4 12 5 1 10-7 10-11-2-5-15Zm71-1q-10-4-12 5-1 10 7 11 10-2 5-16Z" />
+        </g>
+    </symbol>
+    <symbol id="milo-sketch-rays" viewBox="0 0 32 32">
+        <g class="crew-inkwork crew-line">
+            <path d="M8 21Q7 17 3 14m13 4q2-6 2-12m4 16q5-4 8-5" />
+        </g>
+    </symbol>
+    <symbol id="milo-sketch-underline" viewBox="0 0 120 12" preserveAspectRatio="none">
+        <path class="crew-inkwork crew-line" d="M3 7Q56 0 117 5M24 10q30-3 58-2" />
     </symbol>
     <symbol id="milo-crew-kid" viewBox="-33 -91 66 136">
       <g class="crew-inkwork">
