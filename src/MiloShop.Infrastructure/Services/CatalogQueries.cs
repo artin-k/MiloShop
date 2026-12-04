@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using MiloShop.Application.Catalog;
 using MiloShop.Domain.Entities;
@@ -16,41 +17,108 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
             r.Product.Title, r.Product.Slug, r.Product.ImageUrl, r.Product.Category!.Name, r.Product.Category.Icon))
         .ToListAsync();
 
-    private IQueryable<Product> PhotographedProducts => db.Products.AsNoTracking()
-        .Where(p => p.IsActive && p.StockQuantity > 0 && p.HomepagePlacement != HomepagePlacement.Hidden
-            && p.ImageUrl.Trim() != "");
-
-    private static IQueryable<GalleryPhoto> SelectPhotos(IQueryable<Product> products) =>
-        products.Select(p => new GalleryPhoto(p.Id, p.Slug, p.Title, p.ImageUrl));
-
     public Task<List<GalleryPhoto>> GetGalleryOptionsAsync() =>
-        SelectPhotos(PhotographedProducts.OrderBy(p => p.Title).ThenBy(p => p.Id)).ToListAsync();
+        HomepageProducts.OrderBy(p => p.Title).ThenBy(p => p.Id)
+            .Select(p => new GalleryPhoto(p.Id, p.Slug, p.Title, p.ImageUrl)).ToListAsync();
 
-    public async Task<List<GalleryPhoto>> GetGalleryPhotosAsync(ProductGallery gallery)
+    private IQueryable<Product> AvailableProducts => db.Products.AsNoTracking()
+        .Where(p => p.IsActive && p.StockQuantity > 0);
+
+    private IQueryable<Product> HomepageProducts => AvailableProducts
+        .Where(p => p.HomepagePlacement != HomepagePlacement.Hidden);
+
+    private static IQueryable<Product> ApplyTheme(IQueryable<Product> products, ShoppingTheme theme)
     {
-        if (gallery.Mode == GalleryMode.Hidden) return [];
-        if (gallery.Mode == GalleryMode.Curated)
+        Expression<Func<Product, bool>> matches = p => false;
+        var product = matches.Parameters[0];
+        foreach (var term in theme.Terms)
         {
-            var ids = gallery.ProductIds;
-            if (ids.Length == 0) return [];
-            var photos = await SelectPhotos(PhotographedProducts.Where(p => ids.Contains(p.Id))).ToDictionaryAsync(p => p.Id);
-            return ids.Where(photos.ContainsKey).Select(id => photos[id]).ToList();
+            Expression<Func<Product, bool>> containsTerm = p => p.Title.Contains(term) ||
+                (p.Category != null && p.Category.Name.Contains(term));
+            matches = Expression.Lambda<Func<Product, bool>>(
+                Expression.OrElse(matches.Body, Expression.Invoke(containsTerm, product)), product);
         }
-
-        return await SelectPhotos(PhotographedProducts
-            .OrderByDescending(p => p.HomepagePlacement == HomepagePlacement.Featured)
-            .ThenByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id)
-            .Take(ProductGallery.Capacity)).ToListAsync();
+        return products.Where(matches);
     }
 
-    public async Task<HomePage> GetHomeAsync()
+    public async Task<List<ShoppingTheme>> GetShoppingThemesAsync(ProductGallery gallery)
     {
-        var products = await db.Products.AsNoTracking()
-            .Include(p => p.Category)
-            .Where(p => p.IsActive && p.StockQuantity > 0)
-            .Where(p => p.HomepagePlacement != HomepagePlacement.Hidden)
+        if (gallery.Mode == GalleryMode.Hidden) return [];
+
+        var themes = new List<(ShoppingTheme Theme, int FeaturedRank, string Preview)>();
+        foreach (var theme in ShoppingTheme.All)
+        {
+            var products = ApplyTheme(HomepageProducts, theme);
+            var rank = 0;
+            if (gallery.Mode == GalleryMode.Curated)
+            {
+                var picks = await products.Where(p => gallery.ProductIds.Contains(p.Id))
+                    .Select(p => p.Id).ToListAsync();
+                rank = Array.FindIndex(gallery.ProductIds, picks.Contains);
+                if (rank == -1) continue;
+            }
+
+            // Require enough stock to make a theme useful. Suppress themes
+            // that would send shoppers to the same set of products.
+            var ids = await products.OrderBy(p => p.Id).Select(p => p.Id).Take(25).ToListAsync();
+            if (ids.Count >= 2)
+                themes.Add((theme, rank, string.Join(",", ids)));
+        }
+        return themes.OrderBy(theme => theme.FeaturedRank).DistinctBy(theme => theme.Preview)
+            .Select(theme => theme.Theme).ToList();
+    }
+
+    private IQueryable<Product> SearchProducts(IQueryable<Product> products, string term) =>
+        products.Where(p => p.Sku == term || p.Title.Contains(term) || p.Description.Contains(term)
+            || (p.ShortDescription != null && p.ShortDescription.Contains(term))
+            || db.Categories.Any(category => category.Id == p.CategoryId && category.Name.Contains(term)));
+
+    private IQueryable<Product> RankBestsellers(IQueryable<Product> products)
+    {
+        var now = DateTime.UtcNow;
+        var since = now.AddDays(-90);
+        var sales = db.OrderItems
+            .Where(item => item.Quantity > 0 && item.Order!.Status == Order.DeliveredStatus
+                && item.Order.OrderedAt >= since && item.Order.OrderedAt <= now)
+            .GroupBy(item => item.ProductId)
+            .Select(group => new { Id = group.Key, Units = group.Sum(item => (long)item.Quantity) });
+        return from product in products
+               join sale in sales on product.Id equals sale.Id
+               orderby sale.Units descending, product.Id
+               select product;
+    }
+
+    public async Task<List<ShelfSection>> GetShelfSectionsAsync()
+    {
+        var products = HomepageProducts.Include(p => p.Category);
+        var arrivals = await products.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id).Take(4).ToListAsync();
+        if (arrivals.Count == 0) return [];
+
+        var sections = new List<ShelfSection> { new(ShelfSelection.New, arrivals) };
+        var picks = await products.Where(p => p.HomepagePlacement == HomepagePlacement.Featured)
+            .OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id).Take(4).ToListAsync();
+        AddSection(ShelfSelection.Picks, picks);
+
+        var budget = await products.OrderBy(p => p.SalePrice ?? p.Price).ThenBy(p => p.Id).Take(4).ToListAsync();
+        AddSection(ShelfSelection.Budget, budget);
+
+        var bestsellers = await RankBestsellers(products).Take(4).ToListAsync();
+        AddSection(ShelfSelection.Bestsellers, bestsellers);
+        return sections;
+
+        void AddSection(ShelfSelection selection, List<Product> candidates)
+        {
+            if (candidates.Count >= 2 && sections.All(section =>
+                !section.Products.Select(p => p.Id).ToHashSet().SetEquals(candidates.Select(p => p.Id))))
+                sections.Add(new ShelfSection(selection, candidates));
+        }
+    }
+
+    public async Task<HomePage> GetHomeAsync(bool includeStudioProducts = true)
+    {
+        var products = includeStudioProducts ? await HomepageProducts.Include(p => p.Category)
             .OrderByDescending(p => p.HomepagePlacement == HomepagePlacement.Featured)
-            .ThenByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id).Take(8).ToListAsync();
+            .ThenByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id).Take(8).ToListAsync() : [];
         var categoryRows = await db.Categories.AsNoTracking()
             .OrderBy(c => c.Name).ThenBy(c => c.Id)
             .Select(c => new
@@ -84,11 +152,16 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
 
     public async Task<CatalogPage> GetCatalogAsync(CatalogFilter filter)
     {
-        var query = db.Products.AsNoTracking().Include(p => p.Category)
-            .Where(p => p.IsActive && p.StockQuantity > 0);
+        var query = AvailableProducts.Include(p => p.Category).AsQueryable();
+        if (ShoppingTheme.Find(filter.Theme) is { } theme) query = ApplyTheme(query, theme);
+        query = filter.Selection switch
+        {
+            ShelfSelection.Picks => query.Where(p => p.HomepagePlacement == HomepagePlacement.Featured),
+            ShelfSelection.Bestsellers => RankBestsellers(query),
+            _ => query
+        };
         if (!string.IsNullOrWhiteSpace(filter.Query))
-            query = query.Where(p => p.Title.Contains(filter.Query) || p.Description.Contains(filter.Query)
-                || (p.ShortDescription != null && p.ShortDescription.Contains(filter.Query)));
+            query = SearchProducts(query, filter.Query);
         if (filter.CategoryId.HasValue) query = query.Where(p => p.CategoryId == filter.CategoryId);
         if (filter.MinPrice.HasValue) query = query.Where(p => (p.SalePrice ?? p.Price) >= filter.MinPrice);
         if (filter.MaxPrice.HasValue) query = query.Where(p => (p.SalePrice ?? p.Price) <= filter.MaxPrice);
@@ -101,9 +174,10 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
         {
             "cheap" => query.OrderBy(p => p.SalePrice ?? p.Price).ThenBy(p => p.Id),
             "expensive" => query.OrderByDescending(p => p.SalePrice ?? p.Price).ThenBy(p => p.Id),
+            _ when filter.Selection == ShelfSelection.Bestsellers && filter.Sort != "new" => query,
             _ => query.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id)
         };
-        var available = db.Products.AsNoTracking().Where(p => p.IsActive && p.StockQuantity > 0);
+        var available = AvailableProducts;
         return new CatalogPage(await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(),
             await db.Categories.AsNoTracking().OrderBy(c => c.Name).ToListAsync())
         {
@@ -116,8 +190,6 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
     public Task<Product?> GetProductAsync(int id) => db.Products.AsNoTracking()
         .Include(p => p.Category).Include(p => p.Reviews).FirstOrDefaultAsync(p => p.Id == id && p.IsActive);
 
-    public Task<List<Product>> SearchAsync(string term) => db.Products.AsNoTracking()
-        .Where(p => p.IsActive && p.StockQuantity > 0 && (p.Title.Contains(term)
-            || p.Description.Contains(term) || (p.ShortDescription != null && p.ShortDescription.Contains(term))))
-        .OrderBy(p => p.Title).Take(5).ToListAsync();
+    public Task<List<Product>> SearchAsync(string term) => SearchProducts(AvailableProducts, term)
+        .OrderBy(p => p.Title).ThenBy(p => p.Id).Take(5).ToListAsync();
 }

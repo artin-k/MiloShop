@@ -4,7 +4,8 @@ namespace MiloShop.Application.Catalog;
 
 public record CatalogFilter(string? Query = null, string? Sort = null,
     decimal? MinPrice = null, decimal? MaxPrice = null, int? CategoryId = null,
-    string? Brand = null, string? Material = null, int Page = 1);
+    string? Brand = null, string? Material = null, int Page = 1,
+    string? Theme = null, ShelfSelection? Selection = null);
 
 public record CatalogPage(List<Product> Products, List<Category> Categories)
 {
@@ -30,8 +31,9 @@ public record HomePage(List<Product> Products, List<Category> Categories, Offer?
 public interface ICatalogQueries
 {
     Task<List<ProductTestimonial>> GetTestimonialsAsync();
-    Task<HomePage> GetHomeAsync();
-    Task<List<GalleryPhoto>> GetGalleryPhotosAsync(ProductGallery gallery);
+    Task<HomePage> GetHomeAsync(bool includeStudioProducts = true);
+    Task<List<ShoppingTheme>> GetShoppingThemesAsync(ProductGallery gallery);
+    Task<List<ShelfSection>> GetShelfSectionsAsync();
     Task<List<GalleryPhoto>> GetGalleryOptionsAsync();
     Task<CatalogPage> GetCatalogAsync(CatalogFilter filter);
     Task<Product?> GetProductAsync(int id);

@@ -1,23 +1,26 @@
-@model IReadOnlyList<MiloShop.Application.Catalog.GalleryPhoto>
+@model IReadOnlyList<MiloShop.Application.Catalog.ShoppingTheme>
 <section id="product-gallery" class="studio-section photo-gallery" aria-labelledby="gallery-title">
     <div class="studio-shell">
         <header class="studio-heading">
             <div class="doodle-heading">
-                <h2 class="paper-title" id="gallery-title">گالری محصولات</h2>
-                <partial name="_DoodleSketch" model='@("crew-bird")' />
+                <h2 class="paper-title" id="gallery-title">دنیای کوچیک میلو رو کشف کن</h2>
+                <partial name="_DoodleSketch" model='@("crew-cat")' />
             </div>
         </header>
         <div class="photo-wall">
-            <div class="photo-line" aria-label="عکس‌های محصولات">
+            <div class="photo-line" aria-label="مجموعه‌های پیشنهادی میلو">
                 <svg class="photo-string" aria-hidden="true" viewBox="0 0 1000 64" preserveAspectRatio="none">
                     <path d="M0 10 Q500 88 1000 10" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
                 </svg>
-                @foreach (var photo in Model)
+                @foreach (var theme in Model)
                 {
-                    <a class="photo-card" asp-route="ProductDetails" asp-route-id="@photo.Id" asp-route-slug="@photo.Slug" draggable="false">
+                    <a class="photo-card" asp-route="ShopIndex" asp-route-theme="@theme.Key" draggable="false">
                         <span class="photo-print">
-                            <img src="@photo.ImageUrl" alt="" width="360" height="360" loading="lazy" decoding="async" draggable="false" />
-                            <span class="photo-note" dir="auto">@photo.Title</span>
+                            <img src="@theme.ImageUrl" alt="" width="360" height="360" loading="lazy" decoding="async" draggable="false" />
+                            <span class="photo-note">
+                                <strong>@theme.Title</strong>
+                                <small>@theme.Caption</small>
+                            </span>
                         </span>
                         <span class="photo-peg" aria-hidden="true"></span>
                     </a>
@@ -25,9 +28,9 @@
             </div>
             @if (Model.Count > 1)
             {
-                <div class="photo-controls glow-card" role="group" aria-label="پیمایش عکس‌ها" hidden>
-                    <button type="button" data-prev aria-label="عکس قبلی"><partial name="_Icon" model='@("prev")' /></button>
-                    <button type="button" data-next aria-label="عکس بعدی"><partial name="_Icon" model='@("next")' /></button>
+                <div class="photo-controls glow-card" role="group" aria-label="پیمایش مجموعه‌ها" hidden>
+                    <button type="button" data-prev aria-label="مجموعهٔ قبلی"><partial name="_Icon" model='@("prev")' /></button>
+                    <button type="button" data-next aria-label="مجموعهٔ بعدی"><partial name="_Icon" model='@("next")' /></button>
                     <button type="button" data-play aria-label="توقف پخش خودکار">
                         <span class="photo-pause-icon"><partial name="_Icon" model='@("pause")' /></span>
                         <span class="photo-play-icon"><partial name="_Icon" model='@("play")' /></span>

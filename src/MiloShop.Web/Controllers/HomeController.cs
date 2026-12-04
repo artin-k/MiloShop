@@ -21,9 +21,11 @@ namespace MiloShop.Web.Controllers
         [HttpGet("")]
         public async Task<IActionResult> Index()
         {
-            var model = await BuildPageAsync();
-            model.Gallery = await _catalog.GetGalleryPhotosAsync(await ProductGallery.LoadAsync(_settings));
+            var model = await BuildPageAsync(includeStudioProducts: false);
             model.Content = await HomepageContent.LoadAsync(_settings);
+            model.Gallery = await _catalog.GetShoppingThemesAsync(await ProductGallery.LoadAsync(_settings));
+            if (model.Content["ProductsVisibility"] == "visible")
+                model.Shelf = await _catalog.GetShelfSectionsAsync();
             if (model.Content["ReviewsVisibility"] == "visible")
                 model.Testimonials = await _catalog.GetTestimonialsAsync();
             return View(model);
@@ -34,9 +36,9 @@ namespace MiloShop.Web.Controllers
         public async Task<IActionResult> Studio()
             => View("~/Views/Studio/Index.cshtml", await BuildPageAsync());
 
-        private async Task<HomePageViewModel> BuildPageAsync()
+        private async Task<HomePageViewModel> BuildPageAsync(bool includeStudioProducts = true)
         {
-            var page = await _catalog.GetHomeAsync();
+            var page = await _catalog.GetHomeAsync(includeStudioProducts);
             return new HomePageViewModel
             {
                 Categories = page.Categories,

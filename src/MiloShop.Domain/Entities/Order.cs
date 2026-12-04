@@ -2,13 +2,14 @@
 {
     public class Order
     {
+        public const string DeliveredStatus = "تحویل داده شده";
         public const string PendingReviewStatus = "در انتظار بررسی";
 
         public static string? NextStatus(string current) => current switch
         {
             PendingReviewStatus => "در حال آماده‌سازی",
             "در حال آماده‌سازی" => "ارسال شده",
-            "ارسال شده" => "تحویل داده شده",
+            "ارسال شده" => DeliveredStatus,
             _ => null
         };
 

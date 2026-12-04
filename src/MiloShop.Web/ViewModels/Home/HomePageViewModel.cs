@@ -1,11 +1,13 @@
-﻿using MiloShop.Domain.Entities;
+using MiloShop.Domain.Entities;
+using MiloShop.Application.Catalog;
 
 namespace MiloShop.Web.ViewModels.Home
 {
     public class HomePageViewModel
     {
         public Dictionary<string, string> Content { get; set; } = [];
-        public List<MiloShop.Application.Catalog.GalleryPhoto> Gallery { get; set; } = [];
+        public List<ShoppingTheme> Gallery { get; set; } = [];
+        public List<ShelfSection> Shelf { get; set; } = [];
         public List<Product> NewProducts { get; set; } = [];
         public List<Category> Categories { get; set; } = [];
         public List<MiloShop.Application.Catalog.CategoryCollection> Collections { get; set; } = [];

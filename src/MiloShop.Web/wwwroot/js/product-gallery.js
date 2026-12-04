@@ -17,6 +17,7 @@ function mountPhotoLine(wall) {
     const swing = cards.map(() => ({ angle: 0, speed: 0 }));
     let active = -1, target = 0, offset = 0, velocity = 0;
     let width, cardWidth, spacing;
+    let allVisible = false;
     let visible = false, paused = reduce.matches, drag = null, suppressClick = false;
     let frame = 0, lastFrame = 0, timer = 0;
 
@@ -25,16 +26,17 @@ function mountPhotoLine(wall) {
         active = index;
         cards.forEach((card, i) => {
             card.classList.toggle("is-current", i === index);
-            card.tabIndex = i === index ? 0 : -1;
+            card.tabIndex = allVisible || i === index ? 0 : -1;
         });
-        position.textContent = "عکس " + numbers.format(index + 1) + " از " + numbers.format(cards.length);
+        position.textContent = "مجموعه " + numbers.format(index + 1) + " از " + numbers.format(cards.length);
     }
 
     function draw(now, dt) {
         const near = Math.max(0, Math.min(cards.length - 1, Math.round(offset / spacing)));
         select(near);
+        const anchor = allVisible ? (cards.length - 1) * spacing / 2 : offset;
         cards.forEach((card, i) => {
-            const x = width / 2 + offset - i * spacing;
+            const x = width / 2 + anchor - i * spacing;
             const t = Math.max(0, Math.min(1, x / width));
             const y = 10 + 156 * t * (1 - t) - 6;
             const s = swing[i];
@@ -78,6 +80,11 @@ function mountPhotoLine(wall) {
         if (!width) return;
         cardWidth = cards[0].offsetWidth;
         spacing = cardWidth * 1.08;
+        const showAll = (cards.length - 1) * spacing + cardWidth + 32 <= width;
+        if (allVisible !== showAll) {
+            allVisible = showAll;
+            active = -1;
+        }
         offset = target * spacing;
         velocity = 0;
         draw(0, 0);
@@ -161,7 +168,7 @@ function mountPhotoLine(wall) {
     line.addEventListener("click", event => {
         if (event.detail && suppressClick) { event.preventDefault(); suppressClick = false; return; }
         const index = cards.indexOf(event.target.closest(".photo-card"));
-        if (index >= 0 && index !== active && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        if (!allVisible && index >= 0 && index !== active && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
             event.preventDefault();
             go(index);
         }

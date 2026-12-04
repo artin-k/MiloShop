@@ -3,6 +3,7 @@
     ViewData["Title"] = "فروشگاه لوازم‌التحریر و هدیه";
     ViewData["Description"] = "دفتر، قلم، لوازم نقاشی و ابزار میز کار را در فروشگاه میلو بر اساس دسته‌بندی، نام و قیمت پیدا و مقایسه کنید.";
     ViewData["ProductList"] = true;
+    var discoveryTitle = Model.Theme?.Title ?? Model.SelectionTitle;
     var refined = Model.FilterRoute().Count > 0 || Model.PriceError is not null;
 }
 @section Styles {
@@ -15,10 +16,22 @@
         <div class="shop-hero__copy">
             <p><a href="/">خانه</a> <span aria-hidden="true">/</span> فروشگاه</p>
             <div class="doodle-heading">
-                <h1 class="paper-title">نوشت‌افزار برای<br /> <span>ایده‌های رنگی</span></h1>
-                <partial name="_DoodleSketch" model='@("crew-kid")' />
+                @if (discoveryTitle is not null)
+                {
+                    <h1 class="paper-title">@discoveryTitle</h1>
+                    <partial name="_DoodleSketch" model='@(Model.Theme?.Key == "gifts" || Model.SelectionKey == "picks" ? "crew-cat" : "crew-kid")' />
+                }
+                else
+                {
+                    <h1 class="paper-title">نوشت‌افزار برای<br /> <span>ایده‌های رنگی</span></h1>
+                    <partial name="_DoodleSketch" model='@("crew-kid")' />
+                }
             </div>
-            @if (!refined)
+            @if (Model.Theme is not null)
+            {
+                <p>@Model.Theme.Caption</p>
+            }
+            else if (!refined)
             {
                 <p>دفتر، قلم و رنگ برای مدرسه، خانه و میز کار.</p>
             }

@@ -1,29 +1,46 @@
 @using System.Globalization
 @model MiloShop.Web.ViewModels.Shop.ShopViewModel
 @{
+    var categoryName = Model.Categories.FirstOrDefault(category => category.Id == Model.CategoryId)?.Name;
     var filters = new (string Key, string? Value)[]
     {
+        ("theme", Model.Theme?.Title),
+        ("selection", Model.SelectionTitle),
+        ("categoryId", categoryName is null ? null : $"دسته‌بندی: {categoryName}"),
         ("q", Model.Query is null ? null : $"جست‌وجو: {Model.Query}"),
         ("brand", Model.SelectedBrand is null ? null : $"برند: {Model.SelectedBrand}"),
         ("material", Model.SelectedMaterial is null ? null : $"جنس: {Model.SelectedMaterial}"),
         ("minPrice", Model.MinPrice is null ? null : $"از {Model.MinPrice:0.##} تومان"),
         ("maxPrice", Model.MaxPrice is null ? null : $"تا {Model.MaxPrice:0.##} تومان")
     };
-    var hasAdvancedFilters = filters.Skip(1).Any(f => f.Value is not null);
+    var hasAdvancedFilters = Model.MinPrice.HasValue || Model.MaxPrice.HasValue
+        || !string.IsNullOrEmpty(Model.SelectedBrand) || !string.IsNullOrEmpty(Model.SelectedMaterial);
 }
-<form class="shop-search" method="get" asp-route="ShopIndex" asp-antiforgery="false" role="search" aria-label="جست‌وجو و فیلتر محصولات">
+<form class="shop-search" method="get" asp-route="ShopIndex" asp-fragment="catalog-results" asp-antiforgery="false" role="search" aria-label="جست‌وجو و فیلتر محصولات">
     @if (Model.CategoryId.HasValue)
     {
         <input type="hidden" name="categoryId" value="@Model.CategoryId" />
     }
+    @if (Model.Theme is not null)
+    {
+        <input type="hidden" name="theme" value="@Model.Theme.Key" />
+    }
+    @if (Model.SelectionKey is not null)
+    {
+        <input type="hidden" name="selection" value="@Model.SelectionKey" />
+    }
     <div class="shop-search__bar">
         <div class="shop-search__query">
             <label for="searchBox">جست‌وجوی محصول</label>
-            <input id="searchBox" name="q" value="@Model.Query" placeholder="مثلاً دفتر یا مدادرنگی" type="search" />
+            <input id="searchBox" name="q" value="@Model.Query" placeholder="نام، دسته‌بندی یا کد محصول" type="search" />
         </div>
         <div>
             <label for="sort">ترتیب نمایش</label>
             <select id="sort" name="sort">
+                @if (Model.SelectionKey == "bestsellers")
+                {
+                    <option value="popular" selected="@(Model.Sort == "popular")">بیشترین فروش</option>
+                }
                 <option value="new" selected="@(Model.Sort == "new")">جدیدترین</option>
                 <option value="cheap" selected="@(Model.Sort == "cheap")">ارزان‌ترین</option>
                 <option value="expensive" selected="@(Model.Sort == "expensive")">گران‌ترین</option>
@@ -84,7 +101,7 @@
         @foreach (var filter in filters.Where(f => f.Value is not null))
         {
             <a asp-route="ShopIndex" asp-all-route-data="@Model.FilterRoute(without: filter.Key)"
-               aria-label="@($"حذف فیلتر {filter.Value}")">@filter.Value <span aria-hidden="true">×</span></a>
+               asp-fragment="catalog-results" aria-label="@($"حذف فیلتر {filter.Value}")">@filter.Value <span aria-hidden="true">×</span></a>
         }
         <a class="shop-filter-chips__clear" asp-route="ShopIndex">پاک کردن همه فیلترها</a>
     </div>

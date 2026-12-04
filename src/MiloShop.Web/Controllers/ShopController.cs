@@ -25,16 +25,26 @@ namespace MiloShop.Web.Controllers
             string? sort,
             decimal? minPrice,
             decimal? maxPrice,
-            int? categoryId, string? brand = null, string? material = null, int page = 1)
+            int? categoryId, string? brand = null, string? material = null, int page = 1,
+            string? theme = null, string? selection = null)
         {
             q = string.IsNullOrWhiteSpace(q) ? null : q.Trim();
-            sort = sort is "cheap" or "expensive" ? sort : "new";
             var invalidPrice = ModelState[nameof(minPrice)]?.Errors.Count > 0 ||
                 ModelState[nameof(maxPrice)]?.Errors.Count > 0 || minPrice < 0 || maxPrice < 0;
             var priceError = invalidPrice ? "قیمت را به تومان و با عدد نامنفی وارد کنید."
                 : minPrice > maxPrice ? "سقف قیمت باید بیشتر از حداقل قیمت یا برابر با آن باشد." : null;
 
-            var result = await _catalog.GetCatalogAsync(new CatalogFilter(q, sort, minPrice, maxPrice, categoryId, brand, material, page));
+            var shoppingTheme = ShoppingTheme.Find(theme);
+            ShelfSelection? shelfSelection = selection switch
+            {
+                "picks" => ShelfSelection.Picks,
+                "bestsellers" => ShelfSelection.Bestsellers,
+                _ => null
+            };
+            sort = sort is "cheap" or "expensive" or "new" ? sort
+                : shelfSelection == ShelfSelection.Bestsellers ? "popular" : "new";
+            var result = await _catalog.GetCatalogAsync(new CatalogFilter(q, sort, minPrice, maxPrice,
+                categoryId, brand, material, page, shoppingTheme?.Key, shelfSelection));
             var model = new ShopViewModel
             {
                 PriceError = priceError,
@@ -47,7 +57,9 @@ namespace MiloShop.Web.Controllers
                 Sort = sort,
                 MinPrice = minPrice,
                 MaxPrice = maxPrice,
-                CategoryId = categoryId
+                CategoryId = categoryId,
+                Theme = shoppingTheme,
+                Selection = shelfSelection
             };
 
             return View(model);

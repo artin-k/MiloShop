@@ -12,8 +12,8 @@
         <div class="shelf-inspector__info">
             <span class="eyebrow">@Model.Category?.Name</span>
             <h3 id="shelf-title-@Model.Id">@Model.Title</h3>
-            <p class="shelf-inspector__price">@price.ToString("N0") تومان
-                @if (price < Model.Price) { <del>@Model.Price.ToString("N0")</del> }
+            <p class="shelf-inspector__price">@price.ToString("#,0.##") تومان
+                @if (price < Model.Price) { <del>@Model.Price.ToString("#,0.##")</del> }
             </p>
             @if (!string.IsNullOrWhiteSpace(Model.ShortDescription)) { <p>@Model.ShortDescription</p> }
             @if (User.Identity?.IsAuthenticated == true)

@@ -1,28 +1,28 @@
 @using MiloShop.Application.Catalog
 @model MiloShop.Web.ViewModels.Home.GalleryEditor
-@{ ViewData["Title"] = "گالری محصولات"; }
+@{ ViewData["Title"] = "مجموعه‌های صفحهٔ اصلی"; }
 <header class="dash-heading">
-    <h1>گالری محصولات</h1>
+    <h1>مجموعه‌های صفحهٔ اصلی</h1>
     <a class="text-link" asp-controller="Home" asp-action="Index" asp-fragment="product-gallery">مشاهدهٔ صفحه اصلی ←</a>
 </header>
 <form class="dash-panel gallery-editor" method="post" asp-action="Save">
     <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-    <label asp-for="Mode">نمایش گالری بعد از دسته‌بندی‌ها</label>
+    <label asp-for="Mode">نمایش مجموعه‌ها بعد از دسته‌بندی‌ها</label>
     <select asp-for="Mode">
-        <option value="Automatic">خودکار — محصولات ویژه، سپس تازه‌ترین عکس‌ها</option>
-        <option value="Curated">دستی — به ترتیب انتخاب من</option>
+        <option value="Automatic">خودکار — مجموعه‌های دارای محصولات موجود</option>
+        <option value="Curated">دستی — بر اساس محصولاتی که انتخاب می‌کنم</option>
         <option value="Hidden">پنهان</option>
     </select>
     <fieldset>
-        <legend>ترتیب عکس‌ها در حالت دستی</legend>
-        <p>تا شش محصولِ موجود و دارای عکس انتخاب کنید. جایگاه خالی نمایش داده نمی‌شود.</p>
+        <legend>ترتیب مجموعه‌ها در حالت دستی</legend>
+        <p>محصولات نماینده را به ترتیب دلخواه انتخاب کنید. هر مجموعه یک بار نمایش داده می‌شود و باید دست‌کم دو محصول موجود داشته باشد. عکس هر کارت، تصویر موضوع مجموعه است.</p>
         <div class="gallery-slots">
         @for (int i = 0; i < ProductGallery.Capacity; i++)
         {
             var selected = Model.Slots.ElementAtOrDefault(i);
             var photo = Model.Options.FirstOrDefault(p => p.Id == selected);
             <div class="gallery-slot">
-                <label for="gallery-slot-@i">عکس @((i + 1).ToString())</label>
+                <label for="gallery-slot-@i">محصول نماینده @((i + 1).ToString())</label>
                 <select id="gallery-slot-@i" name="Slots">
                     <option value="">جایگاه خالی</option>
                     @foreach (var item in Model.Options)
@@ -30,12 +30,12 @@
                         <option value="@item.Id" selected="@(selected == item.Id)" data-photo="@item.ImageUrl">@item.Title</option>
                     }
                 </select>
-                <img src="@photo?.ImageUrl" alt="" width="50" height="50" hidden="@(photo is null)" />
+                <img src="@(string.IsNullOrWhiteSpace(photo?.ImageUrl) ? null : photo.ImageUrl)" alt="" width="50" height="50" hidden="@string.IsNullOrWhiteSpace(photo?.ImageUrl)" />
             </div>
         }
         </div>
     </fieldset>
-    <p>برای افزودن یا تغییر عکس، محصول را در <a class="text-link" asp-route="AdminProductsIndex">مدیریت محصولات</a> ویرایش کنید.</p>
+    <p>برای تغییر نام محصول یا دسته‌بندی آن، به <a class="text-link" asp-route="AdminProductsIndex">مدیریت محصولات</a> بروید.</p>
     <button class="button button--primary" type="submit">ذخیرهٔ گالری</button>
 </form>
 @section Scripts {

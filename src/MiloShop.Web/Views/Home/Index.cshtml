@@ -5,7 +5,7 @@
     ViewData["Description"] = "نوشت‌افزار، دفتر، ابزار طراحی و لوازم میز کار در میلو؛ مشخصات را مقایسه کنید و انتخاب متناسب با کار خودتان را پیدا کنید.";
     ViewData["Home"] = true;
     var showCoupon = Model.ActiveCoupon is not null;
-    var showShelf = Model.Content["ProductsVisibility"] == "visible" && Model.NewProducts.Count > 0;
+    var showShelf = Model.Shelf.Count > 0;
 }
 @section Styles {
     <link rel="stylesheet" href="~/css/coupon-offer.css" asp-append-version="true" />
@@ -82,29 +82,32 @@
         </section>
     }
 </div>
-@if (Model.Content["FeaturesVisibility"] == "visible")
+@if (Model.Gallery.Count == 0 && Model.Content["FeaturesVisibility"] == "visible")
 {
     <partial name="_Features" />
 }
-@if (Model.Content["ProductsVisibility"] == "visible")
+@if (showShelf)
 {
-<section class="studio-section" id="lessons" aria-labelledby="arrivals-title"><div class="studio-shell">
-    <header class="studio-heading">
-        <div>
-            <p class="eyebrow arrival-note">
-                @Model.Content["ProductsLabel"]
-                <partial name="_DoodleSketch" model='@("sketch-underline")' />
-            </p>
-            <h2 class="paper-title" id="arrivals-title">@Model.Content["ProductsTitle"]</h2>
+    <section class="studio-section" id="lessons" aria-labelledby="arrivals-title">
+        <div class="studio-shell">
+            <header class="studio-heading">
+                <div>
+                    @if (Model.Content["ProductsLabel"] != Model.Content["ProductsTitle"])
+                    {
+                        <p class="eyebrow arrival-note">
+                            @Model.Content["ProductsLabel"]
+                            <partial name="_DoodleSketch" model='@("sketch-underline")' />
+                        </p>
+                    }
+                    <div class="doodle-heading">
+                        <h2 class="paper-title" id="arrivals-title">@Model.Content["ProductsTitle"]</h2>
+                        <partial name="_DoodleSketch" model='@("crew-bird")' />
+                    </div>
+                </div>
+            </header>
+            <partial name="_ProductShelf" model="Model.Shelf" />
         </div>
-        <a class="text-link" href="/Shop?sort=new">جدیدترین‌ها ←</a>
-    </header>
-    @if (showShelf)
-    {
-        <partial name="_ProductShelf" model="Model.NewProducts" />
-    }
-    else { <p class="catalog-empty">هنوز محصولی در این مجموعه ثبت نشده است. <a href="/Shop">فروشگاه را ببینید.</a></p> }
-</div></section>
+    </section>
 }
 @if (Model.Content["DeskVisibility"] == "visible")
 {

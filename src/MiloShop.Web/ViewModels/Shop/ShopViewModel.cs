@@ -1,5 +1,6 @@
 using System.Globalization;
 using MiloShop.Domain.Entities;
+using MiloShop.Application.Catalog;
 
 namespace MiloShop.Web.ViewModels.Shop;
 
@@ -16,6 +17,10 @@ public class ShopViewModel
     public int? CategoryId { get; set; }
     public string? SelectedBrand { get; set; }
     public string? SelectedMaterial { get; set; }
+    public ShoppingTheme? Theme { get; set; }
+    public ShelfSelection? Selection { get; set; }
+    public string? SelectionKey => Selection?.ToString().ToLowerInvariant();
+    public string? SelectionTitle => Selection is { } selection ? ShelfSection.TitleFor(selection) : null;
     public string? PriceError { get; set; }
     public int TotalCount { get; set; }
     public int Page { get; set; } = 1;
@@ -26,7 +31,10 @@ public class ShopViewModel
     {
         var route = new Dictionary<string, string>();
         Add("q", Query);
-        Add("sort", Sort == "new" ? null : Sort);
+        Add("theme", Theme?.Key);
+        Add("selection", SelectionKey);
+        var defaultSort = Selection == ShelfSelection.Bestsellers ? "popular" : "new";
+        Add("sort", Sort == defaultSort || (Sort == "new" && without == "selection") ? null : Sort);
         Add("categoryId", CategoryId?.ToString(CultureInfo.InvariantCulture));
         Add("brand", SelectedBrand);
         Add("material", SelectedMaterial);

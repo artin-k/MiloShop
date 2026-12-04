@@ -16,29 +16,31 @@ function shelfTransition(source, target, returning = false) {
     });
 }
 
-function enableInspector(link) {
-    const dialog = document.getElementById(link.dataset.inspector);
-    if (!dialog?.showModal) return;
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.setAttribute('aria-controls', dialog.id);
-    const source = link.querySelector('.shelf-art');
+function enableInspector(dialog, links) {
+    if (!dialog.showModal) return;
+    let activeLink;
     const photo = dialog.querySelector('.shelf-inspector__photo');
     const art = photo.querySelector('.shelf-art');
     let drag;
     let closing = false;
 
-    link.addEventListener('click', event => {
-        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        dialog.showModal();
-        shelfTransition(source, art);
-    });
+    for (const link of links) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.setAttribute('aria-controls', dialog.id);
+        link.addEventListener('click', event => {
+            if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            activeLink = link;
+            dialog.showModal();
+            shelfTransition(activeLink.querySelector('.shelf-art'), art);
+        });
+    }
 
     async function close() {
         if (closing) return;
         closing = true;
         art.getAnimations().forEach(animation => animation.cancel());
-        const transition = shelfTransition(source, art, true);
+        const transition = shelfTransition(activeLink.querySelector('.shelf-art'), art, true);
         if (transition) await transition.finished.catch(() => {});
         dialog.close();
     }
@@ -54,7 +56,7 @@ function enableInspector(link) {
         closing = false;
         drag = null;
         art.style.transform = '';
-        link.focus({ preventScroll: true });
+        activeLink?.focus({ preventScroll: true });
     });
 
     photo.addEventListener('pointerdown', event => {
@@ -84,4 +86,55 @@ function enableInspector(link) {
     });
 }
 
-shelf?.querySelectorAll('[data-inspector]').forEach(enableInspector);
+if (shelf) {
+    const links = [...shelf.querySelectorAll('[data-inspector]')];
+    for (const dialog of shelf.querySelectorAll('.shelf-inspector')) {
+        enableInspector(dialog, links.filter(link => link.dataset.inspector === dialog.id));
+    }
+
+    const tabList = shelf.querySelector('.shelf-tabs');
+    if (tabList) {
+        const tabs = [...tabList.querySelectorAll('[role="tab"]')];
+        const panels = [...shelf.querySelectorAll('[data-shelf-panel]')];
+        let active = 0;
+        tabs.forEach((tab, index) => {
+            panels[index].setAttribute('role', 'tabpanel');
+            panels[index].setAttribute('aria-labelledby', tab.id);
+            tab.addEventListener('click', () => select(index));
+        });
+        tabList.hidden = false;
+
+        function select(index) {
+            if (index === active) return;
+            tabs[active].setAttribute('aria-selected', 'false');
+            tabs[active].tabIndex = -1;
+            panels[active].hidden = true;
+            tabs[index].setAttribute('aria-selected', 'true');
+            tabs[index].tabIndex = 0;
+            const panel = panels[index];
+            panel.hidden = false;
+            panel.getAnimations?.().forEach(animation => animation.cancel());
+            if (!reducedMotion.matches) {
+                panel.animate?.([{ opacity: .45, translate: '0 4px' }, { opacity: 1, translate: '0 0' }],
+                    { duration: 200, easing: 'ease-out' });
+            }
+            active = index;
+        }
+
+        tabList.addEventListener('keydown', event => {
+            const rtl = getComputedStyle(tabList).direction === 'rtl';
+            let index;
+            switch (event.key) {
+                case 'ArrowLeft': index = active + (rtl ? 1 : -1); break;
+                case 'ArrowRight': index = active + (rtl ? -1 : 1); break;
+                case 'Home': index = 0; break;
+                case 'End': index = tabs.length - 1; break;
+                default: return;
+            }
+            event.preventDefault();
+            index = (index + tabs.length) % tabs.length;
+            select(index);
+            tabs[index].focus();
+        });
+    }
+}

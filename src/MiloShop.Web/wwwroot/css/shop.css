@@ -234,3 +234,6 @@
     .shop-card__body { padding-inline: 4px; }
     .shop-card h3 { font-size: .95rem; }
 }
+
+.shop-card__stock { color: var(--pencil-teal); font-size: .76rem; margin-block: 0 4px; }
+.shop-filter-chips a { min-block-size: 44px; }

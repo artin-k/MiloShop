@@ -9,6 +9,50 @@ namespace MiloShop.Tests.Services;
 public class CatalogQueriesTests
 {
     [Fact]
+    public async Task Shelf_RanksRealSelectionsAndHidesDuplicates()
+    {
+        await using var db = TestDbContextFactory.Create();
+        var category = new Category { Name = "نوشت‌افزار" };
+        var products = Enumerable.Range(1, 8).Select(i => new Product
+        {
+            Category = category, Title = $"Product {i}", Sku = $"shelf-{i}", Slug = $"shelf-{i}",
+            Price = i * 100, SalePrice = i == 6 ? 10 : null,
+            CreatedAt = DateTime.UtcNow.AddDays(i - 10), StockQuantity = 4,
+            HomepagePlacement = i is 1 or 5 ? HomepagePlacement.Featured : HomepagePlacement.Automatic
+        }).ToArray();
+        db.Products.AddRange(products);
+        await db.SaveChangesAsync();
+
+        var catalog = new CatalogQueries(db);
+        var shelf = await catalog.GetShelfSectionsAsync();
+        shelf.Select(tab => tab.Selection).Should().Equal(ShelfSelection.New, ShelfSelection.Picks, ShelfSelection.Budget);
+        shelf[0].Products.Select(p => p.Title).Should().Equal("Product 8", "Product 7", "Product 6", "Product 5");
+        shelf[1].Products.Select(p => p.Title).Should().Equal("Product 5", "Product 1");
+        shelf[2].Products[0].Title.Should().Be("Product 6");
+
+        db.Orders.AddRange(
+            new Order { UserId = "test", Status = Order.DeliveredStatus, Items =
+                [new OrderItem { Product = products[1], Quantity = 3 }, new OrderItem { Product = products[4], Quantity = 6 }] },
+            new Order { UserId = "test", Status = Order.PendingReviewStatus, Items =
+                [new OrderItem { Product = products[0], Quantity = 999 }] },
+            new Order { UserId = "test", Status = Order.DeliveredStatus, OrderedAt = DateTime.UtcNow.AddDays(-91), Items =
+                [new OrderItem { Product = products[0], Quantity = 999 }] });
+        await db.SaveChangesAsync();
+
+        shelf = await catalog.GetShelfSectionsAsync();
+        shelf.Last().Selection.Should().Be(ShelfSelection.Bestsellers);
+        shelf.Last().Products.Select(p => p.Title).Should().Equal("Product 5", "Product 2");
+        (await catalog.GetCatalogAsync(new CatalogFilter(Selection: ShelfSelection.Bestsellers))).Products
+            .Select(p => p.Title).Should().Equal("Product 5", "Product 2");
+        (await catalog.GetCatalogAsync(new CatalogFilter(Selection: ShelfSelection.Bestsellers, Sort: "cheap"))).Products
+            .Select(p => p.Title).Should().Equal("Product 2", "Product 5");
+
+        foreach (var product in products.Skip(2)) product.StockQuantity = 0;
+        await db.SaveChangesAsync();
+        (await catalog.GetShelfSectionsAsync()).Should().ContainSingle().Which.Selection.Should().Be(ShelfSelection.New);
+    }
+
+    [Fact]
     public async Task Home_WithNoCategories_ReturnsAnEmptyCollectionWithoutInventingCategories()
     {
         await using var db = TestDbContextFactory.Create();
@@ -129,6 +173,8 @@ public class CatalogQueriesTests
         second.Products.Should().HaveCount(4);
         second.Products.Select(p => p.Id).Should().NotIntersectWith(first.Products.Select(p => p.Id));
         second.Products.Should().OnlyContain(p => p.Brand == "Milo" && p.Material == "Paper");
+        (await service.GetCatalogAsync(new CatalogFilter(Query: "note-2"))).Products
+            .Should().ContainSingle().Which.Sku.Should().Be("note-2");
         first.Brands.Should().Contain("Other").And.NotContain("Private");
         var clamped = await service.GetCatalogAsync(new CatalogFilter(Brand: "Milo", Page: int.MaxValue));
         clamped.Page.Should().Be(2);
