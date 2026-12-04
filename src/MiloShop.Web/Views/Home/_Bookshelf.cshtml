@@ -12,33 +12,49 @@
         @if (items.Count > 0)
         {
             var first = items[0];
-            <ul class="category-shelf" aria-label="دسته‌بندی‌های فروشگاه">
-                @foreach (var category in items)
+            
+<ul class="category-shelf"
+    aria-label="دسته‌بندی‌های فروشگاه">
+
+    @foreach (var category in items)
+    {
+        var icon = category.Icon
+            ?? StationeryIcon.ForCategory(category.Name);
+
+        <li>
+            <a class="category-card"
+               asp-route="ShopIndex"
+               asp-route-categoryId="@category.Id"
+               data-cover="@icon">
+
+                @if (category.Icon == null &&
+                    !string.IsNullOrWhiteSpace(category.ImageUrl))
                 {
-                    var icon = category.Icon ?? StationeryIcon.ForCategory(category.Name);
-                    <li>
-                        <a class="category-card" asp-route="ShopIndex" asp-route-categoryId="@category.Id"
-                           data-cover="@icon">
-                            @if (category.Icon == null && !string.IsNullOrWhiteSpace(category.ImageUrl))
-                            {
-                                <img class="category-icon" src="@category.ImageUrl" alt="" width="36" height="36" loading="lazy" decoding="async" />
-                            }
-                            else
-                            {
-                                <span class="category-icon"><partial name="_Icon" model="icon" /></span>
-                            }
-                            <div class="category-card__copy">
-                                <strong>@category.Name</strong>
-                                @if (!string.IsNullOrWhiteSpace(category.Description))
-                                {
-                                    <span class="category-card__spec">@category.Description</span>
-                                }
-                                <small>@(category.AvailableProductCount > 0 ? $"{category.AvailableProductCount} محصول موجود" : "به‌زودی")</small>
-                            </div>
-                        </a>
-                    </li>
+                    <img class="category-icon"
+                         src="@category.ImageUrl"
+                         alt=""
+                         width="56"
+                         height="56"
+                         loading="lazy"
+                         decoding="async" />
                 }
-            </ul>
+                else
+                {
+                    <span class="category-icon"
+                          aria-hidden="true">
+                        <partial name="_Icon" model="icon" />
+                    </span>
+                }
+
+                <strong class="category-card__title">
+                    @category.Name
+                </strong>
+
+            </a>
+        </li>
+    }
+</ul>
+
             <details class="bookshelf-experience" data-bookshelf-experience hidden>
                 <summary><partial name="_Icon" model="@("collections")" /> قفسه سه‌بعدی</summary>
                 <p id="bookshelf-instructions" class="bookshelf-intro">کتاب‌ها را انتخاب کنید و صفحه‌ها را ورق بزنید.</p>
