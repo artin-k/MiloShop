@@ -1,5 +1,5 @@
 .doodle-sketch {
-    --sketch-size: 54px;
+    --sketch-size: 52px;
     display: block;
     inline-size: var(--sketch-size);
     block-size: var(--sketch-size);
@@ -7,26 +7,29 @@
     pointer-events: none;
 }
 
-.paper-hero__art { position: relative; min-inline-size: 0; }
-.paper-hero__art .doodle-sketch--drawing {
-    --sketch-size: clamp(66px, 8vw, 122px);
-    --crew-accent: var(--crew-rose);
-    position: absolute;
-    inset-inline-end: 0;
-    inset-block-end: 62px;
-    transform-origin: 50% 90%;
-    rotate: -9deg;
-}
-
 .doodle-heading {
     display: flex;
     align-items: center;
-    gap: clamp(6px, 1.2vw, 16px);
+    gap: clamp(6px, 1.2vw, 14px);
     min-inline-size: 0;
 }
-.doodle-heading .doodle-sketch { rotate: -6deg; }
-.doodle-heading .doodle-sketch--reading { --crew-accent: var(--pencil-teal); }
-.doodle-heading .doodle-sketch--rays { --sketch-size: 25px; rotate: 12deg; }
+.doodle-heading > :is(h1, h2, h3) { min-inline-size: 0; overflow-wrap: anywhere; }
+.doodle-heading .doodle-sketch {
+    rotate: -6deg;
+}
+.doodle-sketch--crew-bird {
+    --crew-accent: var(--crew-gold);
+}
+.doodle-sketch--crew-cat {
+    --crew-accent: var(--crew-rose);
+}
+.doodle-sketch--sketch-drawing {
+    --sketch-size: clamp(46px, 5.2vw, 76px);
+    --crew-accent: var(--crew-rose);
+}
+.doodle-sketch--sketch-reading {
+    --crew-accent: var(--pencil-teal);
+}
 .store-benefits .doodle-heading { margin-block-end: 16px; }
 .store-benefits .doodle-heading h2 { margin-block-end: 0; }
 
@@ -40,30 +43,22 @@
 }
 
 @media (max-width: 650px) {
-    .paper-hero__art .doodle-sketch--drawing { --sketch-size: clamp(44px, 13vw, 62px); }
-    .doodle-heading .doodle-sketch { --sketch-size: 41px; }
-    .doodle-heading .doodle-sketch--rays { --sketch-size: 21px; }
+    .doodle-heading .doodle-sketch { --sketch-size: 38px; }
 }
-
 @media (prefers-reduced-motion: no-preference) {
-    .paper-hero__art .doodle-sketch--drawing,
-    .doodle-heading .doodle-sketch--reading {
+    :is(.paper-hero, .bookshelf-section) .doodle-heading .doodle-sketch {
         transition: rotate 220ms ease-out, translate 220ms ease-out;
     }
-    .paper-hero:has(.button--primary:focus-visible) .doodle-sketch--drawing,
-    .bookshelf-section:has(.studio-heading a:focus-visible, .category-card:focus-visible) .doodle-sketch--reading {
+    .paper-hero:has(.button--primary:focus-visible) .doodle-sketch,
+    .bookshelf-section:has(.studio-heading a:focus-visible, .category-card:focus-visible) .doodle-sketch {
         rotate: 0deg;
         translate: 0 -3px;
     }
     @media (hover: hover) {
-        .paper-hero:has(.button--primary:hover) .doodle-sketch--drawing,
-        .bookshelf-section:has(.studio-heading a:hover, .category-card:hover) .doodle-sketch--reading {
+        .paper-hero:has(.button--primary:hover) .doodle-sketch,
+        .bookshelf-section:has(.studio-heading a:hover, .category-card:hover) .doodle-sketch {
             rotate: 0deg;
             translate: 0 -3px;
         }
-    }
-    .paper-hero:has(.button--primary:active) .doodle-sketch--drawing,
-    .bookshelf-section:has(.category-card:active) .doodle-sketch--reading {
-        rotate: 0deg;
     }
 }

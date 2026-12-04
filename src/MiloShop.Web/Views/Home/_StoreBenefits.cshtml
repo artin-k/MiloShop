@@ -3,7 +3,7 @@
     <div class="studio-shell">
         <div class="doodle-heading">
             <h2 class="paper-title paper-title--compact" id="benefits-title">@Model.Content["BenefitsTitle"]</h2>
-            <partial name="_DoodleSketch" model='@("packing")' />
+            <partial name="_DoodleSketch" model='@("sketch-packing")' />
         </div>
         <ul class="benefit-list">
             @foreach (var (key, icon) in new[] { ("Delivery", "truck"), ("Price", "tag"), ("Quality", "quality") })

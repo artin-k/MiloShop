@@ -52,13 +52,13 @@
 <section class="paper-hero" id="hero" aria-labelledby="hero-title">
     <div class="studio-shell paper-hero__grid">
         <div class="paper-hero__copy">
-            <h1 class="paper-title" id="hero-title">@Model.Content["HeroTitle"]<br /><em>@Model.Content["HeroAccent"]</em></h1>
+            <div class="doodle-heading">
+                <h1 class="paper-title" id="hero-title">@Model.Content["HeroTitle"]<br /><em>@Model.Content["HeroAccent"]</em></h1>
+                <partial name="_DoodleSketch" model='@("sketch-drawing")' />
+            </div>
             <div class="actions"><a class="button button--primary" href="/Shop">@Model.Content["HeroShop"]</a><a class="button" href="#bookshelf">@Model.Content["HeroCollections"]</a></div>
         </div>
-        <div class="paper-hero__art">
-            <partial name="_ImaginationOrb" />
-            <partial name="_DoodleSketch" model='@("drawing")' />
-        </div>
+        <partial name="_ImaginationOrb" />
     </div>
 </section>
 <partial name="_Bookshelf" model="Model" />
@@ -93,7 +93,7 @@
         <div>
             <p class="eyebrow arrival-note">
                 @Model.Content["ProductsLabel"]
-                <partial name="_DoodleSketch" model='@("underline")' />
+                <partial name="_DoodleSketch" model='@("sketch-underline")' />
             </p>
             <h2 class="paper-title" id="arrivals-title">@Model.Content["ProductsTitle"]</h2>
         </div>

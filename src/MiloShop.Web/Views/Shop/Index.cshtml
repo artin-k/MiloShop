@@ -6,6 +6,7 @@
     var refined = Model.FilterRoute().Count > 0 || Model.PriceError is not null;
 }
 @section Styles {
+    <link rel="stylesheet" href="~/css/doodle-sketch.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
 }
 
@@ -13,7 +14,10 @@
     <header class="shop-hero">
         <div class="shop-hero__copy">
             <p><a href="/">خانه</a> <span aria-hidden="true">/</span> فروشگاه</p>
-            <h1 class="paper-title">نوشت‌افزار برای<br /> <span>ایده‌های رنگی</span></h1>
+            <div class="doodle-heading">
+                <h1 class="paper-title">نوشت‌افزار برای<br /> <span>ایده‌های رنگی</span></h1>
+                <partial name="_DoodleSketch" model='@("crew-kid")' />
+            </div>
             @if (!refined)
             {
                 <p>دفتر، قلم و رنگ برای مدرسه، خانه و میز کار.</p>
@@ -26,7 +30,6 @@
                      srcset="@Url.Content("~/images/shop/stationery-480.webp") 480w, @Url.Content("~/images/shop/stationery-840.webp") 840w"
                      sizes="(max-width: 650px) calc(100vw - 64px), (max-width: 1320px) 47vw, 600px"
                      width="840" height="560" fetchpriority="high" decoding="async" alt="" />
-                <span class="shop-hero__sticker"><partial name="_CrewIllustration" model='@("bird")' /></span>
             </div>
         }
     </header>
@@ -40,7 +43,13 @@
             <div class="shop-cart-notice" role="status">@cartNotice <a asp-controller="Cart" asp-action="Index">دیدن سبد خرید ←</a></div>
         }
         <div class="shop-results__heading">
-            <h2 class="paper-title" id="catalog-title">@(Model.Categories.FirstOrDefault(c => c.Id == Model.CategoryId)?.Name ?? "محصولات فروشگاه")</h2>
+            <div class="doodle-heading">
+                <h2 class="paper-title" id="catalog-title">@(Model.Categories.FirstOrDefault(c => c.Id == Model.CategoryId)?.Name ?? "محصولات فروشگاه")</h2>
+                @if (Model.Products.Count > 0)
+                {
+                    <partial name="_DoodleSketch" model='@("sketch-reading")' />
+                }
+            </div>
             @if (Model.PriceError is null)
             {
                 <span>@Model.TotalCount.ToString("N0") محصول</span>
@@ -61,16 +70,20 @@
             else
             {
                 <div class="catalog-empty shop-empty">
-                    <partial name="_CrewIllustration" model='@("bird")' />
-                    @if (Model.FilterRoute().Keys.Any(key => key != "sort"))
+                    @{
+                        var hasFilters = Model.FilterRoute().Keys.Any(key => key != "sort");
+                    }
+                    <div class="doodle-heading">
+                        <h3>@(hasFilters ? "محصولی با این فیلترها پیدا نشد." : "هنوز محصولی در فروشگاه موجود نیست.")</h3>
+                        <partial name="_DoodleSketch" model='@("crew-ghost")' />
+                    </div>
+                    @if (hasFilters)
                     {
-                        <h3>محصولی با این فیلترها پیدا نشد.</h3>
                         <p>عبارت جست‌وجو یا فیلترها را تغییر دهید.</p>
                         <a class="button" asp-route="ShopIndex">پاک کردن فیلترها</a>
                     }
                     else
                     {
-                        <h3>هنوز محصولی در فروشگاه موجود نیست.</h3>
                         <a class="button" href="/#bookshelf">دیدن مجموعه‌ها</a>
                     }
                 </div>

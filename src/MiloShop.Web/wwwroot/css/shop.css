@@ -32,21 +32,6 @@
     border: 1px solid var(--line);
     border-radius: var(--shop-rim);
 }
-.shop-hero__sticker {
-    position: absolute;
-    inset: auto -12px -12px auto;
-    display: grid;
-    place-items: center;
-    width: clamp(56px, 7vw, 86px);
-    aspect-ratio: 1;
-    border: 2px solid var(--surface);
-    border-radius: 38% 48% 33% 44%;
-    background: var(--crew-gold);
-    box-shadow: 0 2px 9px #17192338;
-    rotate: -10deg;
-    pointer-events: none;
-}
-.shop-hero__sticker .crew-icon { width: 72%; height: 72%; margin: 0; }
 .milo-shop--refined .shop-hero { display: block; padding-block: clamp(12px, 1.9vw, 21px); }
 .milo-shop--refined .shop-hero h1 { font-size: clamp(34px, 3.5vw, 52px); margin-block: 5px 0; }
 .milo-shop--refined .shop-hero h1 br { display: none; }
@@ -138,7 +123,7 @@
 .shop-filter-chips .shop-filter-chips__clear { color: var(--pencil-violet); background: none; }
 
 .shop-results { margin-block-start: clamp(22px, 3vw, 34px); scroll-margin-top: calc(var(--nav-h) + 14px); }
-.shop-results__heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-block-end: 15px; }
+.shop-results__heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; margin-block-end: 15px; }
 .shop-results__heading h2 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.95rem); }
 .shop-results__heading span { color: var(--bone-dim); font-size: .9rem; }
 .shop-cart-notice {
@@ -219,6 +204,7 @@
 .shop-card__buy .milo-icon { color: var(--pencil-accent); --icon-size: 16px; }
 .shop-card .compare-choice { min-height: 36px; width: max-content; max-width: 100%; margin: 0; cursor: pointer; }
 .shop-empty { border-radius: var(--shop-rim); background: color-mix(in srgb, var(--pencil-violet) 5%, var(--surface)); }
+.shop-empty .doodle-heading { justify-content: center; }
 .shop-empty :is(h3, p) { margin: 4px 0 12px; }
 .shop-pagination { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-block-start: 26px; }
 
@@ -241,7 +227,6 @@
     .shop-hero { grid-template-columns: minmax(0, 1fr) clamp(70px, 21vw, 115px); gap: 12px; padding: 8px 0; }
     .shop-hero__copy h1 br { display: none; }
     .shop-hero__art > img { height: auto; aspect-ratio: 4 / 5; }
-    .shop-hero__sticker { width: 34px; inset: auto -4px -4px auto; }
     .shop-search__bar { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; }
     .shop-search__query { grid-column: 1 / -1; }
     .shop-search__bar > .button { padding-inline: 13px; }
