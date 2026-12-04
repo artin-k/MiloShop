@@ -48,6 +48,8 @@ namespace MiloShop.Domain.Entities
         public ICollection<Review> Reviews { get; set; } = new List<Review>();
 
         // Store url
+        public List<string> GalleryImages { get; set; } = [];
+
         public string ImageUrl { get; set; } = string.Empty;
 
     }

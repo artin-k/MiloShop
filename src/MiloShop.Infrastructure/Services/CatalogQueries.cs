@@ -104,7 +104,8 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
 
         var bestsellers = await RankBestsellers(products).Take(4).ToListAsync();
         AddSection(ShelfSelection.Bestsellers, bestsellers);
-        return sections;
+        var ratings = await GetRatingsAsync(sections.SelectMany(section => section.Products));
+        return sections.Select(section => section with { Ratings = ratings }).ToList();
 
         void AddSection(ShelfSelection selection, List<Product> candidates)
         {
@@ -178,13 +179,25 @@ public class CatalogQueries(MiloDbContext db) : ICatalogQueries
             _ => query.OrderByDescending(p => p.CreatedAt).ThenByDescending(p => p.Id)
         };
         var available = AvailableProducts;
-        return new CatalogPage(await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(),
+        var pageProducts = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        return new CatalogPage(pageProducts,
             await db.Categories.AsNoTracking().OrderBy(c => c.Name).ToListAsync())
         {
+            Ratings = await GetRatingsAsync(pageProducts),
             TotalCount = total, Page = page, PageSize = pageSize,
             Brands = await available.Where(p => p.Brand != null && p.Brand != "").Select(p => p.Brand!).Distinct().OrderBy(b => b).ToListAsync(),
             Materials = await available.Where(p => p.Material != null && p.Material != "").Select(p => p.Material!).Distinct().OrderBy(m => m).ToListAsync()
         };
+    }
+
+    private async Task<Dictionary<int, ProductRating>> GetRatingsAsync(IEnumerable<Product> products)
+    {
+        var ids = products.Select(p => p.Id).Distinct().ToArray();
+        if (ids.Length == 0) return [];
+        return await db.Reviews.Where(r => ids.Contains(r.ProductId) && r.Rating >= 1 && r.Rating <= 5)
+            .GroupBy(r => r.ProductId)
+            .Select(g => new { Id = g.Key, Count = g.Count(), Average = g.Average(r => (double)r.Rating) })
+            .ToDictionaryAsync(r => r.Id, r => new ProductRating(r.Count, r.Average));
     }
 
     public Task<Product?> GetProductAsync(int id) => db.Products.AsNoTracking()

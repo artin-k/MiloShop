@@ -1,0 +1,28 @@
+@model MiloShop.Web.ViewModels.Shop.ProductCardModel
+@{
+    var product = Model.Product;
+}
+<article class="catalog-card" data-cover="@(product.Category?.Icon ?? StationeryIcon.ForCategory(product.Category?.Name))">
+    <partial name="_ProductPhotos" model="Model" />
+    <div class="catalog-card__body">
+        <div class="catalog-card__meta">
+            <span>@product.Category?.Name</span>
+            @if (Model.Rating is { } rating)
+            {
+                <span class="product-rating" aria-label="امتیاز @rating.Average.ToString("0.#") از ۵ بر اساس @rating.Count نظر">
+                    <partial name="_Icon" model='@("star")' /> <bdi>@rating.Average.ToString("0.#")</bdi><small>(@rating.Count)</small>
+                </span>
+            }
+        </div>
+        <h3><a asp-route="ProductDetails" asp-route-id="@product.Id" asp-route-slug="@product.Slug">@product.Title</a></h3>
+        @if (!string.IsNullOrWhiteSpace(product.ShortDescription))
+        {
+            <p class="catalog-card__spec">@product.ShortDescription</p>
+        }
+        <div class="catalog-card__footer">
+            <partial name="_ProductPrice" model="Model" />
+            <partial name="_ProductPurchase" model="Model" />
+            <partial name="_CompareProduct" model="product" />
+        </div>
+    </div>
+</article>

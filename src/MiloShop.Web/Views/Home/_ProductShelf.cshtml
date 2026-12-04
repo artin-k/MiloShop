@@ -1,30 +1,30 @@
 @using MiloShop.Application.Catalog
 @model IReadOnlyList<ShelfSection>
-@* Store wall adapted from Aakash Mehra's Product Shelf (aakashmehra.com/ref/productshelf). *@
+@using MiloShop.Web.ViewModels.Shop
 <div class="shelf-discovery" data-product-shelf>
-    @if (Model.Count > 1)
-    {
-        <div class="shelf-tabs" role="tablist" aria-label="انتخاب محصولات قفسه" hidden>
-            @for (var index = 0; index < Model.Count; index++)
-            {
-                var shelfSection = Model[index];
-                <button type="button" role="tab" id="shelf-tab-@shelfSection.Key"
-                        aria-controls="shelf-panel-@shelfSection.Key" aria-selected="@(index == 0 ? "true" : "false")"
-                        tabindex="@(index == 0 ? 0 : -1)">@shelfSection.Title</button>
-            }
-        </div>
-    }
+    <div class="shelf-toolbar">
+        @if (Model.Count > 1)
+        {
+            <div class="shelf-tabs" role="tablist" aria-label="انتخاب محصولات قفسه" hidden>
+                @for (var index = 0; index < Model.Count; index++)
+                {
+                    var shelfSection = Model[index];
+                    <button type="button" role="tab" id="shelf-tab-@shelfSection.Key"
+                            aria-controls="shelf-panel-@shelfSection.Key" aria-selected="@(index == 0 ? "true" : "false")"
+                            tabindex="@(index == 0 ? 0 : -1)">@shelfSection.Title</button>
+                }
+            </div>
+        }
+        <partial name="_SavedProducts" />
+    </div>
     @for (var index = 0; index < Model.Count; index++)
     {
         var shelfSection = Model[index];
         <div class="product-shelf" id="shelf-panel-@shelfSection.Key" data-shelf-panel hidden="@(index > 0)">
-            <div class="shelf-row">
+            <div class="catalog-grid">
                 @foreach (var product in shelfSection.Products)
                 {
-                    <a class="shelf-item" asp-route="ProductDetails" asp-route-id="@product.Id" asp-route-slug="@product.Slug" data-inspector="shelf-detail-@product.Id">
-                        <span class="shelf-stage"><partial name="_ShelfArt" model="product" /></span>
-                        <span class="shelf-label"><strong>@product.Title</strong><small>@((product.SalePrice ?? product.Price).ToString("#,0.##")) تومان</small></span>
-                    </a>
+                    <partial name="_CatalogProductCard" model="@(new ProductCardModel(product, shelfSection.Ratings.GetValueOrDefault(product.Id), shelfSection.Selection == ShelfSelection.Bestsellers))" />
                 }
             </div>
             <a class="text-link shelf-shop-link" asp-route="ShopIndex"
@@ -32,9 +32,5 @@
                asp-route-selection="@(shelfSection.Selection is ShelfSelection.Picks or ShelfSelection.Bestsellers ? shelfSection.Key : null)"
                asp-fragment="catalog-results">همهٔ @shelfSection.Title در فروشگاه ←</a>
         </div>
-    }
-    @foreach (var product in Model.SelectMany(section => section.Products).DistinctBy(p => p.Id))
-    {
-        <partial name="_ShelfInspector" model="product" />
     }
 </div>

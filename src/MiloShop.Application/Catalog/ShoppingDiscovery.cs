@@ -25,6 +25,7 @@ public enum ShelfSelection { New, Picks, Budget, Bestsellers }
 
 public record ShelfSection(ShelfSelection Selection, IReadOnlyList<Product> Products)
 {
+    public IReadOnlyDictionary<int, ProductRating> Ratings { get; init; } = new Dictionary<int, ProductRating>();
     public string Key => Selection.ToString().ToLowerInvariant();
     public string Title => TitleFor(Selection);
 

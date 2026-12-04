@@ -12,8 +12,8 @@
             <div class="wide"><label asp-for="Note">توضیحات سفارش</label><textarea asp-for="Note" rows="2"></textarea><span asp-validation-for="Note" class="error"></span></div>
         </div></section>
         <aside class="panel"><h2>سفارش شما</h2>
-            @foreach (var item in Model.Items) { <p>@item.ProductName × @item.Quantity <span class="price">@((item.UnitPrice * item.Quantity).ToString("N0")) تومان</span></p> }
-            <dl class="totals"><dt>جمع</dt><dd>@Model.Subtotal.ToString("N0") تومان</dd><dt>تخفیف</dt><dd>@Model.DiscountAmount.ToString("N0") تومان</dd><dt>نهایی</dt><dd>@Model.FinalTotal.ToString("N0") تومان</dd></dl>
+            @foreach (var item in Model.Items) { <p>@item.ProductName × @item.Quantity <span class="price">@((item.UnitPrice * item.Quantity).ToString("#,0.##")) تومان</span></p> }
+            <dl class="totals"><dt>جمع</dt><dd>@Model.Subtotal.ToString("#,0.##") تومان</dd><dt>تخفیف</dt><dd>@Model.DiscountAmount.ToString("#,0.##") تومان</dd><dt>نهایی</dt><dd>@Model.FinalTotal.ToString("#,0.##") تومان</dd></dl>
             <input asp-for="CouponCode" type="hidden" />
             @if (!string.IsNullOrWhiteSpace(Model.CouponCode))
             {

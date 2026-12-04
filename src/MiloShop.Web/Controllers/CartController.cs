@@ -47,25 +47,35 @@ namespace MiloShop.Web.Controllers
 
         [HttpPost("Add/{id}")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Add(int id, string? returnUrl = null, int quantity = 1)
+        public async Task<IActionResult> Add(int id, string? returnUrl = null, int quantity = 1, bool inline = false)
         {
             var user = await _userManager.GetUserAsync(User);
-            if (user == null) return Redirect("/Auth/Login");
+            if (user == null) return inline ? Unauthorized() : Redirect("/Auth/Login");
 
             var product = await _db.Products.FindAsync(id);
             if (product == null) return NotFound();
             if (!product.IsActive || product.StockQuantity <= 0)
             {
-                TempData["OrderError"] = "این محصول در حال حاضر موجود نیست.";
+                const string message = "این محصول در حال حاضر موجود نیست.";
+                if (inline) return Conflict(new { message });
+                TempData["OrderError"] = message;
                 return RedirectToAction(nameof(Index));
             }
 
-            var item = await _db.CartItems
-                .FirstOrDefaultAsync(c => c.UserId == user.Id && c.ProductId == id);
+            // Lock this shopper/product key until the quantity is saved, including
+            // the gap where a first cart item will be inserted.
+            var sqlServer = _db.Database.IsSqlServer();
+            await using var transaction = sqlServer ? await _db.Database.BeginTransactionAsync() : null;
+            var cartItems = sqlServer
+                ? _db.CartItems.FromSql($"SELECT * FROM [CartItems] WITH (UPDLOCK, HOLDLOCK) WHERE [UserId] = {user.Id} AND [ProductId] = {id}")
+                : _db.CartItems.Where(c => c.UserId == user.Id && c.ProductId == id);
+            var item = await cartItems.SingleOrDefaultAsync();
 
             if (!ModelState.IsValid || quantity < 1 || quantity > product.StockQuantity - (item?.Quantity ?? 0))
             {
-                TempData["OrderError"] = "تعداد درخواستی با موجودی محصول سازگار نیست.";
+                const string message = "تعداد درخواستی با موجودی محصول سازگار نیست.";
+                if (inline) return Conflict(new { message });
+                TempData["OrderError"] = message;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -85,6 +95,8 @@ namespace MiloShop.Web.Controllers
 
             await _db.SaveChangesAsync();
 
+            if (transaction is not null) await transaction.CommitAsync();
+            if (inline) return Ok(new { message = "به سبد خرید اضافه شد." });
             if (Url.IsLocalUrl(returnUrl))
             {
                 TempData["CartNotice"] = $"«{product.Title}» به سبد خرید اضافه شد.";

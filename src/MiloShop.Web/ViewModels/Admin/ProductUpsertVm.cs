@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.ComponentModel.DataAnnotations;
 using MiloShop.Web.Validation;
 
@@ -33,6 +34,12 @@ namespace MiloShop.Web.ViewModels.Admin
 
         public bool IsActive { get; set; }
         public bool IsSpecialOffer { get; set; }
+
+        [BindNever]
+        public List<string> ExistingGallery { get; set; } = [];
+        public List<string> RemoveImages { get; set; } = [];
+        [AllowedImage(AllowSvg = true, MaxBytes = 5_000_000)]
+        public List<IFormFile> GalleryFiles { get; set; } = [];
 
         public string? ImageUrl { get; set; } // for edit preview
         [AllowedImage(AllowSvg = true, MaxBytes = 30_000_000)]

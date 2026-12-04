@@ -1,3 +1,5 @@
+@using MiloShop.Web.ViewModels.Shop
+@using MiloShop.Application.Catalog
 @model MiloShop.Web.ViewModels.Shop.ShopViewModel
 @{
     ViewData["Title"] = "فروشگاه لوازم‌التحریر و هدیه";
@@ -8,7 +10,12 @@
 }
 @section Styles {
     <link rel="stylesheet" href="~/css/doodle-sketch.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/product-cards.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script type="module" src="~/js/product-cards.js" asp-append-version="true"></script>
 }
 
 <div class="milo-shop @(refined ? "milo-shop--refined" : null)">
@@ -63,6 +70,7 @@
                     <partial name="_DoodleSketch" model='@("sketch-reading")' />
                 }
             </div>
+            <partial name="_SavedProducts" />
             @if (Model.PriceError is null)
             {
                 <span>@Model.TotalCount.ToString("N0") محصول</span>
@@ -72,10 +80,10 @@
         {
             @if (Model.Products.Count > 0)
             {
-                <div class="shop-grid">
+                <div class="catalog-grid">
                     @foreach (var product in Model.Products)
                     {
-                        <partial name="_CatalogCard" model="product" />
+                        <partial name="_CatalogProductCard" model="@(new ProductCardModel(product, Model.Ratings.GetValueOrDefault(product.Id), Model.Selection == ShelfSelection.Bestsellers))" />
                     }
                 </div>
                 <partial name="_Pagination" model="Model" />

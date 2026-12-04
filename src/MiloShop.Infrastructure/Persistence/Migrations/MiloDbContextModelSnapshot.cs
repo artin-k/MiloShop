@@ -16,7 +16,7 @@ partial class MiloDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261126115429_StorefrontMerchandising";
+    public override string LastMigrationId => "20261204073926_ProductCardGallery";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -431,10 +431,18 @@ partial class MiloDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.PrimitiveCollection<string>("GalleryImages")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("nvarchar(max)")
+                    .HasDefaultValueSql("N'[]'");
+
                 b.Property<int>("HomepagePlacement")
                     .HasColumnType("int");
 
                 b.Property<string>("ImageUrl")
+                    .IsConcurrencyToken()
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 

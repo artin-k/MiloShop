@@ -20,6 +20,7 @@ public class ShopViewModel
     public ShoppingTheme? Theme { get; set; }
     public ShelfSelection? Selection { get; set; }
     public string? SelectionKey => Selection?.ToString().ToLowerInvariant();
+    public IReadOnlyDictionary<int, ProductRating> Ratings { get; init; } = new Dictionary<int, ProductRating>();
     public string? SelectionTitle => Selection is { } selection ? ShelfSection.TitleFor(selection) : null;
     public string? PriceError { get; set; }
     public int TotalCount { get; set; }

@@ -1,0 +1,27 @@
+@model MiloShop.Web.ViewModels.Shop.ProductCardModel
+@{
+    var p = Model.Product;
+    var fragment = ViewData["Home"] is true ? "#lessons" : ViewData["ProductList"] is true ? "#catalog-results" : "";
+    var returnUrl = $"{Context.Request.PathBase}{Context.Request.Path}{Context.Request.QueryString}{fragment}";
+    var loginUrl = Url.Action("Login", "Auth", new { returnUrl = Url.RouteUrl("ProductDetails", new { id = p.Id, slug = p.Slug }) });
+}
+@if (p.StockQuantity <= 0)
+{
+    <button type="button" class="catalog-buy" disabled>ناموجود</button>
+}
+else if (User.Identity?.IsAuthenticated == true)
+{
+    <form class="catalog-purchase" asp-controller="Cart" asp-action="Add" asp-route-id="@p.Id" method="post" data-login="@loginUrl">
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        @if (Model.IsDetail)
+        {
+            <label>تعداد <input type="number" name="quantity" value="1" min="1" max="@p.StockQuantity" required /></label>
+        }
+        <button type="submit" class="catalog-buy" aria-label="افزودن @p.Title به سبد خرید"><partial name="_Icon" model='@("cart")' /><span>افزودن به سبد</span></button>
+        <div class="purchase-feedback" role="status"><span></span> <a asp-controller="Cart" asp-action="Index" hidden>مشاهدهٔ سبد خرید</a></div>
+    </form>
+}
+else
+{
+    <a class="catalog-buy" href="@loginUrl" aria-label="ورود برای خرید @p.Title"><partial name="_Icon" model='@("cart")' /> ورود و خرید</a>
+}

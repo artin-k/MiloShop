@@ -26,11 +26,22 @@ namespace MiloShop.Web.Services
 
             var fullPath = Path.Combine(dir, fileName);
 
-            await using var fs = new FileStream(fullPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-            if (svg is null)
-                await content.CopyToAsync(fs, cancellationToken);
-            else
-                await svg.SaveAsync(fs, SaveOptions.DisableFormatting, cancellationToken);
+            var target = new FileStream(fullPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            try
+            {
+                await using (target)
+                {
+                    if (svg is null)
+                        await content.CopyToAsync(target, cancellationToken);
+                    else
+                        await svg.SaveAsync(target, SaveOptions.DisableFormatting, cancellationToken);
+                }
+            }
+            catch
+            {
+                File.Delete(fullPath);
+                throw;
+            }
 
             return $"/uploads/products/{fileName}";
         }

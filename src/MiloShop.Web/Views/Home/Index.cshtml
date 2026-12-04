@@ -6,6 +6,7 @@
     ViewData["Home"] = true;
     var showCoupon = Model.ActiveCoupon is not null;
     var showShelf = Model.Shelf.Count > 0;
+    ViewData["ShelfCartNotice"] = showShelf;
 }
 @section Styles {
     <link rel="stylesheet" href="~/css/coupon-offer.css" asp-append-version="true" />
@@ -15,6 +16,7 @@
     }
     @if (showShelf)
     {
+        <link rel="stylesheet" href="~/css/product-cards.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/product-shelf.css" asp-append-version="true" />
     }
     <link rel="stylesheet" href="~/css/doodle-sketch.css" asp-append-version="true" />
@@ -33,6 +35,7 @@
     }
     @if (showShelf)
     {
+        <script type="module" src="~/js/product-cards.js" asp-append-version="true"></script>
         <script type="module" src="~/js/product-shelf.js" asp-append-version="true"></script>
     }
     @{
@@ -105,6 +108,10 @@
                     </div>
                 </div>
             </header>
+            @if (TempData["CartNotice"] is string cartNotice)
+            {
+                <p class="notice" role="status">@cartNotice <a asp-controller="Cart" asp-action="Index">دیدن سبد خرید ←</a></p>
+            }
             <partial name="_ProductShelf" model="Model.Shelf" />
         </div>
     </section>

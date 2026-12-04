@@ -29,7 +29,7 @@ else
                         }
                         <span>@item.ProductName</span>
                     </a></td>
-                    <td>@item.Quantity</td><td>@((item.UnitPrice * item.Quantity).ToString("N0")) تومان</td>
+                    <td>@item.Quantity</td><td>@((item.UnitPrice * item.Quantity).ToString("#,0.##")) تومان</td>
                     <td><form asp-controller="Cart" asp-action="Remove" method="post"><input type="hidden" name="cartItemId" value="@item.Id" /><button class="button" type="submit" aria-label="حذف @item.ProductName">حذف</button></form></td>
                 </tr>
             }
@@ -37,7 +37,7 @@ else
         </section>
         <aside class="panel">
             <h2>خلاصه خرید</h2>
-            <dl class="totals"><dt>جمع محصولات</dt><dd>@Model.Subtotal.ToString("N0") تومان</dd><dt>تخفیف</dt><dd>@Model.DiscountAmount.ToString("N0") تومان</dd><dt>مبلغ نهایی</dt><dd>@Model.FinalTotal.ToString("N0") تومان</dd></dl>
+            <dl class="totals"><dt>جمع محصولات</dt><dd>@Model.Subtotal.ToString("#,0.##") تومان</dd><dt>تخفیف</dt><dd>@Model.DiscountAmount.ToString("#,0.##") تومان</dd><dt>مبلغ نهایی</dt><dd>@Model.FinalTotal.ToString("#,0.##") تومان</dd></dl>
             <form asp-controller="Cart" asp-action="ApplyCoupon" method="post"><label for="code">کد تخفیف</label><input id="code" name="code" value="@Model.CouponCode" /><div class="actions"><button class="button" type="submit">اعمال کد</button></div></form>
             @if (!string.IsNullOrWhiteSpace(Model.CouponMessage)) { <p class="notice" role="status">@Model.CouponMessage</p> }
             <div class="actions"><a class="button button--primary" asp-controller="Cart" asp-action="Checkout" asp-route-couponCode="@(Model.CouponOk ? Model.CouponCode : null)">ادامه سفارش ←</a></div>

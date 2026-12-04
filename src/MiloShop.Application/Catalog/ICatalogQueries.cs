@@ -7,8 +7,11 @@ public record CatalogFilter(string? Query = null, string? Sort = null,
     string? Brand = null, string? Material = null, int Page = 1,
     string? Theme = null, ShelfSelection? Selection = null);
 
+public record ProductRating(int Count, double Average);
+
 public record CatalogPage(List<Product> Products, List<Category> Categories)
 {
+    public IReadOnlyDictionary<int, ProductRating> Ratings { get; init; } = new Dictionary<int, ProductRating>();
     public List<string> Brands { get; init; } = [];
     public List<string> Materials { get; init; } = [];
     public int TotalCount { get; init; }

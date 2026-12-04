@@ -1,0 +1,15 @@
+@model MiloShop.Web.ViewModels.Admin.ProductUpsertVm
+<fieldset>
+    <legend>عکس‌های تکمیلی محصول</legend>
+    @foreach (var image in Model.ExistingGallery)
+    {
+        <label>
+            <img src="@image" alt="" width="64" height="64" style="object-fit:contain" />
+            <input type="checkbox" name="RemoveImages" value="@image" checked="@Model.RemoveImages.Contains(image)" /> حذف این عکس
+        </label>
+    }
+    <label asp-for="GalleryFiles">افزودن عکس از زاویه‌ها و جزئیات محصول</label>
+    <input asp-for="GalleryFiles" type="file" multiple accept=".svg,.jpg,.jpeg,.png,.webp" aria-describedby="gallery-tip" />
+    <small id="gallery-tip">تا چهار عکس تکمیلی، هر کدام حداکثر ۵ مگابایت. عکس اصلی همیشه اول نمایش داده می‌شود.</small>
+    <span asp-validation-for="GalleryFiles" class="text-danger"></span>
+</fieldset>

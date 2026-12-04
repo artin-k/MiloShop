@@ -46,6 +46,7 @@ namespace MiloShop.Web.Controllers
         }
 
         [HttpPost]
+        [RequestSizeLimit(52_000_000)] // One main image and up to four 5 MB detail photos.
         public async Task<IActionResult> Create(ProductUpsertVm vm)
         {
             ViewBag.Categories = await _context.Categories.AsNoTracking().OrderByDescending(c => c.Id).ToListAsync();
@@ -53,7 +54,7 @@ namespace MiloShop.Web.Controllers
             if (vm.ImageFile == null)
                 ModelState.AddModelError(nameof(vm.ImageFile), "تصویر محصول الزامی است.");
 
-            if (!ModelState.IsValid)
+            if (!ValidateGallery([], vm))
             {
                 ViewData["Title"] = "افزودن محصول";
                 return View(vm);
@@ -79,16 +80,8 @@ namespace MiloShop.Web.Controllers
                 CreatedAt = DateTime.UtcNow
             };
 
-            await using (var image = vm.ImageFile!.OpenReadStream())
-            {
-                product.ImageUrl = await _imageStorage.SaveAsync(
-                    image,
-                    Path.GetExtension(vm.ImageFile.FileName),
-                    HttpContext.RequestAborted);
-            }
-
             _context.Products.Add(product);
-            await _context.SaveChangesAsync();
+            await SaveImagesAsync(product, vm);
 
             return RedirectToAction(nameof(Index));
         }
@@ -119,6 +112,7 @@ namespace MiloShop.Web.Controllers
                 IsActive = p.IsActive,
                 HomepagePlacement = p.HomepagePlacement,
                 IsSpecialOffer = p.IsSpecialOffer,
+                ExistingGallery = p.GalleryImages,
                 ImageUrl = p.ImageUrl
             };
 
@@ -127,6 +121,7 @@ namespace MiloShop.Web.Controllers
 
 
         [HttpPost]
+        [RequestSizeLimit(52_000_000)] // One main image and up to four 5 MB detail photos.
         public async Task<IActionResult> Edit(int id, ProductUpsertVm vm)
         {
             if (id != vm.Id) return BadRequest();
@@ -137,9 +132,10 @@ namespace MiloShop.Web.Controllers
             ViewBag.Categories = await _context.Categories.AsNoTracking()
                 .OrderByDescending(c => c.Id).ToListAsync();
 
-            if (!ModelState.IsValid)
+            vm.ImageUrl = existing.ImageUrl;
+            vm.ExistingGallery = existing.GalleryImages;
+            if (!ValidateGallery(existing.GalleryImages, vm))
             {
-                vm.ImageUrl = existing.ImageUrl;
                 ViewData["Title"] = "ویرایش محصول";
                 return View(vm);
             }
@@ -157,21 +153,16 @@ namespace MiloShop.Web.Controllers
             existing.IsActive = vm.IsActive;
             existing.IsSpecialOffer = vm.IsSpecialOffer;
 
-            var previousImage = existing.ImageUrl;
-            if (vm.ImageFile != null)
-            {
-                await using var image = vm.ImageFile.OpenReadStream();
-                existing.ImageUrl = await _imageStorage.SaveAsync(
-                    image,
-                    Path.GetExtension(vm.ImageFile.FileName),
-                    HttpContext.RequestAborted);
-                existing.MainImagePath = existing.ImageUrl;
-            }
-
             existing.UpdatedAt = DateTime.UtcNow;
-
-            await _context.SaveChangesAsync();
-            if (vm.ImageFile != null) _imageStorage.DeleteIfExists(previousImage);
+            try
+            {
+                await SaveImagesAsync(existing, vm);
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                ModelState.AddModelError("", "تصاویر این محصول تغییر کرده‌اند. صفحه را دوباره باز کنید.");
+                return View(vm);
+            }
             return RedirectToAction(nameof(Index));
         }
 
@@ -182,12 +173,52 @@ namespace MiloShop.Web.Controllers
             var existing = await _context.Products.FindAsync(id);
             if (existing == null) return NotFound();
 
-            _imageStorage.DeleteIfExists(existing.ImageUrl);
-
             _context.Products.Remove(existing);
             await _context.SaveChangesAsync();
 
+            _imageStorage.DeleteIfExists(existing.ImageUrl);
+            foreach (var image in existing.GalleryImages) _imageStorage.DeleteIfExists(image);
             return RedirectToAction(nameof(Index));
+        }
+
+        private bool ValidateGallery(IEnumerable<string> gallery, ProductUpsertVm vm)
+        {
+            if (gallery.Except(vm.RemoveImages).Count() + vm.GalleryFiles.Count > 4)
+                ModelState.AddModelError(nameof(vm.GalleryFiles), "حداکثر چهار عکس تکمیلی انتخاب کنید.");
+            return ModelState.IsValid;
+        }
+
+        private async Task SaveImagesAsync(Product product, ProductUpsertVm vm)
+        {
+            var removed = product.GalleryImages.Intersect(vm.RemoveImages).ToList();
+            var uploaded = new List<string>();
+            async Task<string> Upload(IFormFile file)
+            {
+                await using var stream = file.OpenReadStream();
+                var path = await _imageStorage.SaveAsync(stream, Path.GetExtension(file.FileName), HttpContext.RequestAborted);
+                uploaded.Add(path);
+                return path;
+            }
+
+            try
+            {
+                if (vm.ImageFile is not null)
+                {
+                    if (product.ImageUrl.Length > 0) removed.Add(product.ImageUrl);
+                    product.ImageUrl = await Upload(vm.ImageFile);
+                    product.MainImagePath = product.ImageUrl;
+                }
+                var gallery = product.GalleryImages.Except(removed).ToList();
+                foreach (var file in vm.GalleryFiles) gallery.Add(await Upload(file));
+                product.GalleryImages = gallery;
+                await _context.SaveChangesAsync();
+            }
+            catch
+            {
+                foreach (var path in uploaded) _imageStorage.DeleteIfExists(path);
+                throw;
+            }
+            foreach (var path in removed) _imageStorage.DeleteIfExists(path);
         }
 
         private static string Slugify(string input)

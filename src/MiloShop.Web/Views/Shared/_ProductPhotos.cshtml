@@ -1,0 +1,57 @@
+@model MiloShop.Web.ViewModels.Shop.ProductCardModel
+@{
+    var p = Model.Product;
+    var photos = Model.Images;
+    var details = Url.RouteUrl("ProductDetails", new { id = p.Id, slug = p.Slug });
+    var cover = p.Category?.Icon ?? StationeryIcon.ForCategory(p.Category?.Name);
+    var isNew = p.CreatedAt >= DateTime.UtcNow.AddDays(-30);
+}
+<div class="product-photos" data-product-photos data-cover="@cover">
+    @if (photos.Length > 0)
+    {
+        <a class="product-photos__frame" href="@(Model.IsDetail ? photos[0] : details)" aria-label="@(Model.IsDetail ? "باز کردن عکس " : "مشاهدهٔ ")@p.Title" data-full-image="@(Model.IsDetail ? "true" : null)">
+            <span data-photo-fallback hidden><partial name="_NotebookCover" model="cover" /></span>
+            <img src="@photos[0]" width="480" height="420" alt="@p.Title" loading="@(Model.IsDetail ? "eager" : "lazy")" decoding="async" />
+        </a>
+    }
+    else if (Model.IsDetail)
+    {
+        <div class="product-photos__frame"><partial name="_NotebookCover" model="cover" /></div>
+    }
+    else
+    {
+        <a class="product-photos__frame" href="@details" aria-label="@p.Title"><partial name="_NotebookCover" model="cover" /></a>
+    }
+    <div class="product-badges">
+        @if (Model.Price < p.Price)
+        {
+            <span class="product-badge product-badge--sale">@(Model.Discount > 0 ? $"{Model.Discount}٪ تخفیف" : "تخفیف")</span>
+        }
+        @if (Model.IsBestseller || isNew)
+        {
+            <span class="product-badge">@(Model.IsBestseller ? "پرفروش" : "تازه")</span>
+        }
+    </div>
+    <button class="product-tool product-save" type="button" data-save-id="@p.Id" data-title="@p.Title"
+            aria-label="ذخیرهٔ @p.Title در این مرورگر" aria-pressed="false" hidden><partial name="_Icon" model='@("heart")' /></button>
+    @if (photos.Length > 1)
+    {
+        <div class="product-photos__controls" hidden>
+            <button type="button" data-photo-step="-1" aria-label="عکس قبلی"><partial name="_Icon" model='@("prev")' /></button>
+            <div class="product-photos__dots">
+                @for (int index = 0; index < photos.Length; index++)
+                {
+                    <button type="button" data-photo-url="@photos[index]" aria-label="عکس @(index + 1) از @photos.Length"
+                            aria-pressed="@(index == 0 ? "true" : "false")"></button>
+                }
+            </div>
+            <span class="product-photos__counter" aria-hidden="true"><bdi>۱ / @photos.Length</bdi></span>
+            <button type="button" data-photo-step="1" aria-label="عکس بعدی"><partial name="_Icon" model='@("next")' /></button>
+        </div>
+        <span class="product-sr-only" role="status" data-photo-status></span>
+        @if (Model.IsDetail)
+        {
+            <noscript><div class="product-photo-links">@for (int i = 1; i < photos.Length; i++) { <a href="@photos[i]">عکس @(i + 1)</a> }</div></noscript>
+        }
+    }
+</div>

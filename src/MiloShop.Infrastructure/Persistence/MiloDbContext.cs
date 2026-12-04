@@ -37,6 +37,10 @@ namespace MiloShop.Infrastructure.Persistence
                 .HasForeignKey(p => p.CategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            modelBuilder.Entity<Product>().PrimitiveCollection(p => p.GalleryImages)
+                .HasDefaultValueSql("N'[]'").IsConcurrencyToken();
+            modelBuilder.Entity<Product>().Property(p => p.ImageUrl).IsConcurrencyToken();
+
             modelBuilder.Entity<Coupon>()
                 .HasIndex(c => c.Code)
                 .IsUnique();

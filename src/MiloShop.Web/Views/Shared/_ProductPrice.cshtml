@@ -1,0 +1,8 @@
+@model MiloShop.Web.ViewModels.Shop.ProductCardModel
+<p class="catalog-price">
+    <span><strong><bdi>@Model.Price.ToString("#,0.##")</bdi></strong> <small>تومان</small></span>
+    @if (Model.Price < Model.Product.Price)
+    {
+        <del aria-label="قیمت قبلی @Model.Product.Price.ToString("#,0.##") تومان"><bdi>@Model.Product.Price.ToString("#,0.##")</bdi></del>
+    }
+</p>

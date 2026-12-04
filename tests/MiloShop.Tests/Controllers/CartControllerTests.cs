@@ -14,6 +14,23 @@ namespace MiloShop.Tests.Controllers;
 public class CartControllerTests
 {
     [Fact]
+    public async Task InlineAdd_ConfirmsSavedQuantityAndReportsWhenNoStockRemains()
+    {
+        await using var db = TestDbContextFactory.Create();
+        var product = new Product { StockQuantity = 1 };
+        db.Products.Add(product);
+        await db.SaveChangesAsync();
+        var users = UserManagerMockFactory.Create();
+        users.Setup(manager => manager.GetUserAsync(It.IsAny<ClaimsPrincipal>()))
+            .ReturnsAsync(new ApplicationUser { Id = "shopper" });
+        var cart = new CartController(db, users.Object, Mock.Of<ICouponService>());
+
+        (await cart.Add(product.Id, inline: true)).Should().BeOfType<OkObjectResult>();
+        (await cart.Add(product.Id, inline: true)).Should().BeOfType<ConflictObjectResult>();
+        db.CartItems.Single().Quantity.Should().Be(1);
+    }
+
+    [Fact]
     public async Task Add_WhenUserMissing_RedirectsToLogin()
     {
         await using var db = TestDbContextFactory.Create();

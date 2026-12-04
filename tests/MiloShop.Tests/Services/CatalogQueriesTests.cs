@@ -9,6 +9,26 @@ namespace MiloShop.Tests.Services;
 public class CatalogQueriesTests
 {
     [Fact]
+    public async Task ProductCards_UseTheSameValidReviewTotalsOnHomeAndShop()
+    {
+        await using var db = TestDbContextFactory.Create();
+        var category = new Category { Name = "Paper" };
+        var book = new Product { Category = category, Title = "Notebook", StockQuantity = 3 };
+        var pen = new Product { Category = category, Title = "Pen", StockQuantity = 2 };
+        db.Products.AddRange(book, pen);
+        foreach (var rating in new[] { 4, 5, 0 })
+            db.Reviews.Add(new Review { Product = book, Rating = rating });
+        await db.SaveChangesAsync();
+
+        var catalog = new CatalogQueries(db);
+        var shop = await catalog.GetCatalogAsync(new CatalogFilter());
+        var home = await catalog.GetShelfSectionsAsync();
+
+        shop.Ratings.Should().ContainSingle().Which.Should().Be(new KeyValuePair<int, ProductRating>(book.Id, new(2, 4.5)));
+        home.Single().Ratings.Should().BeEquivalentTo(shop.Ratings);
+    }
+
+    [Fact]
     public async Task Shelf_RanksRealSelectionsAndHidesDuplicates()
     {
         await using var db = TestDbContextFactory.Create();

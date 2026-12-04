@@ -13,6 +13,16 @@ namespace MiloShop.Web.Validation
         {
             if (value is null) return ValidationResult.Success;
 
+            if (value is IEnumerable<IFormFile> files)
+            {
+                foreach (var upload in files)
+                {
+                    var error = IsValid(upload, validationContext);
+                    if (error is not null) return error;
+                }
+                return ValidationResult.Success;
+            }
+
             if (value is not IFormFile file)
                 return new ValidationResult("Invalid file.");
 

@@ -49,6 +49,7 @@ namespace MiloShop.Web.Controllers
             {
                 PriceError = priceError,
                 Products = result.Products,
+                Ratings = result.Ratings,
                 Categories = result.Categories,
                 Brands = result.Brands, Materials = result.Materials,
                 SelectedBrand = brand, SelectedMaterial = material,
